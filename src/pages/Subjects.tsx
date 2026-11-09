@@ -424,10 +424,10 @@ export const Subjects: React.FC = () => {
   const ActiveIcon = subjectIcons[activeSubject] || BookOpen;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
       {/* Page Header */}
       <div className="space-y-2">
-        <div className="flex items-center gap-2 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-semibold text-indigo-600 dark:text-indigo-400">
           <span>Official NEB Curriculum</span>
           <span>·</span>
           <span>Curriculum Development Centre (CDC) Syllabus Grid</span>
@@ -435,7 +435,7 @@ export const Subjects: React.FC = () => {
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           Curriculum Syllabi &amp; Chapters
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-3xl">
+        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-3xl leading-relaxed">
           Explore complete chapter maps, learning objectives, and unit topics
           aligned with the National Examinations Board curriculum. Practice in
           either self-paced Study Mode or timed Exam Simulation.
@@ -443,8 +443,8 @@ export const Subjects: React.FC = () => {
       </div>
 
       {/* Stream & Grade Controls */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           {/* Stream Switcher */}
           <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
             <button
@@ -453,7 +453,7 @@ export const Subjects: React.FC = () => {
                 setSelectedStream("science");
                 setActiveSubject("Physics");
               }}
-              className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
+              className={`px-3 sm:px-3.5 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
                 selectedStream === "science"
                   ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
@@ -467,7 +467,7 @@ export const Subjects: React.FC = () => {
                 setSelectedStream("commerce");
                 setActiveSubject("Accounting");
               }}
-              className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
+              className={`px-3 sm:px-3.5 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
                 selectedStream === "commerce"
                   ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
@@ -484,7 +484,7 @@ export const Subjects: React.FC = () => {
                 key={g}
                 type="button"
                 onClick={() => setSelectedGrade(g as GradeLevel)}
-                className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
+                className={`px-3 sm:px-3.5 py-1.5 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
                   selectedGrade === g
                     ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs"
                     : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
@@ -519,7 +519,7 @@ export const Subjects: React.FC = () => {
       </div>
 
       {/* Subject Tabs */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
         {streamSubjects.map((sub) => {
           const isSubActive = activeSubject === sub.name;
           const Icon = subjectIcons[sub.name] || BookOpen;
@@ -528,13 +528,13 @@ export const Subjects: React.FC = () => {
               key={sub.name}
               type="button"
               onClick={() => setActiveSubject(sub.name)}
-              className={`flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded-xl border transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-xl border transition-all cursor-pointer ${
                 isSubActive
                   ? "border-indigo-600 dark:border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 ring-1 ring-indigo-500 shadow-xs"
                   : "border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
+              <Icon className="w-3.5 h-3.5 shrink-0" />
               <span>{sub.name}</span>
               <span className="text-[10px] opacity-60 font-mono">
                 ({sub.code})
@@ -545,14 +545,14 @@ export const Subjects: React.FC = () => {
       </div>
 
       {/* Active Subject Overview Header */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-            <ActiveIcon className="w-6 h-6" />
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-xs flex flex-col xl:flex-row items-start xl:items-center justify-between gap-5">
+        <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 w-full xl:w-auto">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+            <ActiveIcon className="w-5 h-5 sm:w-6 sm:h-6" />
           </div>
-          <div>
+          <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
                 Grade {selectedGrade} {activeSubject}
               </h2>
               <span className="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">
@@ -567,7 +567,7 @@ export const Subjects: React.FC = () => {
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
               {activeBranches.length > 0
                 ? `${totalFilteredChapters} chapters across ${filteredBranches.length} units`
                 : `${gradeTopics.length} chapters loaded from curriculum syllabus`}
@@ -577,12 +577,12 @@ export const Subjects: React.FC = () => {
 
             {/* Student Syllabus Coverage & Performance Tracker */}
             {syllabusProgress.totalChaptersCount > 0 && (
-              <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-4 text-xs">
-                <div className="flex items-center gap-2">
+              <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4 text-xs">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="font-semibold text-slate-700 dark:text-slate-300">
                     Syllabus Coverage:
                   </span>
-                  <div className="w-28 sm:w-36 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div className="w-24 sm:w-36 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                     <div
                       className="h-full bg-emerald-500 rounded-full transition-all duration-500"
                       style={{ width: `${syllabusProgress.coveragePercent}%` }}
@@ -598,7 +598,7 @@ export const Subjects: React.FC = () => {
                 </div>
 
                 {syllabusProgress.totalAttempted > 0 && (
-                  <div className="flex items-center gap-1.5 pl-3 border-l border-slate-200 dark:border-slate-800 font-medium">
+                  <div className="flex items-center gap-1.5 sm:pl-3 sm:border-l border-slate-200 dark:border-slate-800 font-medium">
                     <span className="text-slate-500">Subject Accuracy:</span>
                     <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">
                       {syllabusProgress.avgAccuracy}%
@@ -613,15 +613,15 @@ export const Subjects: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 w-full xl:w-auto pt-3 xl:pt-0 border-t xl:border-t-0 border-slate-100 dark:border-slate-800/80">
           {specGrid && (
             <button
               type="button"
               onClick={() => setIsSpecGridOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-xl transition-colors cursor-pointer flex-1 sm:flex-initial text-center"
             >
-              <BarChart3 className="w-3.5 h-3.5 text-indigo-600" />
-              <span>CDC Specification Grid</span>
+              <BarChart3 className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+              <span>Specification Grid</span>
             </button>
           )}
 
@@ -632,10 +632,10 @@ export const Subjects: React.FC = () => {
                 setFormulaTargetUnit(undefined);
                 setIsFormulaSheetOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 hover:bg-amber-100 dark:hover:bg-amber-900/50 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 hover:bg-amber-100 dark:hover:bg-amber-900/50 rounded-xl transition-colors cursor-pointer flex-1 sm:flex-initial text-center"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              <span>Formula Cheatsheet</span>
+              <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+              <span>Formula Sheet</span>
             </button>
           )}
 
@@ -646,28 +646,28 @@ export const Subjects: React.FC = () => {
                 setSubjectiveTargetChapter(undefined);
                 setIsSubjectiveModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-purple-800 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 hover:bg-purple-100 dark:hover:bg-purple-900/50 rounded-xl transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-xs font-bold text-purple-800 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 hover:bg-purple-100 dark:hover:bg-purple-900/50 rounded-xl transition-colors cursor-pointer flex-1 sm:flex-initial text-center"
             >
-              <FileText className="w-3.5 h-3.5 text-purple-600" />
-              <span>Group B &amp; C Qs</span>
+              <FileText className="w-3.5 h-3.5 text-purple-600 shrink-0" />
+              <span>Group B &amp; C</span>
             </button>
           )}
 
           <button
             type="button"
             onClick={() => handleLaunchPractice("All Topics", "study")}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 rounded-xl transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 rounded-xl transition-colors cursor-pointer flex-1 sm:flex-initial text-center"
           >
-            <GraduationCap className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Study All Topics</span>
+            <GraduationCap className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <span>Study All</span>
           </button>
 
           <button
             type="button"
             onClick={() => handleLaunchPractice("All Topics", "exam")}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors shadow-xs cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors shadow-xs cursor-pointer flex-1 sm:flex-initial text-center"
           >
-            <Clock className="w-3.5 h-3.5" />
+            <Clock className="w-3.5 h-3.5 shrink-0" />
             <span>Timed Exam</span>
           </button>
         </div>
