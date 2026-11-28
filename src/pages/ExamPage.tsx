@@ -11,6 +11,7 @@ export const ExamPage: React.FC = () => {
     description:
       "Timed NEB simulation test with independent question countdown, anti-drift exam clock, and question palette.",
     canonicalPath: "/exam",
+    noindex: true,
   });
 
   const navigate = useNavigate();

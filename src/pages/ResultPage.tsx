@@ -26,6 +26,7 @@ export const ResultPage: React.FC = () => {
     description:
       "Comprehensive performance scorecard, accuracy metrics, topic breakdown, and question-by-question derivations.",
     canonicalPath: "/result",
+    noindex: true,
   });
 
   const { resultId } = useParams<{ resultId: string }>();

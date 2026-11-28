@@ -7,8 +7,9 @@
     <meta name="description" content="Centralized NEB Grade 11 & 12 Science and Management syllabus, chapter mastery tracking, formula cheatsheets, and computer-based examination platform." />
     
     <!-- Canonical & SEO Controls -->
+    <link rel="canonical" href="https://nepalmcq.edu.np/" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="keywords" content="Nepal MCQ, NEB Grade 11, NEB Grade 12, NEB Science Exam, NEB Management Exam, National Leaderboard Nepal, NEB Syllabus, Specification Grid, Old is Gold NEB, Accounting MCQ, Economics MCQ, Business Studies MCQ, Hotel Management MCQ, Business Math MCQ, Physics MCQ, Chemistry MCQ, Biology MCQ, Math MCQ, Computer Science NEB, Nepali Byakaran, Class 11 NEB, Class 12 NEB, IOE Entrance, CEE Medical Entrance, Formula Cheatsheet NEB, Model Question Group B Group C" />
+    <meta name="keywords" content="Nepal MCQ, NEB Grade 11, NEB Grade 12, NEB Science Exam, NEB Management Exam, National Leaderboard Nepal, NEB Syllabus, Specification Grid, Old is Gold NEB, Human Anatomy 3D Atlas, Human Body Organs Notes, NEB Biology Notes, Accounting MCQ, Economics MCQ, Business Studies MCQ, Hotel Management MCQ, Business Math MCQ, Physics MCQ, Chemistry MCQ, Biology MCQ, Math MCQ, Computer Science NEB, Nepali Byakaran, IOE Entrance, CEE Medical Entrance, Formula Cheatsheet NEB" />
     <meta name="author" content="Nepal MCQ Team" />
     <meta name="theme-color" content="#4f46e5" />
     <meta name="geo.region" content="NP" />
@@ -18,18 +19,20 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nepal MCQ" />
     <meta property="og:locale" content="en_NP" />
+    <meta property="og:url" content="https://nepalmcq.edu.np/" />
     <meta property="og:title" content="Nepal MCQ – Centralized NEB Syllabus & Practice Platform" />
-    <meta property="og:description" content="Centralized NEB Grade 11 & 12 Science and Management syllabus, chapter mastery tracking, formula cheatsheets, and computer-based examination platform." />
+    <meta property="og:description" content="Centralized NEB Grade 11 & 12 Science and Management syllabus, 3D human anatomy atlas, formula cheatsheets, and computer-based examination platform." />
     <meta property="og:image" content="/images/hero_neb_science_lab_1793528459856.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="675" />
-    <meta property="og:image:alt" content="Nepal MCQ - Centralized Syllabus and Examination Platform" />
+    <meta property="og:image:alt" content="Nepal MCQ – Centralized NEB Syllabus, Anatomy Atlas & Practice Platform" />
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Nepal MCQ – Centralized NEB Syllabus & Practice Platform" />
-    <meta name="twitter:description" content="Centralized NEB Grade 11 & 12 Science and Management syllabus, chapter mastery tracking, formula cheatsheets, and computer-based examination platform." />
+    <meta name="twitter:description" content="Centralized NEB Grade 11 & 12 Science and Management syllabus, 3D human anatomy atlas, formula cheatsheets, and computer-based examination platform." />
     <meta name="twitter:image" content="/images/hero_neb_science_lab_1793528459856.jpg" />
+    <meta name="twitter:image:alt" content="Nepal MCQ – Centralized NEB Syllabus, Anatomy Atlas & Practice Platform" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234f46e5'><path d='M12 3L1 9l11 6 9-4.91V17h2V9L12 3z'/><path d='M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z'/></svg>" />
@@ -43,31 +46,60 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Nepal MCQ – Centralized NEB Syllabus & Practice Platform",
-      "url": "https://nepalmcq.edu.np",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "All",
-      "description": "Nepal's centralized NEB Grade 11 & 12 Science and Management curriculum syllabus, chapter mastery diagnostics, formula cheatsheets, Group B & C subjective model papers, and real-time national student and college leaderboard.",
-      "inLanguage": ["en", "ne"],
-      "audience": {
-        "@type": "EducationalAudience",
-        "educationalRole": "student",
-        "audienceType": "Grade 11 and Grade 12 Students in Nepal"
-      },
-      "educationalAlignment": [
+      "@graph": [
         {
-          "@type": "AlignmentObject",
-          "alignmentType": "educationalFramework",
-          "educationalFramework": "National Examinations Board (NEB) Nepal",
-          "targetName": "Class 11 & 12 Science & Management Curriculum"
+          "@type": "EducationalOrganization",
+          "@id": "https://nepalmcq.edu.np/#organization",
+          "name": "Nepal MCQ",
+          "url": "https://nepalmcq.edu.np",
+          "description": "Centralized NEB Grade 11 & 12 Science, Management, and Human Anatomy learning and examination platform in Nepal.",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Nepal"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nepalmcq.edu.np/#website",
+          "url": "https://nepalmcq.edu.np",
+          "name": "Nepal MCQ",
+          "publisher": { "@id": "https://nepalmcq.edu.np/#organization" },
+          "inLanguage": ["en", "ne"],
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://nepalmcq.edu.np/human-body?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://nepalmcq.edu.np/#webapp",
+          "name": "Nepal MCQ – Centralized NEB Syllabus & Practice Platform",
+          "url": "https://nepalmcq.edu.np",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "All",
+          "description": "Nepal's centralized NEB Grade 11 & 12 Science and Management curriculum syllabus, 3D human anatomy atlas, chapter mastery diagnostics, formula cheatsheets, Group B & C subjective model papers, and real-time national student and college leaderboard.",
+          "inLanguage": ["en", "ne"],
+          "audience": {
+            "@type": "EducationalAudience",
+            "educationalRole": "student",
+            "audienceType": "Grade 11, Grade 12, IOE and CEE Entrance Students in Nepal"
+          },
+          "educationalAlignment": [
+            {
+              "@type": "AlignmentObject",
+              "alignmentType": "educationalFramework",
+              "educationalFramework": "National Examinations Board (NEB) Nepal",
+              "targetName": "Class 11 & 12 Science & Management Curriculum"
+            }
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "NPR"
+          }
         }
-      ],
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "NPR"
-      }
+      ]
     }
     </script>
   </head>

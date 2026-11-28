@@ -18,6 +18,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { ASSET_IMAGES } from "../assets/assetPaths";
+import { LazyImage } from "../components/common/LazyImage";
 import { useAppDispatch, useAppSelector } from "../store";
 import { setGrade, setSubject } from "../store/api/quizConfigApi";
 import { SubjectName } from "../types/question";
@@ -31,8 +32,44 @@ export const Home: React.FC = () => {
   useSEO({
     title: "Nepal MCQ – Centralized NEB Syllabus & Practice Platform",
     description:
-      "Interactive NEB Grade 11 & 12 Science & Management MCQ practice, specification grids, formula sheets, and computer-based examination platform.",
+      "Interactive NEB Grade 11 & 12 Science & Management MCQ practice, 3D human anatomy atlas, specification grids, formula sheets, and computer-based mock exams.",
     canonicalPath: "/",
+    keywords:
+      "Nepal MCQ, NEB Grade 11, NEB Grade 12, NEB Science MCQ, NEB Management MCQ, Human Body 3D Anatomy Atlas, Specification Grid NEB, Formula Cheatsheets, Old is Gold NEB, IOE Entrance, CEE Medical Entrance",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://nepalmcq.edu.np/#home",
+          url: "https://nepalmcq.edu.np/",
+          name: "Nepal MCQ – Centralized NEB Syllabus & Practice Platform",
+          description:
+            "Interactive NEB Grade 11 & 12 Science & Management MCQ practice, 3D human anatomy atlas, specification grids, formula sheets, and computer-based mock exams.",
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "Which subjects are included on Nepal MCQ for NEB Grade 11 & 12?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Nepal MCQ covers Science (Physics, Chemistry, Biology, Mathematics, Computer Science, English, Nepali) and Management (Accounting, Economics, Business Studies, Business Math, Hotel Management) aligned with the official CDC/NEB specification grid.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Does Nepal MCQ include Human Anatomy notes and 3D diagrams?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes, the Human Body section offers 21 organ study guides with 3D exploded-view anatomical atlases, labeled schematics, physiological mechanisms, and NEB/CEE clinical facts.",
+              },
+            },
+          ],
+        },
+      ],
+    },
   });
 
   const handleSelectGradeAndStart = (grade: 11 | 12) => {
@@ -112,13 +149,13 @@ export const Home: React.FC = () => {
             {/* Right Column: Hero Visual Asset */}
             <div className="lg:col-span-5 relative">
               <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg bg-slate-100 dark:bg-slate-900">
-                <img
+                <LazyImage
                   src={ASSET_IMAGES.hero}
                   alt="Nepal MCQ Science Learning Illustration showing physics wave mechanics, chemistry molecules, and biology cell"
-                  loading="eager"
-                  decoding="async"
+                  eager
                   referrerPolicy="no-referrer"
-                  className="w-full h-auto object-cover aspect-16/9"
+                  containerClassName="w-full aspect-16/9"
+                  className="w-full h-full object-cover"
                 />
               </div>
             </div>
@@ -241,15 +278,14 @@ export const Home: React.FC = () => {
           {/* Physics */}
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
             <div className="relative aspect-4/3 overflow-hidden bg-slate-100 dark:bg-slate-800">
-              <img
+              <LazyImage
                 src={ASSET_IMAGES.physics}
                 alt="Physics laboratory apparatus with laser optics and pendulums"
-                loading="lazy"
-                decoding="async"
                 referrerPolicy="no-referrer"
+                containerClassName="w-full h-full"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute top-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+              <div className="absolute top-3 left-3 z-10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-semibold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
                 <Atom className="w-3.5 h-3.5" />
                 <span>Physics</span>
               </div>
@@ -285,15 +321,14 @@ export const Home: React.FC = () => {
           {/* Chemistry */}
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
             <div className="relative aspect-4/3 overflow-hidden bg-slate-100 dark:bg-slate-800">
-              <img
+              <LazyImage
                 src={ASSET_IMAGES.chemistry}
                 alt="Chemistry laboratory titration and glassware setup"
-                loading="lazy"
-                decoding="async"
                 referrerPolicy="no-referrer"
+                containerClassName="w-full h-full"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute top-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+              <div className="absolute top-3 left-3 z-10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                 <Flame className="w-3.5 h-3.5" />
                 <span>Chemistry</span>
               </div>
@@ -329,15 +364,14 @@ export const Home: React.FC = () => {
           {/* Biology */}
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
             <div className="relative aspect-4/3 overflow-hidden bg-slate-100 dark:bg-slate-800">
-              <img
+              <LazyImage
                 src={ASSET_IMAGES.biology}
                 alt="Biological plant vascular cell microscopy and DNA"
-                loading="lazy"
-                decoding="async"
                 referrerPolicy="no-referrer"
+                containerClassName="w-full h-full"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute top-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-semibold text-teal-600 dark:text-teal-400 flex items-center gap-1.5">
+              <div className="absolute top-3 left-3 z-10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-semibold text-teal-600 dark:text-teal-400 flex items-center gap-1.5">
                 <Dna className="w-3.5 h-3.5" />
                 <span>Biology</span>
               </div>
@@ -373,15 +407,14 @@ export const Home: React.FC = () => {
           {/* Mathematics */}
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
             <div className="relative aspect-4/3 overflow-hidden bg-slate-100 dark:bg-slate-800">
-              <img
+              <LazyImage
                 src={ASSET_IMAGES.mathematics}
                 alt="Mathematics desk with calculus integrals graph, geometric polyhedra, and compass"
-                loading="lazy"
-                decoding="async"
                 referrerPolicy="no-referrer"
+                containerClassName="w-full h-full"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute top-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-semibold text-sky-600 dark:text-sky-400 flex items-center gap-1.5">
+              <div className="absolute top-3 left-3 z-10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-semibold text-sky-600 dark:text-sky-400 flex items-center gap-1.5">
                 <Calculator className="w-3.5 h-3.5" />
                 <span>Mathematics</span>
               </div>
@@ -417,15 +450,14 @@ export const Home: React.FC = () => {
           {/* English */}
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
             <div className="relative aspect-4/3 overflow-hidden bg-slate-100 dark:bg-slate-800">
-              <img
+              <LazyImage
                 src={ASSET_IMAGES.english}
                 alt="English literature study workspace with classic book and vocabulary cards"
-                loading="lazy"
-                decoding="async"
                 referrerPolicy="no-referrer"
+                containerClassName="w-full h-full"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute top-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+              <div className="absolute top-3 left-3 z-10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
                 <Languages className="w-3.5 h-3.5" />
                 <span>English</span>
               </div>
@@ -461,15 +493,14 @@ export const Home: React.FC = () => {
           {/* Nepali */}
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
             <div className="relative aspect-4/3 overflow-hidden bg-slate-100 dark:bg-slate-800">
-              <img
+              <LazyImage
                 src={ASSET_IMAGES.nepali}
                 alt="Nepali literary Devanagari manuscripts with mountain backdrop"
-                loading="lazy"
-                decoding="async"
                 referrerPolicy="no-referrer"
+                containerClassName="w-full h-full"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute top-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
+              <div className="absolute top-3 left-3 z-10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
                 <Scroll className="w-3.5 h-3.5" />
                 <span>नेपाली (Nepali)</span>
               </div>
@@ -505,15 +536,14 @@ export const Home: React.FC = () => {
           {/* Computer Science */}
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
             <div className="relative aspect-4/3 overflow-hidden bg-slate-100 dark:bg-slate-800">
-              <img
+              <LazyImage
                 src={ASSET_IMAGES.computerScience}
                 alt="Computer science workspace with neural networks and algorithm flowcharts"
-                loading="lazy"
-                decoding="async"
                 referrerPolicy="no-referrer"
+                containerClassName="w-full h-full"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute top-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-semibold text-violet-600 dark:text-violet-400 flex items-center gap-1.5">
+              <div className="absolute top-3 left-3 z-10 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xs px-2.5 py-1 rounded-md text-xs font-semibold text-violet-600 dark:text-violet-400 flex items-center gap-1.5">
                 <Code2 className="w-3.5 h-3.5" />
                 <span>Computer Science</span>
               </div>

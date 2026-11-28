@@ -22,6 +22,7 @@ export const History: React.FC = () => {
     description:
       "Review your completed computer-based tests, scores, time taken, and retake past test papers for NEB Grade 11 & 12.",
     canonicalPath: "/history",
+    noindex: true,
   });
 
   const navigate = useNavigate();

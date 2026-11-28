@@ -48,10 +48,11 @@ type AdminTab = "overview" | "users" | "schools" | "inquiries";
 
 export const AdminPage: React.FC = () => {
   useSEO({
-    title: "Admin Command Center | Study2ool Nepal",
+    title: "Admin Command Center | Nepal MCQ",
     description:
       "System administration, user role management, school catalog, and platform diagnostics.",
     canonicalPath: "/admin",
+    noindex: true,
   });
 
   const [activeTab, setActiveTab] = useState<AdminTab>("overview");

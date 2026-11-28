@@ -1,11 +1,46 @@
 import { useEffect } from "react";
 
+const DEFAULT_ROBOTS =
+  "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
+const NOINDEX_ROBOTS = "noindex, nofollow";
+const DEFAULT_OG_IMAGE = "/images/hero_neb_science_lab_1793528459856.jpg";
+const DEFAULT_OG_IMAGE_ALT =
+  "Nepal MCQ – Centralized NEB Syllabus, Anatomy Atlas & Practice Platform";
+
 interface SEOProps {
   title: string;
   description: string;
   canonicalPath?: string;
   keywords?: string;
-  jsonLd?: Record<string, any>;
+  image?: string;
+  imageAlt?: string;
+  ogType?: "website" | "article";
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+function upsertMeta(
+  selector: string,
+  attrName: "name" | "property",
+  attrValue: string,
+  content: string,
+) {
+  let el = document.querySelector(selector);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute("content", content);
+}
+
+function resolveAssetUrl(assetPath: string): string {
+  if (typeof window === "undefined") return assetPath;
+  if (/^https?:\/\//i.test(assetPath) || assetPath.startsWith("data:")) {
+    return assetPath;
+  }
+  const normalized = assetPath.startsWith("/") ? assetPath : `/${assetPath}`;
+  return `${window.location.origin}${normalized}`;
 }
 
 export function useSEO({
@@ -13,70 +48,104 @@ export function useSEO({
   description,
   canonicalPath,
   keywords,
+  image,
+  imageAlt,
+  ogType = "website",
+  noindex = false,
   jsonLd,
 }: SEOProps) {
+  const serializedJsonLd = jsonLd ? JSON.stringify(jsonLd) : "";
+
   useEffect(() => {
-    // 1. Update Document Title
     const fullTitle = title.includes("Nepal MCQ")
       ? title
       : `${title} | Nepal MCQ`;
     document.title = fullTitle;
 
-    // 2. Update Meta Description
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (!metaDescription) {
-      metaDescription = document.createElement("meta");
-      metaDescription.setAttribute("name", "description");
-      document.head.appendChild(metaDescription);
-    }
-    metaDescription.setAttribute("content", description);
+    upsertMeta('meta[name="description"]', "name", "description", description);
+    upsertMeta(
+      'meta[name="robots"]',
+      "name",
+      "robots",
+      noindex ? NOINDEX_ROBOTS : DEFAULT_ROBOTS,
+    );
 
-    // 3. Update Keywords if provided
     if (keywords) {
-      let metaKeywords = document.querySelector('meta[name="keywords"]');
-      if (!metaKeywords) {
-        metaKeywords = document.createElement("meta");
-        metaKeywords.setAttribute("name", "keywords");
-        document.head.appendChild(metaKeywords);
-      }
-      metaKeywords.setAttribute("content", keywords);
+      upsertMeta('meta[name="keywords"]', "name", "keywords", keywords);
     }
 
-    // 4. Update OG Title & Description
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute("content", fullTitle);
+    const resolvedImage = resolveAssetUrl(image || DEFAULT_OG_IMAGE);
+    const resolvedAlt = imageAlt || DEFAULT_OG_IMAGE_ALT;
 
-    const ogDescription = document.querySelector(
+    upsertMeta('meta[property="og:type"]', "property", "og:type", ogType);
+    upsertMeta(
+      'meta[property="og:title"]',
+      "property",
+      "og:title",
+      fullTitle,
+    );
+    upsertMeta(
       'meta[property="og:description"]',
+      "property",
+      "og:description",
+      description,
     );
-    if (ogDescription) ogDescription.setAttribute("content", description);
+    upsertMeta(
+      'meta[property="og:image"]',
+      "property",
+      "og:image",
+      resolvedImage,
+    );
+    upsertMeta(
+      'meta[property="og:image:alt"]',
+      "property",
+      "og:image:alt",
+      resolvedAlt,
+    );
 
-    // 5. Update Twitter Title & Description
-    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) twitterTitle.setAttribute("content", fullTitle);
-
-    const twitterDesc = document.querySelector(
+    upsertMeta('meta[name="twitter:title"]', "name", "twitter:title", fullTitle);
+    upsertMeta(
       'meta[name="twitter:description"]',
+      "name",
+      "twitter:description",
+      description,
     );
-    if (twitterDesc) twitterDesc.setAttribute("content", description);
+    upsertMeta(
+      'meta[name="twitter:image"]',
+      "name",
+      "twitter:image",
+      resolvedImage,
+    );
+    upsertMeta(
+      'meta[name="twitter:image:alt"]',
+      "name",
+      "twitter:image:alt",
+      resolvedAlt,
+    );
 
-    // 6. Update Canonical link
     if (typeof window !== "undefined") {
+      const canonicalHref = canonicalPath
+        ? `${window.location.origin}${canonicalPath}`
+        : `${window.location.origin}${window.location.pathname}`;
+
       let canonicalLink = document.querySelector('link[rel="canonical"]');
       if (!canonicalLink) {
         canonicalLink = document.createElement("link");
         canonicalLink.setAttribute("rel", "canonical");
         document.head.appendChild(canonicalLink);
       }
-      const canonicalHref = canonicalPath
-        ? `${window.location.origin}${canonicalPath}`
-        : window.location.href;
       canonicalLink.setAttribute("href", canonicalHref);
+
+      upsertMeta(
+        'meta[property="og:url"]',
+        "property",
+        "og:url",
+        canonicalHref,
+      );
     }
 
-    // 7. Inject Dynamic Page-Specific JSON-LD Structured Data
-    if (jsonLd) {
-      const scriptId = "dynamic-page-jsonld";
+    const scriptId = "dynamic-page-jsonld";
+    if (serializedJsonLd) {
       let script = document.getElementById(
         scriptId,
       ) as HTMLScriptElement | null;
@@ -86,14 +155,27 @@ export function useSEO({
         script.type = "application/ld+json";
         document.head.appendChild(script);
       }
-      script.textContent = JSON.stringify(jsonLd);
+      script.textContent = serializedJsonLd;
 
       return () => {
         const el = document.getElementById(scriptId);
         if (el) el.remove();
       };
+    } else {
+      const existing = document.getElementById(scriptId);
+      if (existing) existing.remove();
     }
-  }, [title, description, canonicalPath, keywords, jsonLd]);
+  }, [
+    title,
+    description,
+    canonicalPath,
+    keywords,
+    image,
+    imageAlt,
+    ogType,
+    noindex,
+    serializedJsonLd,
+  ]);
 }
 
 export default useSEO;

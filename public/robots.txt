@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
+Allow: /human-body
+Allow: /images/
 Disallow: /exam/
+Disallow: /result/
+Disallow: /auth/
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /history

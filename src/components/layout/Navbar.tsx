@@ -22,6 +22,7 @@ export const Navbar: React.FC = () => {
     { label: "Practice", path: "/practice" },
     { label: "Subjects", path: "/subjects" },
     { label: "Human Body", path: "/human-body" },
+    { label: "Physics Atlas", path: "/physics" },
     { label: "Leaderboard", path: "/leaderboard" },
     { label: "Saved", path: "/saved" },
     ...(isAuthenticated ? [{ label: "Dashboard", path: "/dashboard" }] : []),
@@ -29,7 +30,8 @@ export const Navbar: React.FC = () => {
     ...(isAdmin ? [{ label: "Admin", path: "/admin" }] : []),
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) =>
+    location.pathname === path || location.pathname.startsWith(`${path}/`);
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md">

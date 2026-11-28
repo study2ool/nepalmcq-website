@@ -22,24 +22,60 @@ export interface SubjectFormulaSheet {
 
 export const formulaSheets: Record<string, SubjectFormulaSheet> = {
   // ==========================================
-  // PHYSICS GRADE 11
+  // PHYSICS GRADE 11 (NEB CDC NEPAL)
   // ==========================================
   Physics_11: {
     subject: "Physics",
     grade: 11,
     title: "Grade 11 Physics Formula Cheatsheet",
     description:
-      "Core formulas, kinematic laws, thermodynamic relations, and optics identities for NEB Grade 11.",
+      "Complete NEB Class 11 Physics formulas covering Units & Errors, Vectors, Kinematics, Dynamics, Work-Energy, Gravitation, Elasticity, Heat & Thermodynamics, Geometrical Optics, Electrostatics, and Nuclear/Astrophysics.",
     units: [
       {
-        unitName: "Mechanics - Kinematics & Dynamics",
+        unitName: "Unit 1: Physical Quantities, Dimensions, Errors & Vectors",
         chapterNames: [
-          "Physical Quantities",
-          "Vectors",
-          "Kinematics",
-          "Laws of Motion",
-          "Work, Energy and Power",
-          "Circular Motion",
+          "Physical Quantities & Units",
+          "Dimensional Analysis",
+          "Error Analysis & Instruments",
+          "Vectors (Dot & Cross Products)",
+        ],
+        formulas: [
+          {
+            id: "p11_dim_1",
+            name: "Dimensional Homogeneity & Unit Conversion",
+            formula:
+              "$$[Q] = [M^a L^b T^c], \\quad n_1 [M_1^a L_1^b T_1^c] = n_2 [M_2^a L_2^b T_2^c]$$",
+            description:
+              "Every valid physical equation has identical dimensions on both sides; used to check formula validity and convert numerical values between CGS and SI systems.",
+            keyApplication: "Checking equation consistency and deriving power-law relations.",
+          },
+          {
+            id: "p11_err_1",
+            name: "Propagation of Errors & Measuring Instruments",
+            formula:
+              "$$Z = \\frac{A^a B^b}{C^c} \\implies \\frac{\\Delta Z}{Z} = a\\frac{\\Delta A}{A} + b\\frac{\\Delta B}{B} + c\\frac{\\Delta C}{C}, \\quad \\text{LC} = \\frac{\\text{Pitch}}{N_{\\text{div}}}$$",
+            description:
+              "Maximum fractional/percentage error adds individual relative errors weighted by exponents; Vernier LC $= 1\\text{ MSD} - 1\\text{ VSD}$ and Screw Gauge LC $= \\text{Pitch}/N$.",
+            keyApplication: "NEB practical error bounds and experimental precision.",
+          },
+          {
+            id: "p11_vec_1",
+            name: "Vector Addition, Dot & Cross Products",
+            formula:
+              "$$R = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}, \\quad \\tan\\alpha = \\frac{B\\sin\\theta}{A + B\\cos\\theta}, \\quad \\vec{A}\\cdot\\vec{B} = AB\\cos\\theta, \\quad |\\vec{A}\\times\\vec{B}| = AB\\sin\\theta$$",
+            description:
+              "Triangle/parallelogram resultant magnitude $R$ and direction $\\alpha$ with $\\vec{A}$; scalar dot product for work/projection and vector cross product for torque/area.",
+            keyApplication: "Resolving forces, river-boat relative velocity, torque.",
+          },
+        ],
+      },
+      {
+        unitName: "Unit 2: Kinematics, Dynamics, Work, Energy & Gravitation",
+        chapterNames: [
+          "Kinematics & Projectile Motion",
+          "Newton's Laws, Impulse & Friction",
+          "Work, Energy, Power & Collisions",
+          "Circular Motion & Gravitation",
         ],
         formulas: [
           {
@@ -48,167 +84,284 @@ export const formulaSheets: Record<string, SubjectFormulaSheet> = {
             formula:
               "$$v = u + at, \\quad s = ut + \\frac{1}{2}at^2, \\quad v^2 = u^2 + 2as, \\quad s_n = u + \\frac{a}{2}(2n - 1)$$",
             description:
-              "Relates initial velocity $u$, final velocity $v$, acceleration $a$, displacement $s$, and displacement in $n$-th second $s_n$.",
-            keyApplication: "1D motion with uniform acceleration.",
+              "Relates initial velocity $u$, final velocity $v$, uniform acceleration $a$, displacement $s$, and displacement during the $n$-th second $s_n$.",
+            keyApplication: "1D rectilinear motion and vertical free-fall problems.",
           },
           {
             id: "p11_proj_1",
-            name: "Projectile Motion",
+            name: "Projectile Motion (Ground-to-Ground & Trajectory)",
             formula:
-              "$$T = \\frac{2u\\sin\\theta}{g}, \\quad H_{\\max} = \\frac{u^2\\sin^2\\theta}{2g}, \\quad R = \\frac{u^2\\sin 2\\theta}{g}$$",
+              "$$T = \\frac{2u\\sin\\theta}{g}, \\quad H_{\\max} = \\frac{u^2\\sin^2\\theta}{2g}, \\quad R = \\frac{u^2\\sin 2\\theta}{g}, \\quad y = x\\tan\\theta - \\frac{gx^2}{2u^2\\cos^2\\theta}$$",
             description:
-              "Total flight time $T$, maximum height $H_{\\max}$, and horizontal range $R$ launched at angle $\\theta$. Maximum range occurs at $\\theta = 45^\\circ$ ($R_{\\max} = \\frac{u^2}{g}$).",
-            keyApplication:
-              "2D parabolic trajectories under gravity without air drag.",
+              "Time of flight $T$, maximum height $H_{\\max}$, horizontal range $R$ (max at $\\theta = 45^\\circ$, equal ranges for $\\theta$ and $90^\\circ - \\theta$), and parabolic trajectory.",
+            keyApplication: "2D trajectories, horizontal cliff projection ($R = u\\sqrt{2h/g}$).",
           },
           {
-            id: "p11_fric_1",
-            name: "Friction & Circular Banking",
+            id: "p11_dyn_1",
+            name: "Momentum, Impulse, Atwood Machine & Friction",
             formula:
-              "$$f_s \\le \\mu_s N, \\quad f_k = \\mu_k N, \\quad \\tan\\theta = \\frac{v^2}{rg}, \\quad v_{\\max} = \\sqrt{rg\\left(\\frac{\\mu + \\tan\\theta}{1 - \\mu\\tan\\theta}\\right)}$$",
+              "$$J = \\Delta p = \\int F\\,dt, \\quad a_{\\text{Atwood}} = \\frac{(m_1 - m_2)g}{m_1 + m_2}, \\quad f_s \\le \\mu_s N, \\quad f_k = \\mu_k N, \\quad \\mu_s = \\tan\\alpha_{\\text{repose}}$$",
             description:
-              "Static and kinetic friction laws; optimum banking angle $\\theta$ and safe maximum turn speed $v_{\\max}$ on curved roadway.",
-            keyApplication: "Road and railway track design, vehicle cornering.",
+              "Impulse equals momentum change; pulley tension $T = \\frac{2m_1 m_2 g}{m_1 + m_2}$; limiting friction and angle of repose $\\alpha$.",
+            keyApplication: "Rocket thrust ($F = v_{\\text{rel}} dm/dt$), inclined planes.",
+          },
+          {
+            id: "p11_circ_1",
+            name: "Circular Motion, Conical Pendulum & Banking of Roads",
+            formula:
+              "$$a_c = \\frac{v^2}{r} = \\omega^2 r, \\quad \\tan\\theta = \\frac{v^2}{rg}, \\quad v_{\\max} = \\sqrt{rg\\left(\\frac{\\mu + \\tan\\theta}{1 - \\mu\\tan\\theta}\\right)}, \\quad T_{\\text{conical}} = 2\\pi\\sqrt{\\frac{L\\cos\\theta}{g}}$$",
+            description:
+              "Centripetal acceleration, ideal banking angle $\\theta$, friction-assisted safe turn speed $v_{\\max}$, and vertical loop critical top speed $v_{\\text{top}} = \\sqrt{gR}$, bottom $v_{\\text{bot}} = \\sqrt{5gR}$.",
+            keyApplication: "Curved roads, cyclists leaning, vertical circular loops.",
+          },
+          {
+            id: "p11_work_1",
+            name: "Work-Energy Theorem, Spring Potential & Power",
+            formula:
+              "$$W = \\vec{F}\\cdot\\vec{s} = \\Delta K, \\quad U_{\\text{spring}} = \\frac{1}{2}kx^2, \\quad P = \\frac{dW}{dt} = \\vec{F}\\cdot\\vec{v}, \\quad \\eta = \\frac{P_{\\text{out}}}{P_{\\text{in}}}$$",
+            description:
+              "Net work equals change in kinetic energy; Hookean spring potential energy and instantaneous mechanical power.",
+            keyApplication: "Variable-force integration, pumps lifting water, spring compression.",
+          },
+          {
+            id: "p11_coll_1",
+            name: "1D Collisions & Coefficient of Restitution",
+            formula:
+              "$$e = \\frac{v_2 - v_1}{u_1 - u_2}, \\quad v_1 = \\frac{(m_1 - m_2)u_1 + 2m_2 u_2}{m_1 + m_2}, \\quad \\Delta K_{\\text{inelastic}} = \\frac{1}{2}\\frac{m_1 m_2}{m_1 + m_2}(u_1 - u_2)^2(1 - e^2)$$",
+            description:
+              "Restitution $e = 1$ (elastic), $0 < e < 1$ (inelastic), $e = 0$ (perfectly inelastic); kinetic energy loss during impact.",
+            keyApplication: "Ballistic pendulum, bouncing ball heights ($h_n = e^{2n}h_0$).",
           },
           {
             id: "p11_grav_1",
-            name: "Gravitation & Escape Velocity",
+            name: "Gravitation, Altitude/Depth g, Orbital & Escape Velocity",
             formula:
-              "$$F = G\\frac{M m}{r^2}, \\quad g_h \\approx g\\left(1 - \\frac{2h}{R}\\right), \\quad g_d = g\\left(1 - \\frac{d}{R}\\right), \\quad v_e = \\sqrt{2gR} = \\sqrt{\\frac{2GM}{R}}$$",
+              "$$F = \\frac{GMm}{r^2}, \\quad g_h = \\frac{g}{(1 + h/R)^2} \\approx g\\left(1 - \\frac{2h}{R}\\right), \\quad g_d = g\\left(1 - \\frac{d}{R}\\right), \\quad v_o = \\sqrt{\\frac{GM}{r}}, \\quad v_e = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2}v_o$$",
             description:
-              "Newton's law of universal gravitation, variation of $g$ with height $h$ and depth $d$, and Earth escape speed ($v_e \\approx 11.2\\text{ km/s}$).",
-            keyApplication:
-              "Planetary motion, satellite orbits, orbital mechanics.",
+              "Variation of $g$ with height $h$ and depth $d$, satellite orbital speed $v_o$, and escape velocity ($v_e \\approx 11.2\\text{ km/s}$ on Earth).",
+            keyApplication: "Geostationary satellites ($T = 24\\text{ h}$, $h \\approx 35,800\\text{ km}$).",
           },
           {
-            id: "p11_elast_1",
-            name: "Elasticity & Moduli",
+            id: "p11_grav_2",
+            name: "Gravitational Potential, Energy & Kepler's Third Law",
             formula:
-              "$$Y = \\frac{F L}{A \\Delta L}, \\quad B = -V\\frac{\\Delta P}{\\Delta V}, \\quad \\eta = \\frac{F / A}{\\theta}, \\quad \\text{Energy Density} = \\frac{1}{2} \\times \\text{Stress} \\times \\text{Strain}$$",
+              "$$V_g = -\\frac{GM}{r}, \\quad U_g = -\\frac{GMm}{r}, \\quad E_{\\text{orbit}} = -\\frac{GMm}{2r}, \\quad T^2 = \\frac{4\\pi^2}{GM}r^3 \\propto r^3$$",
             description:
-              "Young's modulus $Y$, Bulk modulus $B$, Shear modulus $\\eta$, and elastic potential energy per unit volume.",
-            keyApplication:
-              "Tensile load calculations, wire elongation, compressibility.",
-          },
-          {
-            id: "p11_fluid_1",
-            name: "Surface Tension & Bernoulli's Theorem",
-            formula:
-              "$$\\Delta P_{\\text{drop}} = \\frac{2T}{R}, \\quad \\Delta P_{\\text{bubble}} = \\frac{4T}{R}, \\quad F = 6\\pi\\eta r v_t, \\quad P + \\frac{1}{2}\\rho v^2 + \\rho gh = \\text{constant}$$",
-            description:
-              "Excess pressure across curved liquid surfaces, Stokes' law for terminal velocity, and Bernoulli's conservation theorem for streamline fluids.",
-            keyApplication:
-              "Viscous drag, capillary rise, airplane lift, venturimeter.",
+              "Gravitational potential $V_g$, bound orbit total energy $E = -K = U/2$, and Kepler's harmonic law of periods.",
+            keyApplication: "Orbital transfer energy, planetary period comparisons.",
           },
         ],
       },
       {
-        unitName: "Heat & Thermodynamics",
+        unitName: "Unit 3: Elasticity & Properties of Matter",
         chapterNames: [
-          "Thermal Expansion",
-          "Calorimetry",
-          "Thermal Conduction",
-          "First Law of Thermodynamics",
-          "Second Law of Thermodynamics",
+          "Hooke's Law & Elastic Moduli",
+          "Poisson's Ratio & Elastic Energy",
+        ],
+        formulas: [
+          {
+            id: "p11_elast_1",
+            name: "Elastic Moduli & Thermal Stress",
+            formula:
+              "$$Y = \\frac{F L}{A \\Delta L}, \\quad B = -V\\frac{\\Delta P}{\\Delta V}, \\quad \\eta = \\frac{F/A}{\\theta}, \\quad \\sigma_{\\text{thermal}} = Y\\alpha\\Delta\\theta$$",
+            description:
+              "Young's modulus $Y$, Bulk modulus $B$ (compressibility $K = 1/B$), Shear modulus $\\eta$, and thermal stress in clamped rods.",
+            keyApplication: "Wire stretching, hydraulic compression, bridge rail expansion stress.",
+          },
+          {
+            id: "p11_elast_2",
+            name: "Poisson's Ratio & Elastic Energy Density",
+            formula:
+              "$$\\sigma = \\frac{-\\Delta r / r}{\\Delta L / L}, \\quad u = \\frac{1}{2}\\times\\text{Stress}\\times\\text{Strain} = \\frac{1}{2}Y(\\text{Strain})^2 = \\frac{(\\text{Stress})^2}{2Y}$$",
+            description:
+              "Lateral-to-longitudinal strain ratio $\\sigma$ (theoretical $-1 < \\sigma < 0.5$, real metals $0.2$–$0.4$) and elastic energy stored per unit volume.",
+            keyApplication: "Structural beam bending and spring wire work.",
+          },
+        ],
+      },
+      {
+        unitName: "Unit 4: Heat, Expansion, Hygrometry, Transfer & Thermodynamics",
+        chapterNames: [
+          "Thermal Expansion & Calorimetry",
+          "Hygrometry & Dew Point",
+          "Conduction, Radiation & Newton Cooling",
+          "Kinetic Theory & First Law",
         ],
         formulas: [
           {
             id: "p11_therm_1",
             name: "Thermal Expansion & Calorimetry",
             formula:
-              "$$L_t = L_0(1 + \\alpha \\Delta\\theta), \\quad \\gamma = 3\\alpha, \\quad \\beta = 2\\alpha, \\quad Q = m s \\Delta\\theta, \\quad Q = m L_f \\text{ (or } m L_v)$$",
+              "$$L_t = L_0(1 + \\alpha\\Delta\\theta), \\quad \\alpha:\\beta:\\gamma = 1:2:3, \\quad \\gamma_{\\text{real}} = \\gamma_{\\text{app}} + \\gamma_{\\text{vessel}}, \\quad Q = ms\\Delta\\theta + mL$$",
             description:
-              "Linear, superficial, and volumetric expansion coefficients; heat transfer with specific heat capacity $s$ and latent heat $L$.",
-            keyApplication: "Bimetallic strips, heat exchange in calorimeters.",
+              "Linear ($\\alpha$), superficial ($\\beta$), and volumetric ($\\gamma$) expansion; apparent liquid expansion and method of mixtures ($Q_{\\text{lost}} = Q_{\\text{gained}}$).",
+            keyApplication: "Pendulum clock drift ($\\frac{\\Delta T}{T} = \\frac{1}{2}\\alpha\\Delta\\theta$), steam-ice calorimetry.",
+          },
+          {
+            id: "p11_hyg_1",
+            name: "Relative Humidity & Dew Point",
+            formula:
+              "$$\\text{RH} = \\frac{\\text{SVP at Dew Point}}{\\text{SVP at Room Temp}} \\times 100\\% = \\frac{\\text{Actual Vapor Density}}{\\text{Saturated Vapor Density}} \\times 100\\%$$",
+            description:
+              "Relative humidity expressed via saturated vapor pressure (SVP) at dew point and ambient air temperature.",
+            keyApplication: "Hygrometers, fog/dew formation, weather comfort.",
+          },
+          {
+            id: "p11_cond_1",
+            name: "Thermal Conduction, Series/Parallel Slabs & Ingenhausz",
+            formula:
+              "$$\\frac{dQ}{dt} = -kA\\frac{dT}{dx}, \\quad R_{\\text{th}} = \\frac{L}{kA}, \\quad k_{\\text{series}} = \\frac{L_1 + L_2}{\\frac{L_1}{k_1} + \\frac{L_2}{k_2}}, \\quad k_{\\text{parallel}} = \\frac{k_1 A_1 + k_2 A_2}{A_1 + A_2}$$",
+            description:
+              "Fourier steady-state heat conduction law, thermal resistance analogy, and composite walls; Ingenhausz experiment $k \\propto l^2$.",
+            keyApplication: "Composite insulation, freezing of lake ice ($t \\propto x^2$).",
+          },
+          {
+            id: "p11_rad_1",
+            name: "Stefan-Boltzmann, Wien's Law & Newton's Law of Cooling",
+            formula:
+              "$$P = e\\sigma A(T^4 - T_0^4), \\quad \\lambda_m T = b \\approx 2.898\\times 10^{-3}\\text{ m}\\cdot\\text{K}, \\quad -\\frac{d\\theta}{dt} = K(\\theta - \\theta_0)$$",
+            description:
+              "Blackbody radiation power ($\\sigma = 5.67\\times 10^{-8}\\text{ W m}^{-2}\\text{K}^{-4}$), Wien's peak wavelength shift, and Newton's cooling for small $\\Delta\\theta$.",
+            keyApplication: "Stellar surface temperatures, calorimetry radiation correction.",
+          },
+          {
+            id: "p11_ktg_1",
+            name: "Ideal Gas & Kinetic Theory of Gases",
+            formula:
+              "$$PV = nRT = \\frac{1}{3}mNc_{\\text{rms}}^2, \\quad v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}, \\quad v_{\\text{avg}} = \\sqrt{\\frac{8RT}{\\pi M}}, \\quad v_{\\text{mp}} = \\sqrt{\\frac{2RT}{M}}, \\quad \\gamma = 1 + \\frac{2}{f}$$",
+            description:
+              "Maxwell speed hierarchy ($v_{\\text{rms}} > v_{\\text{avg}} > v_{\\text{mp}}$), mean translational KE $\\frac{3}{2}k_B T$, and adiabatic index $\\gamma$ from degrees of freedom $f$.",
+            keyApplication: "Monatomic ($f=3, \\gamma=5/3$) vs. diatomic ($f=5, \\gamma=7/5$) gases.",
           },
           {
             id: "p11_firstlaw_1",
-            name: "First Law of Thermodynamics",
+            name: "First Law of Thermodynamics & Molar Heat Capacities",
             formula:
-              "$$dQ = dU + dW, \\quad dW = P dV, \\quad dU = n C_v dT, \\quad C_p - C_v = R$$",
+              "$$dQ = dU + P\\,dV, \\quad dU = nC_v dT, \\quad C_p - C_v = R, \\quad \\gamma = \\frac{C_p}{C_v}$$",
             description:
-              "Conservation of energy in thermodynamic processes; Mayer's relation for ideal gases with gas constant $R$.",
-            keyApplication:
-              "Isobaric, isochoric, isothermal, and adiabatic systems.",
-          },
-          {
-            id: "p11_gaswork_1",
-            name: "Isothermal vs. Adiabatic Work",
-            formula:
-              "$$W_{\\text{iso}} = nRT \\ln\\left(\\frac{V_2}{V_1}\\right), \\quad PV^\\gamma = \\text{const}, \\quad W_{\\text{adi}} = \\frac{nR(T_1 - T_2)}{\\gamma - 1} = \\frac{P_1 V_1 - P_2 V_2}{\\gamma - 1}$$",
-            description:
-              "Work done during reversible isothermal expansion and reversible adiabatic process ($\\gamma = C_p / C_v$).",
-            keyApplication:
-              "Gas cycles, compressors, internal combustion engines.",
-          },
-          {
-            id: "p11_carnot_1",
-            name: "Carnot Heat Engine & Refrigerator",
-            formula:
-              "$$\\eta = 1 - \\frac{Q_2}{Q_1} = 1 - \\frac{T_2}{T_1}, \\quad \\beta_{\\text{cop}} = \\frac{Q_2}{W} = \\frac{T_2}{T_1 - T_2}$$",
-            description:
-              "Maximum theoretical thermal efficiency $\\eta$ and coefficient of performance $\\beta_{\\text{cop}}$ operating between temperatures $T_1$ (source) and $T_2$ (sink).",
-            keyApplication:
-              "Second law limits, thermodynamic cycle optimization.",
+              "Internal energy change depends only on state $T$; Mayer's relation between constant-pressure and constant-volume molar heat capacities.",
+            keyApplication: "Isochoric ($W=0$), isobaric ($W=P\\Delta V$), and cyclic processes.",
           },
         ],
       },
       {
-        unitName: "Wave & Optics",
+        unitName: "Unit 5: Geometrical Optics (Mirrors, Refraction, Prisms & Lenses)",
         chapterNames: [
           "Reflection at Curved Mirrors",
-          "Refraction at Plane Surfaces",
-          "Refraction through Prisms",
-          "Lenses",
+          "Refraction, TIR & Apparent Depth",
+          "Prism Deviation & Dispersion",
+          "Lenses & Optical Instruments",
         ],
         formulas: [
           {
-            id: "p11_optics_1",
-            name: "Snell's Law & Critical Angle",
+            id: "p11_mir_1",
+            name: "Spherical Mirror, Magnification & Newton's Formula",
             formula:
-              "$$\\frac{\\sin i}{\\sin r} = \\frac{\\mu_2}{\\mu_1} = \\frac{v_1}{v_2}, \\quad \\sin C = \\frac{1}{\\mu}, \\quad \\text{Lateral Shift} = \\frac{t \\sin(i - r)}{\\cos r}$$",
+              "$$\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f} = \\frac{2}{R}, \\quad m = -\\frac{v}{u} = \\frac{f}{f - u}, \\quad x_1 x_2 = f^2$$",
             description:
-              "Law of refraction, total internal reflection condition with critical angle $C$, and shift through a glass slab of thickness $t$.",
-            keyApplication:
-              "Optical fibers, total internal reflection, prism instruments.",
+              "Cartesian sign-convention mirror formula, transverse magnification $m$, and Newton's focal-distance product $x_1 x_2 = f^2$.",
+            keyApplication: "Concave/convex mirror ray tracing and image sizing.",
+          },
+          {
+            id: "p11_optics_1",
+            name: "Snell's Law, Apparent Depth, Lateral Shift & Critical Angle",
+            formula:
+              "$$\\mu_1\\sin i = \\mu_2\\sin r, \\quad \\mu = \\frac{d_{\\text{real}}}{d_{\\text{app}}}, \\quad \\text{Shift} = t\\left(1 - \\frac{1}{\\mu}\\right), \\quad \\sin C = \\frac{\\mu_{\\text{rarer}}}{\\mu_{\\text{denser}}}$$",
+            description:
+              "Law of refraction, normal shift through a glass slab of thickness $t$, and total internal reflection (TIR) critical angle $C$.",
+            keyApplication: "Optical fibers, diamond brilliance, mirage & prism reflectors.",
           },
           {
             id: "p11_prism_1",
-            name: "Prism Refractive Index",
+            name: "Prism Deviation, Minimum Deviation & Dispersive Power",
             formula:
-              "$$\\mu = \\frac{\\sin\\left(\\frac{A + \\delta_m}{2}\\right)}{\\sin\\left(\\frac{A}{2}\\right)}, \\quad \\delta \\approx (\\mu - 1)A \\text{ (small angle)}$$",
+              "$$\\delta = i + e - A, \\quad \\mu = \\frac{\\sin\\left(\\frac{A + \\delta_m}{2}\\right)}{\\sin\\left(\\frac{A}{2}\\right)}, \\quad \\theta = (\\mu_v - \\mu_r)A, \\quad \\omega = \\frac{\\mu_v - \\mu_r}{\\mu_y - 1}$$",
             description:
-              "Minimum deviation angle $\\delta_m$ through a prism of refracting angle $A$.",
-            keyApplication: "Spectrometers, chromatic dispersion analysis.",
+              "Refracting angle $A = r_1 + r_2$, minimum deviation $\\delta_m$ (at $i=e$), angular dispersion $\\theta$, and dispersive power $\\omega$; achromatic prism condition $\\omega_1\\delta_1 + \\omega_2\\delta_2 = 0$.",
+            keyApplication: "Spectrometer refractive index & achromatic lens/prism doublets.",
           },
           {
             id: "p11_lens_1",
-            name: "Lens Maker's Formula & Thin Lens Equation",
+            name: "Lens Maker's, Thin Lens, Displacement & Combination",
             formula:
-              "$$\\frac{1}{f} = (\\mu - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right), \\quad \\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}, \\quad P = \\frac{1}{f(\\text{m})} \\text{ (Diopters)}$$",
+              "$$\\frac{1}{f} = \\left(\\frac{\\mu_L}{\\mu_m} - 1\\right)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right), \\quad \\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}, \\quad f_{\\text{disp}} = \\frac{D^2 - d^2}{4D}, \\quad \\frac{1}{F} = \\frac{1}{f_1} + \\frac{1}{f_2} - \\frac{d}{f_1 f_2}$$",
             description:
-              "Relates focal length $f$ to refractive index $\\mu$, radii of curvature $R_1, R_2$, and image/object distances $v, u$.",
-            keyApplication:
-              "Eyeglass prescriptions, camera lenses, microscopes.",
+              "Lens Maker's relation (showing focal length shift in water), Bessel displacement method ($D > 4f$), and separated lens combination power $P = 1/f(\\text{m})$.",
+            keyApplication: "Lab focal length measurement, corrective spectacles, doublets.",
+          },
+          {
+            id: "p11_inst_1",
+            name: "Simple Magnifier, Compound Microscope & Telescope",
+            formula:
+              "$$M_{\\text{simple}} = 1 + \\frac{D}{f} \\text{ (near)}, \\quad M_{\\text{micro}} = \\frac{v_o}{u_o}\\left(1 + \\frac{D}{f_e}\\right), \\quad M_{\\text{tele}} = \\frac{f_o}{f_e}\\text{ (normal), } L = f_o + f_e$$",
+            description:
+              "Angular magnification ($D = 25\\text{ cm}$) at least distance of distinct vision vs. relaxed eye ($M = D/f$ or $L f_o^{-1} D f_e^{-1}$).",
+            keyApplication: "Laboratory microscopy and astronomical refracting telescopes.",
           },
         ],
       },
       {
-        unitName: "Electricity & DC Circuits",
+        unitName: "Unit 6: Electrostatics & Capacitors (NEB Class 11)",
         chapterNames: [
-          "Electric Current",
-          "Ohmic Resistances",
-          "DC Circuits and Instruments",
+          "Electric Charge & Coulomb's Law",
+          "Electric Field, Dipole & Gauss's Law",
+          "Electric Potential & Capacitance",
         ],
         formulas: [
           {
-            id: "p11_circuits_1",
-            name: "Ohm's Law, Resistivity & Wheatstone Bridge",
+            id: "p11_elec_1",
+            name: "Coulomb's Law, Electric Field & Electric Dipole",
             formula:
-              "$$V = IR, \\quad R = \\frac{\\rho l}{A}, \\quad R_t = R_0(1 + \\alpha \\Delta t), \\quad \\frac{P}{Q} = \\frac{R}{S} \\text{ (Balanced Bridge)}$$",
+              "$$F = \\frac{1}{4\\pi\\varepsilon_0 K}\\frac{q_1 q_2}{r^2}, \\quad E_{\\text{axial}} = \\frac{2kp}{r^3}, \\quad E_{\\text{eq}} = \\frac{kp}{r^3}, \\quad \\vec{\\tau} = \\vec{p}\\times\\vec{E}, \\quad U = -\\vec{p}\\cdot\\vec{E}$$",
             description:
-              "Relationship of resistance to geometry and temperature coefficient $\\alpha$; null-deflection condition for Wheatstone bridge.",
-            keyApplication: "Resistance measurement, meter bridge experiments.",
+              "Electrostatic force in dielectric medium $K$, dipole moment $p = q\\cdot 2a$, axial vs. equatorial field ($E_{\\text{axial}} = 2E_{\\text{eq}}$), and dipole torque/energy.",
+            keyApplication: "Point charge equilibrium, molecular polarizability.",
+          },
+          {
+            id: "p11_gauss_1",
+            name: "Gauss's Law & Standard Field Distributions",
+            formula:
+              "$$\\Phi_E = \\oint \\vec{E}\\cdot d\\vec{A} = \\frac{q_{\\text{in}}}{\\varepsilon_0}, \\quad E_{\\text{line}} = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}, \\quad E_{\\text{sheet}} = \\frac{\\sigma}{2\\varepsilon_0}, \\quad E_{\\text{conductor}} = \\frac{\\sigma}{\\varepsilon_0}$$",
+            description:
+              "Electric flux enclosed; fields for infinite line charge, infinite non-conducting sheet, and outside/inside a spherical shell ($E_{\\text{in}} = 0$).",
+            keyApplication: "Symmetrical charge distributions, Faraday cage shielding.",
+          },
+          {
+            id: "p11_cap_1",
+            name: "Electric Potential, Capacitors & Common Potential",
+            formula:
+              "$$V = \\frac{kq}{r}, \\quad E = -\\frac{dV}{dr}, \\quad C = \\frac{K\\varepsilon_0 A}{d}, \\quad U = \\frac{1}{2}CV^2, \\quad V_{\\text{com}} = \\frac{C_1 V_1 + C_2 V_2}{C_1 + C_2}, \\quad \\Delta U = \\frac{C_1 C_2 (V_1 - V_2)^2}{2(C_1 + C_2)}$$",
+            description:
+              "Capacitance with full/partial dielectric ($d - t + t/K$), series/parallel combinations, and energy loss upon charge sharing.",
+            keyApplication: "Defibrillators, camera flashes, RC decoupling.",
+          },
+        ],
+      },
+      {
+        unitName: "Unit 7: Nuclear Fundamentals & Astrophysics (NEB Class 11)",
+        chapterNames: [
+          "Nucleus, Mass Defect & Binding Energy",
+          "Particle Physics (Quarks & Leptons)",
+          "Astrophysics & Cosmology",
+        ],
+        formulas: [
+          {
+            id: "p11_nuc_1",
+            name: "Nuclear Radius, Mass Defect & Binding Energy",
+            formula:
+              "$$R = R_0 A^{1/3}\\;(R_0 \\approx 1.2\\text{ fm}), \\quad \\Delta m = [Z m_p + (A-Z)m_n] - M_{\\text{nuc}}, \\quad \\text{BE} = \\Delta m\\cdot 931.5\\text{ MeV}$$",
+            description:
+              "Constant nuclear density independent of mass number $A$; mass-energy equivalence $1\\text{ amu} \\approx 931.5\\text{ MeV}$ and quark composition ($p=uud, n=udd$).",
+            keyApplication: "Nuclear stability curve (Fe-56 peak), elementary particle conservation.",
+          },
+          {
+            id: "p11_astro_1",
+            name: "Hubble's Law, Schwarzschild Radius & Stellar Limits",
+            formula:
+              "$$v = H_0 d, \\quad t_{\\text{universe}} \\approx \\frac{1}{H_0}, \\quad R_s = \\frac{2GM}{c^2}, \\quad M_{\\text{Chandrasekhar}} = 1.4\\,M_{\\odot}$$",
+            description:
+              "Cosmological galaxy recession velocity ($H_0 \\approx 70\\text{ km s}^{-1}\\text{Mpc}^{-1}$), black-hole event horizon radius $R_s$, and white dwarf mass ceiling.",
+            keyApplication: "Big Bang expansion evidence, stellar evolution endpoints.",
           },
         ],
       },
@@ -216,147 +369,393 @@ export const formulaSheets: Record<string, SubjectFormulaSheet> = {
   },
 
   // ==========================================
-  // PHYSICS GRADE 12
+  // PHYSICS GRADE 12 (NEB CDC NEPAL)
   // ==========================================
   Physics_12: {
     subject: "Physics",
     grade: 12,
     title: "Grade 12 Physics Formula Cheatsheet",
     description:
-      "Rotational mechanics, wave optics, electromagnetism, and modern nuclear physics for NEB Grade 12.",
+      "Complete NEB Class 12 Physics formulas covering Rotational Dynamics, Fluid Mechanics, SHM, Thermodynamics II, Waves & Acoustics, Wave Optics, DC Circuits & Thermoelectricity, Magnetism, EMI, AC, EM Waves, Modern Physics, Semiconductors & Communications.",
     units: [
       {
-        unitName: "Rotational Dynamics & SHM",
-        chapterNames: ["Rotational Dynamics", "Periodic Motion"],
+        unitName: "Unit 1: Rotational Dynamics & Simple Harmonic Motion",
+        chapterNames: [
+          "Moment of Inertia & Torque",
+          "Angular Momentum & Rolling Motion",
+          "Simple Harmonic Motion (SHM)",
+        ],
         formulas: [
           {
             id: "p12_rot_1",
-            name: "Rotational Motion & Moment of Inertia",
+            name: "Torque, Angular Momentum & Moment of Inertia Theorems",
             formula:
-              "$$\\tau = I\\alpha, \\quad L = I\\omega, \\quad KE_{\\text{rot}} = \\frac{1}{2}I\\omega^2, \\quad I_{\\text{total}} = I_{cm} + M d^2 \\text{ (Parallel Axis)}$$",
+              "$$\\tau = I\\alpha, \\quad L = I\\omega = \\vec{r}\\times\\vec{p}, \\quad I = I_{cm} + Md^2 \\text{ (Parallel)}, \\quad I_z = I_x + I_y \\text{ (Perpendicular)}$$",
             description:
-              "Torque $\\tau$, angular momentum $L$, rotational kinetic energy, and Steiner parallel axis theorem.",
-            keyApplication:
-              "Flywheels, rolling without slipping on inclined plane ($a = \\frac{g\\sin\\theta}{1 + I/MR^2}$).",
+              "Standard $I$: Ring $MR^2$, Disc/Cylinder $\\frac{1}{2}MR^2$, Solid Sphere $\\frac{2}{5}MR^2$, Hollow Sphere $\\frac{2}{3}MR^2$, Rod (center) $\\frac{1}{12}ML^2$, Rod (end) $\\frac{1}{3}ML^2$.",
+            keyApplication: "Flywheels, ice-skater spin conservation ($I_1\\omega_1 = I_2\\omega_2$).",
+          },
+          {
+            id: "p12_roll_1",
+            name: "Rolling Kinetic Energy & Inclined Plane Acceleration",
+            formula:
+              "$$K_{\\text{total}} = \\frac{1}{2}mv^2\\left(1 + \\frac{k^2}{R^2}\\right), \\quad a_{\\text{roll}} = \\frac{g\\sin\\theta}{1 + k^2/R^2}, \\quad v_{\\text{bot}} = \\sqrt{\\frac{2gh}{1 + k^2/R^2}}$$",
+            description:
+              "Pure rolling ($v = \\omega R$) acceleration down an incline of angle $\\theta$; radius of gyration $k = \\sqrt{I/M}$ determines race winners (Solid Sphere fastest).",
+            keyApplication: "Rolling cylinders/spheres without slipping.",
           },
           {
             id: "p12_shm_1",
-            name: "Simple Harmonic Motion (SHM)",
+            name: "SHM Kinematics, Energy & Pendulum/Spring Systems",
             formula:
-              "$$x = A\\sin(\\omega t + \\phi), \\quad v = \\omega\\sqrt{A^2 - x^2}, \\quad a = -\\omega^2 x, \\quad T_{\\text{spring}} = 2\\pi\\sqrt{\\frac{m}{k}}, \\quad T_{\\text{pendulum}} = 2\\pi\\sqrt{\\frac{l}{g}}$$",
+              "$$x = A\\sin(\\omega t + \\phi), \\quad v = \\omega\\sqrt{A^2 - x^2}, \\quad a = -\\omega^2 x, \\quad T_{\\text{spring}} = 2\\pi\\sqrt{\\frac{m}{k}}, \\quad T_{\\text{pend}} = 2\\pi\\sqrt{\\frac{L}{g}}$$",
             description:
-              "Displacement, velocity, acceleration, and oscillation period of ideal mass-spring and simple pendulum systems.",
-            keyApplication:
-              "Vibrational analysis, clock mechanisms, resonance.",
+              "Total energy $E = \\frac{1}{2}m\\omega^2 A^2$; $K = U$ at $x = A/\\sqrt{2}$; Seconds pendulum $T = 2\\text{ s}$ ($L \\approx 0.993\\text{ m}$); series $k_{\\text{eq}}^{-1} = k_1^{-1}+k_2^{-1}$, parallel $k_{\\text{eq}} = k_1+k_2$.",
+            keyApplication: "Physical pendulum ($2\\pi\\sqrt{I/mgd}$), U-tube liquid oscillations.",
           },
         ],
       },
       {
-        unitName: "Wave Optics & Interference",
+        unitName: "Unit 2: Fluid Statics, Surface Tension, Viscosity & Dynamics",
         chapterNames: [
-          "Wave Motion",
-          "Interference",
-          "Diffraction",
-          "Polarization",
+          "Hydrostatics & Archimedes",
+          "Surface Tension & Capillarity",
+          "Viscosity, Stokes' Law & Bernoulli",
         ],
         formulas: [
           {
-            id: "p12_doppler_1",
-            name: "Doppler Effect for Sound",
+            id: "p12_surf_1",
+            name: "Surface Tension, Excess Pressure & Capillary Rise",
             formula:
-              "$$f' = f \\left(\\frac{v \\pm v_o}{v \\mp v_s}\\right), \\quad v_{\\text{sound}} = \\sqrt{\\frac{\\gamma P}{\\rho}} = \\sqrt{\\frac{\\gamma R T}{M}}$$",
+              "$$T = \\frac{F}{L} = \\frac{W}{\\Delta A}, \\quad \\Delta P_{\\text{drop}} = \\frac{2T}{R}, \\quad \\Delta P_{\\text{bubble}} = \\frac{4T}{R}, \\quad h = \\frac{2T\\cos\\theta}{r\\rho g}$$",
             description:
-              "Observed frequency $f'$ when source and observer are in relative motion through medium of sound speed $v$ (Laplace formula).",
-            keyApplication: "Acoustic sirens, radar speed guns, red-shift.",
+              "Surface energy per unit area equals surface tension; Jurin's capillary rise ($h \\propto 1/r$) with contact angle $\\theta$; coalescence $W = 4\\pi T(n R^2 - R_{\\text{big}}^2)$.",
+            keyApplication: "Soap films, wetting vs. non-wetting mercury depression.",
           },
+          {
+            id: "p12_visc_1",
+            name: "Newton's Viscosity, Stokes' Law, Terminal Speed & Poiseuille",
+            formula:
+              "$$F = \\eta A\\frac{dv}{dy}, \\quad F_{\\text{drag}} = 6\\pi\\eta r v, \\quad v_t = \\frac{2 r^2 (\\rho - \\sigma)g}{9\\eta}, \\quad Q = \\frac{V}{t} = \\frac{\\pi P r^4}{8\\eta L}$$",
+            description:
+              "Viscous drag on spheres, terminal velocity ($v_t \\propto r^2$), and Poiseuille's laminar volume flow rate ($Q \\propto r^4$).",
+            keyApplication: "Millikan oil-drop force balance, blood flow & capillary viscometry.",
+          },
+          {
+            id: "p12_bern_1",
+            name: "Continuity Equation, Bernoulli's Theorem & Torricelli",
+            formula:
+              "$$A_1 v_1 = A_2 v_2, \\quad P + \\frac{1}{2}\\rho v^2 + \\rho gh = \\text{const}, \\quad v_{\\text{efflux}} = \\sqrt{2gh}, \\quad R_e = \\frac{\\rho v D}{\\eta}$$",
+            description:
+              "Incompressible steady ideal fluid energy conservation, orifice efflux speed $v_{\\text{efflux}}$, and Reynolds number ($R_e < 2000$ laminar).",
+            keyApplication: "Venturimeter flow rate, Pitot tube, aerofoil lift, atomizer.",
+          },
+        ],
+      },
+      {
+        unitName: "Unit 3: Thermodynamics II (Cycles, Engines & Entropy)",
+        chapterNames: [
+          "Isothermal & Adiabatic Processes",
+          "Carnot Engine & Refrigerator",
+          "Entropy & Second Law",
+        ],
+        formulas: [
+          {
+            id: "p12_gaswork_1",
+            name: "Isothermal, Adiabatic & Polytropic Work",
+            formula:
+              "$$W_{\\text{iso}} = nRT\\ln\\left(\\frac{V_2}{V_1}\\right), \\quad PV^\\gamma = \\text{const}, \\quad TV^{\\gamma-1} = \\text{const}, \\quad W_{\\text{adi}} = \\frac{P_1 V_1 - P_2 V_2}{\\gamma - 1} = \\frac{nR(T_1 - T_2)}{\\gamma - 1}$$",
+            description:
+              "Adiabatic slope is $\\gamma$ times isothermal slope on a $P$-$V$ diagram ($|dP/dV|_{\\text{adi}} = \\gamma |dP/dV|_{\\text{iso}}$).",
+            keyApplication: "Compressors, rapid gas expansion cooling, $P$-$V$ cycle area.",
+          },
+          {
+            id: "p12_carnot_1",
+            name: "Carnot Efficiency, Petrol/Diesel & Refrigerator COP",
+            formula:
+              "$$\\eta = 1 - \\frac{Q_2}{Q_1} = 1 - \\frac{T_2}{T_1}, \\quad \\eta_{\\text{Otto}} = 1 - \\frac{1}{r^{\\gamma-1}}, \\quad \\beta_{\\text{COP}} = \\frac{Q_2}{W} = \\frac{T_2}{T_1 - T_2} = \\frac{1 - \\eta}{\\eta}$$",
+            description:
+              "Maximum theoretical efficiency between hot source $T_1$ and cold sink $T_2$ (Kelvin); heat pump $\\text{COP}_{\\text{HP}} = \\beta_{\\text{ref}} + 1$.",
+            keyApplication: "Heat engine efficiency limits, Otto compression ratio $r$.",
+          },
+          {
+            id: "p12_ent_1",
+            name: "Entropy Change & Clausius Inequality",
+            formula:
+              "$$\\Delta S = \\int \\frac{dQ_{\\text{rev}}}{T}, \\quad \\Delta S_{\\text{iso}} = nR\\ln\\left(\\frac{V_2}{V_1}\\right), \\quad \\Delta S_{\\text{phase}} = \\frac{mL}{T}, \\quad \\Delta S_{\\text{univ}} \\ge 0$$",
+            description:
+              "Entropy remains constant in reversible adiabatic (isentropic) steps and always increases in irreversible spontaneous processes.",
+            keyApplication: "Melting/vaporization entropy, arrow of thermodynamic time.",
+          },
+        ],
+      },
+      {
+        unitName: "Unit 4: Waves, Pipes, Strings & Acoustics",
+        chapterNames: [
+          "Progressive & Stationary Waves",
+          "Waves in Strings & Organ Pipes",
+          "Beats, Acoustics & Doppler Effect",
+        ],
+        formulas: [
+          {
+            id: "p12_wave_1",
+            name: "Progressive Wave, Laplace Sound Speed & Intensity",
+            formula:
+              "$$y = A\\sin(\\omega t - kx), \\quad v = f\\lambda = \\frac{\\omega}{k}, \\quad v_{\\text{sound}} = \\sqrt{\\frac{\\gamma P}{\\rho}} = \\sqrt{\\frac{\\gamma RT}{M}}, \\quad I = 2\\pi^2 f^2 A^2 \\rho v$$",
+            description:
+              "Wave equation ($k = 2\\pi/\\lambda$), adiabatic Laplace correction for sound in gases ($v \\propto \\sqrt{T}$), and wave intensity ($I \\propto f^2 A^2$).",
+            keyApplication: "Temperature/humidity effect on sound speed in air.",
+          },
+          {
+            id: "p12_str_1",
+            name: "Standing Waves in Stretched Strings & Organ Pipes",
+            formula:
+              "$$f_{\\text{string}} = \\frac{p}{2L}\\sqrt{\\frac{T}{\\mu}}, \\quad f_{\\text{open}} = \\frac{n v}{2(L + 2e)}\\;(n=1,2,3..), \\quad f_{\\text{closed}} = \\frac{(2n-1)v}{4(L + e)}$$",
+            description:
+              "Sonometer string harmonics (all harmonics); Open pipe has all harmonics while Closed pipe supports only odd harmonics; end correction $e \\approx 0.6r$ and resonance tube $v = 2f(l_2 - l_1)$.",
+            keyApplication: "Sonometer tuning, resonance air column lab experiment.",
+          },
+          {
+            id: "p12_acous_1",
+            name: "Beats, Decibel Level, Sabine Reverberation & Doppler",
+            formula:
+              "$$f_{\\text{beat}} = |f_1 - f_2|, \\quad \\beta_{\\text{dB}} = 10\\log_{10}\\left(\\frac{I}{I_0}\\right), \\quad T_R = \\frac{0.165\\,V}{\\sum a_i S_i}, \\quad f' = f\\left(\\frac{v \\pm v_o}{v \\mp v_s}\\right)$$",
+            description:
+              "Threshold intensity $I_0 = 10^{-12}\\text{ W/m}^2$, auditorium reverberation time $T_R$, and acoustic Doppler frequency shift.",
+            keyApplication: "Tuning forks (waxing/filing), concert hall acoustics, ambulance siren.",
+          },
+        ],
+      },
+      {
+        unitName: "Unit 5: Wave Optics (Interference, Diffraction & Polarization)",
+        chapterNames: [
+          "Huygens' Principle & Interference (YDSE)",
+          "Fraunhofer Diffraction & Grating",
+          "Polarization, Malus & Brewster",
+        ],
+        formulas: [
           {
             id: "p12_interf_1",
-            name: "Young's Double Slit & Brewster's Law",
+            name: "Coherent Intensity & Young's Double Slit (YDSE)",
             formula:
-              "$$\\beta = \\frac{\\lambda D}{d}, \\quad y_n = n\\frac{\\lambda D}{d} \\text{ (Bright)}, \\quad a\\sin\\theta = n\\lambda \\text{ (Diffraction min)}, \\quad \\mu = \\tan i_p$$",
+              "$$I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\phi = 4I_0\\cos^2\\left(\\frac{\\phi}{2}\\right), \\quad \\beta = \\frac{\\lambda D}{d}, \\quad \\Delta x_{\\text{slab}} = \\frac{(\\mu - 1)t D}{d}$$",
             description:
-              "Fringe separation $\\beta$ with slit spacing $d$ and screen distance $D$; Brewster polarizing angle $i_p$.",
-            keyApplication:
-              "Wavelength calibration, anti-reflective coatings, glare reduction.",
+              "Phase-path link $\\phi = \\frac{2\\pi}{\\lambda}\\Delta x$; fringe visibility $V = \\frac{I_{\\max}-I_{\\min}}{I_{\\max}+I_{\\min}}$; thin glass slab shifts central fringe toward the slab.",
+            keyApplication: "Wavelength determination, thin-film interference ($2\\mu t\\cos r = n\\lambda$).",
+          },
+          {
+            id: "p12_diff_1",
+            name: "Single-Slit Diffraction, Grating & Resolving Power",
+            formula:
+              "$$a\\sin\\theta = n\\lambda\\text{ (Minima)}, \\quad \\text{Central Width} = \\frac{2\\lambda D}{a}, \\quad (a+b)\\sin\\theta = n\\lambda, \\quad \\theta_{\\text{min}} = \\frac{1.22\\lambda}{D}$$",
+            description:
+              "Single-slit minima vs. diffraction grating principal maxima ($N = 1/(a+b)$ lines/m); Rayleigh resolution limit for circular apertures.",
+            keyApplication: "Optical spectroscopy, telescope & microscope resolving limits.",
+          },
+          {
+            id: "p12_pol_1",
+            name: "Malus's Law & Brewster's Law",
+            formula:
+              "$$I = I_0\\cos^2\\theta, \\quad \\mu = \\tan i_p, \\quad i_p + r = 90^\\circ$$",
+            description:
+              "Transmitted polarized intensity ($I_0/2$ after first polarizer from unpolarized beam) and reflected light complete polarization at Brewster angle $i_p$.",
+            keyApplication: "Polaroid sunglasses, LCD screens, optical stress analysis.",
           },
         ],
       },
       {
-        unitName: "Electricity & Magnetism",
+        unitName: "Unit 6: Current Electricity, DC Circuits & Thermoelectricity",
         chapterNames: [
-          "Coulombs Law and Capacitance",
-          "Electromagnetic Induction",
-          "Alternating Currents",
+          "Drift Velocity, Ohm's Law & Stretching",
+          "Kirchhoff's Laws, Bridges & Potentiometer",
+          "Joule Heating & Thermoelectricity (Seebeck)",
         ],
         formulas: [
           {
-            id: "p12_cap_1",
-            name: "Capacitors & Energy Storage",
+            id: "p12_curr_1",
+            name: "Drift Velocity, Resistance, Temperature & Wire Stretching",
             formula:
-              "$$C = \\frac{\\varepsilon_0 A}{d}, \\quad C_k = k\\frac{\\varepsilon_0 A}{d}, \\quad U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C} = \\frac{1}{2}QV, \\quad u_E = \\frac{1}{2}\\varepsilon_0 E^2$$",
+              "$$I = neAv_d, \\quad R = \\frac{\\rho L}{A}, \\quad R_t = R_0(1 + \\alpha\\Delta t), \\quad R_{\\text{stretched}} = n^2 R_0\\;(L \\to nL) = n^4 R_0\\;(r \\to r/n)$$",
             description:
-              "Parallel plate capacitance with dielectric constant $k$, electrostatic energy $U$, and electric energy density $u_E$.",
-            keyApplication: "Filter circuits, flash lamps, power decoupling.",
+              "Microscopic current ($J = \\sigma E$), positive $\\alpha$ for metals vs. negative $\\alpha$ for semiconductors, and constant-volume wire drawing.",
+            keyApplication: "Conductors, RTD thermometers, cable sizing.",
+          },
+          {
+            id: "p12_dc_1",
+            name: "Cells, Maximum Power, Wheatstone & Potentiometer",
+            formula:
+              "$$V = E - Ir, \\quad P_{\\max} = \\frac{E^2}{4r}\\;(R = r), \\quad \\frac{P}{Q} = \\frac{R}{S}, \\quad \\frac{E_1}{E_2} = \\frac{l_1}{l_2}, \\quad r = R\\left(\\frac{l_1}{l_2} - 1\\right)$$",
+            description:
+              "Terminal PD, Jacobi maximum power theorem, Wheatstone/Meter Bridge null balance, and Potentiometer zero-current EMF & internal resistance measurement.",
+            keyApplication: "Kirchhoff loop analysis, galvanometer conversion (Shunt $S = \\frac{I_g G}{I - I_g}$, Multiplier $R = \\frac{V}{I_g} - G$).",
+          },
+          {
+            id: "p12_thermo_1",
+            name: "Joule Heating & Seebeck Thermoelectric Effect",
+            formula:
+              "$$H = I^2 Rt = \\frac{V^2}{R}t, \\quad E = \\alpha\\theta + \\frac{1}{2}\\beta\\theta^2, \\quad \\theta_n = -\\frac{\\alpha}{\\beta}, \\quad \\theta_i = 2\\theta_n - \\theta_c$$",
+            description:
+              "Parabolic thermo-EMF vs. hot-junction temperature $\\theta$ (cold at $\\theta_c = 0^\\circ\\text{C}$), neutral temperature $\\theta_n$ (max EMF), and inversion temperature $\\theta_i$.",
+            keyApplication: "Thermocouple pyrometers, Peltier cooling, Thomson effect.",
+          },
+        ],
+      },
+      {
+        unitName: "Unit 7: Magnetism, Geomagnetism, EMI, AC & EM Waves",
+        chapterNames: [
+          "Biot-Savart, Ampere's Law & Lorentz Force",
+          "Earth's Magnetism, Hall Effect & Hysteresis",
+          "Faraday-Lenz EMI & Inductance",
+          "Alternating Current (LCR), Maxwell & EM Waves",
+        ],
+        formulas: [
+          {
+            id: "p12_mag_1",
+            name: "Biot-Savart, Straight Wire, Coil & Solenoid Fields",
+            formula:
+              "$$B_{\\text{wire}} = \\frac{\\mu_0 I}{2\\pi r}, \\quad B_{\\text{loop}} = \\frac{\\mu_0 I}{2R}, \\quad B_{\\text{sol}} = \\mu_0 nI, \\quad \\frac{F}{L} = \\frac{\\mu_0 I_1 I_2}{2\\pi d}$$",
+            description:
+              "Magnetic fields from straight conductor, circular loop center, long solenoid ($n = N/L$), and force per unit length defining the SI Ampere.",
+            keyApplication: "Moving-coil galvanometers ($I = k\\theta / NAB$), Helmholtz coils.",
+          },
+          {
+            id: "p12_lor_1",
+            name: "Lorentz Force, Cyclotron & Hall Voltage",
+            formula:
+              "$$\\vec{F} = q(\\vec{E} + \\vec{v}\\times\\vec{B}), \\quad r = \\frac{mv}{qB}, \\quad f_c = \\frac{qB}{2\\pi m}, \\quad V_H = \\frac{BI}{nqt}$$",
+            description:
+              "Circular cyclotron frequency independent of speed, helical pitch $v\\cos\\theta\\cdot T$, and Hall voltage identifying $p$-type vs. $n$-type charge carriers.",
+            keyApplication: "Mass spectrometers, velocity selectors ($v = E/B$), Hall probes.",
+          },
+          {
+            id: "p12_geo_1",
+            name: "Earth's Magnetism & Curie-Weiss Magnetic Materials",
+            formula:
+              "$$B_H = B\\cos\\delta, \\quad B_V = B\\sin\\delta, \\quad \\tan\\delta = \\frac{B_V}{B_H}, \\quad \\mu_r = 1 + \\chi, \\quad \\chi = \\frac{C}{T}\\text{ (Curie)}$$",
+            description:
+              "Dip angle $\\delta$ ($0^\\circ$ equator, $90^\\circ$ poles), magnetic declination, diamagnetic ($\\chi < 0$), paramagnetic ($\\chi > 0$), and ferromagnetic hysteresis.",
+            keyApplication: "Tangent galvanometer ($I \\propto \\tan\\theta$), transformer soft-iron cores.",
           },
           {
             id: "p12_emi_1",
-            name: "Faraday's Law, Biot-Savart & Lorentz Force",
+            name: "Faraday's Law, Motional EMF, Inductance & Transformers",
             formula:
-              "$$\\mathcal{E} = -N\\frac{d\\Phi_B}{dt}, \\quad e = -L\\frac{dI}{dt}, \\quad dB = \\frac{\\mu_0}{4\\pi}\\frac{I dl \\sin\\theta}{r^2}, \\quad \\vec{F} = q(\\vec{v} \\times \\vec{B})$$",
+              "$$\\mathcal{E} = -N\\frac{d\\Phi_B}{dt}, \\quad \\mathcal{E}_{\\text{mot}} = Blv, \\quad e = -L\\frac{dI}{dt}, \\quad U_B = \\frac{1}{2}LI^2, \\quad \\frac{V_s}{V_p} = \\frac{N_s}{N_p} = \\frac{I_p}{I_s}$$",
             description:
-              "Induced EMF in coils with self-inductance $L$, magnetic flux $\\Phi_B$, Biot-Savart magnetic field, and magnetic Lorentz force.",
-            keyApplication: "Transformers, dynamos, galvanometers, cyclotrons.",
+              "Lenz's conservation sign, rotating rod EMF $\\frac{1}{2}B\\omega L^2$, solenoid self-inductance $L = \\mu_0 n^2 A l$, mutual inductance $M = k\\sqrt{L_1 L_2}$, and ideal transformer ratio.",
+            keyApplication: "AC generators ($\\mathcal{E}_0 = NBA\\omega$), eddy-current brakes, grid transmission.",
           },
           {
-            id: "p12_lcr_1",
-            name: "LCR Series AC Circuit",
+            id: "p12_ac_1",
+            name: "AC RMS Values, Series LCR Impedance, Resonance & Power",
             formula:
-              "$$Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\quad X_L = 2\\pi f L, \\quad X_C = \\frac{1}{2\\pi f C}, \\quad f_r = \\frac{1}{2\\pi\\sqrt{LC}}, \\quad \\cos\\phi = \\frac{R}{Z}$$",
+              "$$I_{\\text{rms}} = \\frac{I_0}{\\sqrt{2}}, \\quad Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\quad f_r = \\frac{1}{2\\pi\\sqrt{LC}}, \\quad Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}}, \\quad P = V_{\\text{rms}}I_{\\text{rms}}\\cos\\phi$$",
             description:
-              "Impedance $Z$, inductive reactance $X_L$, capacitive reactance $X_C$, resonant frequency $f_r$, and power factor $\\cos\\phi$.",
-            keyApplication:
-              "Radio tuning, impedance matching, power grid transmission.",
+              "Reactances $X_L = 2\\pi f L$, $X_C = \\frac{1}{2\\pi f C}$; phase $\\tan\\phi = \\frac{X_L - X_C}{R}$; power factor $\\cos\\phi = R/Z$; wattless current $I_{\\text{rms}}\\sin\\phi$.",
+            keyApplication: "Radio tuning circuits, bandwidth $\\Delta f = f_r/Q$, choke coils.",
+          },
+          {
+            id: "p12_emw_1",
+            name: "Maxwell's Displacement Current & Electromagnetic Waves",
+            formula:
+              "$$I_d = \\varepsilon_0\\frac{d\\Phi_E}{dt}, \\quad c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = \\frac{E_0}{B_0}, \\quad S = \\frac{1}{\\mu_0}(\\vec{E}\\times\\vec{B}), \\quad I_{\\text{avg}} = \\frac{1}{2}c\\varepsilon_0 E_0^2$$",
+            description:
+              "Modified Ampere-Maxwell law, transverse $E \\perp B \\perp c$ propagation, equal electric & magnetic energy densities, and radiation pressure ($I/c$ absorbed, $2I/c$ reflected).",
+            keyApplication: "EM spectrum ordering, antennas, solar sails.",
           },
         ],
       },
       {
-        unitName: "Modern Physics & Nuclear Physics",
+        unitName: "Unit 8: Modern Physics, X-Rays, Nuclear & Seismology",
         chapterNames: [
-          "Electrons and Photons",
-          "Atomic Structure",
-          "Nuclear Physics",
-          "Semiconductors",
+          "Cathode Rays, Millikan & Photoelectric Effect",
+          "X-Rays, Bragg & Moseley's Law",
+          "Bohr Atom & Radioactivity",
+          "Recent Trends: Lasers, Nanotech & Seismology",
         ],
         formulas: [
           {
             id: "p12_pe_1",
-            name: "Einstein's Photoelectric Equation",
+            name: "Photoelectric Effect, de Broglie & Heisenberg Uncertainty",
             formula:
-              "$$hf = \\Phi + KE_{\\max} = hf_0 + eV_s, \\quad \\lambda = \\frac{h}{p} = \\frac{h}{mv} = \\frac{h}{\\sqrt{2m e V}}$$",
+              "$$hf = \\Phi_0 + K_{\\max} = hf_0 + eV_s, \\quad \\lambda = \\frac{h}{mv} = \\frac{h}{\\sqrt{2meV}}, \\quad \\Delta x\\,\\Delta p \\ge \\frac{h}{4\\pi}$$",
             description:
-              "Photoelectric emission with work function $\\Phi$, threshold frequency $f_0$, stopping potential $V_s$, and de Broglie matter wavelength $\\lambda$.",
-            keyApplication:
-              "Photocells, electron microscopy, quantum mechanics.",
+              "Photon energy $E = \\frac{12400\\text{ eV}\\cdot\\text{\\AA}}{\\lambda(\\text{\\AA})}$; Millikan droplet $qE = mg$; electron de Broglie $\\lambda(\\text{\\AA}) \\approx 12.27/\\sqrt{V}$.",
+            keyApplication: "Photocells, electron diffraction, STM quantum tunneling.",
+          },
+          {
+            id: "p12_xray_1",
+            name: "X-Ray Cutoff Wavelength, Bragg's Law & Moseley's Law",
+            formula:
+              "$$\\lambda_{\\min} = \\frac{hc}{eV} \\approx \\frac{12400}{V}\\text{ \\AA}, \\quad 2d\\sin\\theta = n\\lambda, \\quad \\sqrt{f} = a(Z - b)$$",
+            description:
+              "Bremsstrahlung minimum cutoff depends only on accelerating voltage $V$; Bragg crystal diffraction; Moseley atomic-number $Z$ identification.",
+            keyApplication: "Medical radiography, crystallography, elemental X-ray spectroscopy.",
           },
           {
             id: "p12_bohr_1",
-            name: "Bohr Hydrogen Atom & Rydberg Formula",
+            name: "Bohr Hydrogen Atom, Spectral Series & Radioactivity",
             formula:
-              "$$r_n = 0.529 \\frac{n^2}{Z} \\text{ \\AA}, \\quad E_n = -13.6 \\frac{Z^2}{n^2} \\text{ eV}, \\quad \\frac{1}{\\lambda} = R_H \\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)$$",
+              "$$r_n = 0.529\\frac{n^2}{Z}\\text{ \\AA}, \\quad E_n = -13.6\\frac{Z^2}{n^2}\\text{ eV}, \\quad \\frac{1}{\\lambda} = R_H Z^2\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right), \\quad N = N_0 e^{-\\lambda t}, \\quad T_{1/2} = \\frac{0.693}{\\lambda}$$",
             description:
-              "Quantized radii, total orbital energy levels, and emission spectral lines (Lyman, Balmer, Paschen).",
-            keyApplication:
-              "Hydrogen emission spectroscopy, stellar composition.",
+              "Lyman ($n_1=1$, UV), Balmer ($n_1=2$, Visible), Paschen ($n_1=3$, IR); Activity $A = \\lambda N$ (Bq, Ci), mean life $\\tau = 1/\\lambda = 1.44\\,T_{1/2}$, $N = N_0(1/2)^{t/T_{1/2}}$.",
+            keyApplication: "Hydrogen spectroscopy, Carbon-14 dating, nuclear Q-value.",
           },
           {
-            id: "p12_radio_1",
-            name: "Radioactive Decay Law",
+            id: "p12_seis_1",
+            name: "Seismology Epicenter Distance & Laser Coherence",
             formula:
-              "$$N(t) = N_0 e^{-\\lambda t}, \\quad T_{1/2} = \\frac{\\ln 2}{\\lambda} = \\frac{0.693}{\\lambda}, \\quad \\tau = \\frac{1}{\\lambda}, \\quad E = \\Delta m c^2$$",
+              "$$d_{\\text{epicenter}} \\approx \\Delta t_{S-P} \\left(\\frac{v_P v_S}{v_P - v_S}\\right), \\quad \\text{Population Inversion: } N_2 > N_1$$",
             description:
-              "Exponential decay with decay constant $\\lambda$, half-life $T_{1/2}$, mean lifetime $\\tau$, and nuclear mass defect energy conversion.",
-            keyApplication:
-              "Carbon-14 dating, nuclear fission/fusion, medical radiotherapy.",
+              "Earthquake P-waves (longitudinal, faster) vs. S-waves (transverse, stopped by liquid outer core); stimulated emission LASER conditions.",
+            keyApplication: "Nepal earthquake epicenter triangulation, optical holography & fiber lasers.",
+          },
+        ],
+      },
+      {
+        unitName: "Unit 9: Semiconductors, Digital Logic & Communications",
+        chapterNames: [
+          "Energy Bands, Diodes & Rectifiers",
+          "BJT Transistors & Amplifiers",
+          "Boolean Algebra & Logic Gates",
+          "Modulation, Optical Fiber & Satellites",
+        ],
+        formulas: [
+          {
+            id: "p12_semi_1",
+            name: "Mass Action Law, Conductivity & Rectifiers",
+            formula:
+              "$$n_e n_h = n_i^2, \\quad \\sigma = e(n_e\\mu_e + n_h\\mu_h), \\quad I = I_0\\left(e^{eV/\\eta k_B T} - 1\\right), \\quad \\eta_{\\text{HW}} = 40.6\\%, \\quad \\eta_{\\text{FW}} = 81.2\\%$$",
+            description:
+              "Si barrier $\\approx 0.7\\text{ V}$, Ge $\\approx 0.3\\text{ V}$; Zener diode voltage regulation in reverse breakdown; full-wave ripple frequency $2f$.",
+            keyApplication: "DC power supplies, LED/solar cells, voltage regulators.",
+          },
+          {
+            id: "p12_bjt_1",
+            name: "BJT Currents, Current Gains & CE Amplifier",
+            formula:
+              "$$I_E = I_B + I_C, \\quad \\alpha = \\frac{I_C}{I_E}, \\quad \\beta = \\frac{I_C}{I_B} = \\frac{\\alpha}{1 - \\alpha}, \\quad A_v = -\\beta\\frac{R_L}{R_{\\text{in}}}$$",
+            description:
+              "Common-emitter (CE) configuration provides $180^\\circ$ phase inversion and high voltage/power gain ($A_p = \\beta A_v$).",
+            keyApplication: "Audio/RF signal amplification, digital switching.",
+          },
+          {
+            id: "p12_logic_1",
+            name: "Boolean Identities & De Morgan's Theorems",
+            formula:
+              "$$\\overline{A + B} = \\overline{A}\\cdot\\overline{B}, \\quad \\overline{A\\cdot B} = \\overline{A} + \\overline{B}, \\quad A \\oplus B = A\\overline{B} + \\overline{A}B$$",
+            description:
+              "Universal gates NAND and NOR can synthesize NOT, AND, OR, and XOR; fundamental identities $A + \\overline{A} = 1$, $A + AB = A$.",
+            keyApplication: "Combinational digital logic, half/full adders, microcontrollers.",
+          },
+          {
+            id: "p12_comm_1",
+            name: "AM/FM Modulation, Line-of-Sight & Optical Fiber",
+            formula:
+              "$$m_a = \\frac{A_m}{A_c}, \\quad \\text{BW}_{\\text{AM}} = 2f_m, \\quad P_t = P_c\\left(1 + \\frac{m_a^2}{2}\\right), \\quad d_{\\text{LOS}} = \\sqrt{2Rh_T} + \\sqrt{2Rh_R}, \\quad \\text{NA} = \\sqrt{\\mu_1^2 - \\mu_2^2}$$",
+            description:
+              "Modulation index ($m_a \\le 1$ avoids overmodulation distortion), antenna height horizon range, and optical fiber numerical aperture $\\text{NA} = \\sin\\theta_a$.",
+            keyApplication: "Radio broadcasting, microwave towers, FTTH optical broadband.",
           },
         ],
       },

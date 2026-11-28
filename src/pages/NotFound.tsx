@@ -1,8 +1,16 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Home } from "lucide-react";
+import { useSEO } from "../hooks/useSEO";
 
 export const NotFound: React.FC = () => {
+  useSEO({
+    title: "404 – Page Not Found",
+    description:
+      "The requested examination paper or study page could not be found on Nepal MCQ.",
+    noindex: true,
+  });
+
   return (
     <div className="max-w-md mx-auto px-4 py-24 text-center space-y-5">
       <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-mono text-2xl font-black flex items-center justify-center mx-auto">

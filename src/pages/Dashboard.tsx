@@ -37,6 +37,7 @@ export const Dashboard: React.FC = () => {
     description:
       "Track your examination history, accuracy trends, subject mastery, and weak topics across NEB curriculum.",
     canonicalPath: "/dashboard",
+    noindex: true,
   });
 
   const navigate = useNavigate();
