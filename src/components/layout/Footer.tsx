@@ -85,6 +85,14 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link
+                  to="/human-body"
+                  className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors block py-0.5"
+                >
+                  Human Body &amp; Organs Guide
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/leaderboard"
                   className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors block py-0.5 text-indigo-600 dark:text-indigo-400 font-medium"
                 >
