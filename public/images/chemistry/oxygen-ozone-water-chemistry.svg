@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Ozone (O₃) Resonating Bent Geometry &amp; Water Softening">
+  <defs>
+    <linearGradient id="bg_oxygen-ozone-water-chemistry" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141008"/>
+      <stop offset="100%" stop-color="#1c1917"/>
+    </linearGradient>
+    <radialGradient id="glow1_oxygen-ozone-water-chemistry" cx="28%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2_oxygen-ozone-water-chemistry" cx="75%" cy="62%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid_oxygen-ozone-water-chemistry" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg_oxygen-ozone-water-chemistry)"/>
+  <rect width="800" height="500" fill="url(#grid_oxygen-ozone-water-chemistry)"/>
+  <rect width="800" height="500" fill="url(#glow1_oxygen-ozone-water-chemistry)"/>
+  <rect width="800" height="500" fill="url(#glow2_oxygen-ozone-water-chemistry)"/>
+  <g>
+      <g transform="translate(215,195)">
+        <circle cx="0" cy="-35" r="28" fill="#0284c7" stroke="#bae6fd" stroke-width="3"/>
+        <text x="0" y="-29" text-anchor="middle" font-family="monospace" font-size="16" font-weight="800" fill="#fff">O⁺</text>
+        <line x1="-20" y1="-16" x2="-82" y2="48" stroke="#38bdf8" stroke-width="5"/>
+        <line x1="20" y1="-16" x2="82" y2="48" stroke="#38bdf8" stroke-width="5"/>
+        <circle cx="-90" cy="56" r="26" fill="#0d9488" stroke="#99f6e4" stroke-width="3"/>
+        <text x="-90" y="62" text-anchor="middle" font-family="monospace" font-size="15" font-weight="800" fill="#fff">O</text>
+        <circle cx="90" cy="56" r="26" fill="#0d9488" stroke="#99f6e4" stroke-width="3"/>
+        <text x="90" y="62" text-anchor="middle" font-family="monospace" font-size="15" font-weight="800" fill="#fff">O⁻</text>
+        <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#fde68a">116.8° (BO = 1.5)</text>
+        <text x="0" y="132" text-anchor="middle" font-family="monospace" font-size="13.5" fill="#7dd3fc">O₃ Diamagnetic vs O₂ Paramagnetic</text>
+      </g>
+      <rect x="435" y="90" width="305" height="275" rx="16" fill="#0b1120" stroke="#fbbf24" stroke-width="2"/>
+      <text x="458" y="126" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fde68a">Oxide &amp; Hardness Chemistry</text>
+      <text x="458" y="162" font-family="monospace" font-size="13" fill="#e2e8f0">Amphoteric: Al₂O₃, ZnO, PbO</text>
+      <text x="458" y="196" font-family="monospace" font-size="13" fill="#7dd3fc">Neutral: CO, NO, N₂O, H₂O</text>
+      <text x="458" y="230" font-family="monospace" font-size="13" fill="#6ee7b7">Hg Tailing: 2Hg+O₃ → Hg₂O+O₂</text>
+      <text x="458" y="264" font-family="monospace" font-size="13" fill="#f9a8d4">Permutit: Na₂Al₂Si₂O₈·xH₂O</text>
+      <text x="458" y="298" font-family="monospace" font-size="13" fill="#fda4af">Red Lead: Pb₃O₄ (2PbO·PbO₂)</text>
+    </g>
+  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Ozone (O₃) Resonating Bent Geometry &amp; Water Softening</text>
+  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#34d399">3O₂ ⇌ 2O₃ (116.8°)  |  Ca(HCO₃)₂ + Ca(OH)₂ → 2CaCO₃↓  |  Calgon: Na₆P₆O₁₈</text>
+</svg>

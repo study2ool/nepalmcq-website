@@ -13,6 +13,7 @@ const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Subjects = lazy(() => import("./pages/Subjects"));
 const HumanBody = lazy(() => import("./pages/HumanBody"));
 const Physics = lazy(() => import("./pages/Physics"));
+const Chemistry = lazy(() => import("./pages/Chemistry"));
 const Practice = lazy(() => import("./pages/Practice"));
 const History = lazy(() => import("./pages/History"));
 const Bookmarks = lazy(() => import("./pages/Bookmarks"));
@@ -54,6 +55,8 @@ export default function App() {
                 <Route path="human-body/:organId" element={<HumanBody />} />
                 <Route path="physics" element={<Physics />} />
                 <Route path="physics/:topicId" element={<Physics />} />
+                <Route path="chemistry" element={<Chemistry />} />
+                <Route path="chemistry/:topicId" element={<Chemistry />} />
                 <Route path="practice" element={<Practice />} />
                 <Route path="leaderboard" element={<Leaderboard />} />
                 <Route

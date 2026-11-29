@@ -633,14 +633,14 @@ export const OrganDetailModal: React.FC<OrganDetailModalProps> = ({
           type="button"
           onClick={() => setIsQuickQuizOpen(true)}
           className="absolute bottom-16 right-4 sm:right-5 z-20 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400/30 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-          aria-label={`Start 10-question Quick Quiz on ${organ.name}`}
+          aria-label={`Start 20-question Quick Quiz on ${organ.name}`}
         >
           <ClipboardCheck className="w-4 h-4 shrink-0" />
           <span className="text-xs sm:text-sm font-bold leading-none">
             Quick Quiz
           </span>
           <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-white/20 leading-none">
-            10 MCQs
+            20 MCQs
           </span>
         </button>
       </div>

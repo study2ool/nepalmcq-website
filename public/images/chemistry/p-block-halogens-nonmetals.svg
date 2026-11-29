@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Industrial Haber, Ostwald, Contact &amp; Halogens">
+  <defs>
+    <linearGradient id="bg_p-block-halogens-nonmetals" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141008"/>
+      <stop offset="100%" stop-color="#1c1917"/>
+    </linearGradient>
+    <radialGradient id="glow1_p-block-halogens-nonmetals" cx="28%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2_p-block-halogens-nonmetals" cx="75%" cy="62%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid_p-block-halogens-nonmetals" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg_p-block-halogens-nonmetals)"/>
+  <rect width="800" height="500" fill="url(#grid_p-block-halogens-nonmetals)"/>
+  <rect width="800" height="500" fill="url(#glow1_p-block-halogens-nonmetals)"/>
+  <rect width="800" height="500" fill="url(#glow2_p-block-halogens-nonmetals)"/>
+  <g>
+      <rect x="68" y="92" width="210" height="82" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+      <text x="173" y="124" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#fff">Haber (Fe + Mo)</text>
+      <text x="173" y="150" text-anchor="middle" font-family="monospace" font-size="12.5" fill="#a7f3d0">N₂ + 3H₂ ⇌ 2NH₃</text>
+      <rect x="68" y="192" width="210" height="82" rx="12" fill="#451a03" stroke="#fbbf24" stroke-width="2"/>
+      <text x="173" y="224" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#fff">Ostwald (Pt-Rh)</text>
+      <text x="173" y="250" text-anchor="middle" font-family="monospace" font-size="12.5" fill="#fde68a">NH₃ → NO → HNO₃</text>
+      <rect x="68" y="292" width="210" height="82" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+      <text x="173" y="324" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#fff">Contact (V₂O₅)</text>
+      <text x="173" y="350" text-anchor="middle" font-family="monospace" font-size="12.5" fill="#c7d2fe">SO₂ → SO₃ → H₂SO₄</text>
+      <rect x="315" y="92" width="420" height="282" rx="16" fill="#0b1120" stroke="#fbbf24" stroke-width="2"/>
+      <text x="340" y="128" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fde68a">Halogens, Noble Gases &amp; Acids</text>
+      <text x="340" y="164" font-family="monospace" font-size="13.5" fill="#e2e8f0">Bond Energy: Cl₂ &gt; Br₂ &gt; F₂ &gt; I₂</text>
+      <text x="340" y="198" font-family="monospace" font-size="13.5" fill="#7dd3fc">Acid Order: HI &gt; HBr &gt; HCl &gt; HF</text>
+      <text x="340" y="232" font-family="monospace" font-size="13.5" fill="#6ee7b7">Oxoacids: HOCl &lt; HClO₂ &lt; HClO₃ &lt; HClO₄</text>
+      <text x="340" y="266" font-family="monospace" font-size="13.5" fill="#f9a8d4">Brown Ring: [Fe(H₂O)₅NO]SO₄</text>
+      <text x="340" y="300" font-family="monospace" font-size="13.5" fill="#fda4af">XeF₂(Linear) | XeF₄(Sq.Pl) | XeF₆</text>
+    </g>
+  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Industrial Haber, Ostwald, Contact &amp; Halogens</text>
+  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#34d399">N₂+3H₂⇌2NH₃  |  2SO₂+O₂—(V₂O₅)→2SO₃  |  H₂S₂O₇ (Oleum)  |  3HCl:HNO₃</text>
+</svg>

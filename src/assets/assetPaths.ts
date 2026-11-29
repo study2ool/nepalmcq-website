@@ -41,6 +41,13 @@ import physicsEM3d from "./images/physics_electromagnetism_3d_1795880697671.jpg"
 import physicsModern3d from "./images/physics_modern_nuclear_3d_1795880699720.jpg";
 import physicsSemi3d from "./images/physics_semiconductors_3d_1795880699470.jpg";
 
+import chemGeneralAtomic3d from "./images/chemistry_general_atomic_3d_1795943479494.jpg";
+import chemPhysicalThermo3d from "./images/chemistry_physical_thermo_3d_1795943480368.jpg";
+import chemElectroSolutions3d from "./images/chemistry_electro_solutions_3d_1795943481678.jpg";
+import chemInorganicMetallurgy3d from "./images/chemistry_inorganic_metallurgy_3d_1795943480499.jpg";
+import chemOrganicMechanisms3d from "./images/chemistry_organic_mechanisms_3d_1795943483596.jpg";
+import chemAppliedBiochem3d from "./images/chemistry_applied_biochem_3d_1795943482478.jpg";
+
 export const ASSET_IMAGES = {
   hero,
   physics,
@@ -59,6 +66,15 @@ export const PHYSICS_IMAGES = {
   electromagnetism: physicsEM3d,
   modernNuclear: physicsModern3d,
   semiconductors: physicsSemi3d,
+};
+
+export const CHEMISTRY_IMAGES = {
+  generalAtomic: chemGeneralAtomic3d,
+  physicalThermo: chemPhysicalThermo3d,
+  electroSolutions: chemElectroSolutions3d,
+  inorganicMetallurgy: chemInorganicMetallurgy3d,
+  organicMechanisms: chemOrganicMechanisms3d,
+  appliedBiochem: chemAppliedBiochem3d,
 };
 
 export const HUMAN_BODY_IMAGES = {

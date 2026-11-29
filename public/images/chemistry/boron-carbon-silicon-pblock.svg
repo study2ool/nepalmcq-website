@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Diborane 3c–2e Banana Bonds &amp; Silicate Networks">
+  <defs>
+    <linearGradient id="bg_boron-carbon-silicon-pblock" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141008"/>
+      <stop offset="100%" stop-color="#1c1917"/>
+    </linearGradient>
+    <radialGradient id="glow1_boron-carbon-silicon-pblock" cx="28%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2_boron-carbon-silicon-pblock" cx="75%" cy="62%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid_boron-carbon-silicon-pblock" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg_boron-carbon-silicon-pblock)"/>
+  <rect width="800" height="500" fill="url(#grid_boron-carbon-silicon-pblock)"/>
+  <rect width="800" height="500" fill="url(#glow1_boron-carbon-silicon-pblock)"/>
+  <rect width="800" height="500" fill="url(#glow2_boron-carbon-silicon-pblock)"/>
+  <g>
+      <g transform="translate(215,215)">
+        <circle cx="-68" cy="0" r="24" fill="#d97706" stroke="#fde68a" stroke-width="2.5"/>
+        <text x="-68" y="6" text-anchor="middle" font-family="monospace" font-size="16" font-weight="800" fill="#fff">B</text>
+        <circle cx="68" cy="0" r="24" fill="#d97706" stroke="#fde68a" stroke-width="2.5"/>
+        <text x="68" y="6" text-anchor="middle" font-family="monospace" font-size="16" font-weight="800" fill="#fff">B</text>
+        <path d="M -48 -14 Q 0 -72 48 -14" fill="none" stroke="#f43f5e" stroke-width="4.5"/>
+        <path d="M -48 14 Q 0 72 48 14" fill="none" stroke="#f43f5e" stroke-width="4.5"/>
+        <circle cx="0" cy="-42" r="14" fill="#be123c" stroke="#fda4af" stroke-width="2"/>
+        <text x="0" y="-37" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#fff">H</text>
+        <circle cx="0" cy="42" r="14" fill="#be123c" stroke="#fda4af" stroke-width="2"/>
+        <text x="0" y="47" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#fff">H</text>
+        <line x1="-88" y1="-16" x2="-135" y2="-52" stroke="#cbd5e1" stroke-width="3"/>
+        <line x1="-88" y1="16" x2="-135" y2="52" stroke="#cbd5e1" stroke-width="3"/>
+        <line x1="88" y1="-16" x2="135" y2="-52" stroke="#cbd5e1" stroke-width="3"/>
+        <line x1="88" y1="16" x2="135" y2="52" stroke="#cbd5e1" stroke-width="3"/>
+        <text x="0" y="112" text-anchor="middle" font-family="monospace" font-size="13.5" font-weight="700" fill="#fda4af">B₂H₆ (3c–2e Banana Bonds)</text>
+      </g>
+      <rect x="425" y="88" width="315" height="275" rx="16" fill="#0b1120" stroke="#10b981" stroke-width="2"/>
+      <text x="448" y="124" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#6ee7b7">Group 13 &amp; 14 Essentials</text>
+      <text x="448" y="160" font-family="monospace" font-size="13" fill="#e2e8f0">BI₃ &gt; BBr₃ &gt; BCl₃ &gt; BF₃</text>
+      <text x="448" y="194" font-family="monospace" font-size="13" fill="#fde68a">H₃BO₃: Monobasic Lewis Acid</text>
+      <text x="448" y="228" font-family="monospace" font-size="13" fill="#7dd3fc">CaC₂ + 2H₂O → C₂H₂↑</text>
+      <text x="448" y="262" font-family="monospace" font-size="13" fill="#f9a8d4">Al₄C₃ + 12H₂O → 3CH₄↑</text>
+      <text x="448" y="296" font-family="monospace" font-size="13" fill="#cbd5e1">SiC (Carborundum) | (R₂SiO)ₙ</text>
+    </g>
+  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Diborane 3c–2e Banana Bonds &amp; Silicate Networks</text>
+  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#34d399">B₂H₆ (2 bridged 3c-2e)  |  B₃N₃H₆ (Borazine)  |  Na₂B₄O₇·10H₂O  |  SiO₄⁴⁻</text>
+</svg>

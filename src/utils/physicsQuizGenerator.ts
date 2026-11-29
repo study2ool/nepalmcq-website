@@ -261,6 +261,19 @@ function generateCandidatesForTopic(
   );
   if (qUnits) candidates.push(qUnits);
 
+  const qCoreEq = buildQuestion(
+    `${topic.id}-core-eq`,
+    topic,
+    "Core Equations",
+    "parts",
+    `Which set of mathematical equations governs ${topic.name}?`,
+    topic.equationsAndUnits.coreEquations,
+    otherTopics.map((t) => t.equationsAndUnits.coreEquations),
+    allFormulas,
+    `Core equations for ${topic.name}: ${topic.equationsAndUnits.coreEquations}`,
+  );
+  if (qCoreEq) candidates.push(qCoreEq);
+
   const qApps = buildQuestion(
     `${topic.id}-apps`,
     topic,
@@ -331,19 +344,21 @@ function generateCandidatesForTopic(
         `${label}: ${detail}`,
       );
       if (qStep) candidates.push(qStep);
-    } else if (idx === 0 && topic.howItWorks.length >= 3) {
-      const qInit = buildQuestion(
-        `${topic.id}-how-init`,
+    } else {
+      const qStepRaw = buildQuestion(
+        `${topic.id}-how-raw-${idx}`,
         topic,
         "How It Works",
         "how",
-        `Which statement represents the opening step in ${topic.name} analysis?`,
+        idx === 0
+          ? `Which statement represents the opening step in ${topic.name} analysis?`
+          : `Which physical stage describes how ${topic.name} operates?`,
         step,
-        topic.howItWorks.slice(1),
+        topic.howItWorks.filter((_, i) => i !== idx),
         otherTopics.flatMap((t) => t.howItWorks),
-        `Step 1 of ${topic.name}: ${step}`,
+        `Step ${idx + 1} of ${topic.name}: ${step}`,
       );
-      if (qInit) candidates.push(qInit);
+      if (qStepRaw) candidates.push(qStepRaw);
     }
   });
 
@@ -474,7 +489,7 @@ function generateCandidatesForTopic(
 export function generatePhysicsQuickQuiz(
   displayedTopics: PhysicsTopic[],
   preferredSection: PhysicsQuizSectionScope = "all",
-  questionCount = 10,
+  questionCount = 20,
 ): PhysicsMCQ[] {
   if (displayedTopics.length === 0) return [];
 

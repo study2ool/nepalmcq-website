@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="pH Titration Curve, Buffers &amp; Solubility Product">
+  <defs>
+    <linearGradient id="bg_chemical-ionic-equilibrium" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080d1f"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="glow1_chemical-ionic-equilibrium" cx="28%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2_chemical-ionic-equilibrium" cx="75%" cy="62%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid_chemical-ionic-equilibrium" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg_chemical-ionic-equilibrium)"/>
+  <rect width="800" height="500" fill="url(#grid_chemical-ionic-equilibrium)"/>
+  <rect width="800" height="500" fill="url(#glow1_chemical-ionic-equilibrium)"/>
+  <rect width="800" height="500" fill="url(#glow2_chemical-ionic-equilibrium)"/>
+  <g>
+      <rect x="65" y="75" width="380" height="295" rx="16" fill="#0b1120" stroke="#6366f1" stroke-width="2"/>
+      <line x1="110" y1="325" x2="415" y2="325" stroke="#64748b" stroke-width="2"/>
+      <line x1="110" y1="105" x2="110" y2="325" stroke="#64748b" stroke-width="2"/>
+      <path d="M 115 290 C 175 260 225 255 250 230 C 268 210 268 152 288 134 C 318 122 365 120 405 118" fill="none" stroke="#38bdf8" stroke-width="4"/>
+      <rect x="145" y="232" width="110" height="32" rx="8" fill="#064e3b" stroke="#34d399"/>
+      <text x="200" y="253" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#6ee7b7">pH = pKa</text>
+      <circle cx="268" cy="182" r="7" fill="#f43f5e"/>
+      <text x="285" y="186" font-family="monospace" font-size="12.5" font-weight="700" fill="#fda4af">Equiv. Pt</text>
+      <rect x="475" y="75" width="265" height="295" rx="16" fill="#0b1120" stroke="#14b8a6" stroke-width="2"/>
+      <text x="607" y="114" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#5eead4">Ionic Equilibrium Laws</text>
+      <text x="498" y="154" font-family="monospace" font-size="13.5" fill="#e2e8f0">Ostwald: Ka ≈ Cα²</text>
+      <text x="498" y="190" font-family="monospace" font-size="13.5" fill="#7dd3fc">AgCl: K_sp = s²</text>
+      <text x="498" y="226" font-family="monospace" font-size="13.5" fill="#fde68a">CaF₂: K_sp = 4s³</text>
+      <text x="498" y="262" font-family="monospace" font-size="13.5" fill="#f9a8d4">Fe(OH)₃: K_sp = 27s⁴</text>
+      <text x="498" y="302" font-family="monospace" font-size="13" fill="#6ee7b7">Ppt when Q_sp &gt; K_sp</text>
+    </g>
+  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#818cf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">pH Titration Curve, Buffers &amp; Solubility Product</text>
+  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#38bdf8">Kp = Kc(RT)^Δn_g  |  pH = pKa + log([Salt]/[Acid])  |  Kw = [H⁺][OH⁻] = 10⁻¹⁴</text>
+</svg>

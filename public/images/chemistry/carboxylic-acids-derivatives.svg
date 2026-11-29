@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Carboxylic Acid Dimer, HVZ &amp; Acyl Substitutions">
+  <defs>
+    <linearGradient id="bg_carboxylic-acids-derivatives" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07171a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="glow1_carboxylic-acids-derivatives" cx="28%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#0d9488" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2_carboxylic-acids-derivatives" cx="75%" cy="62%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid_carboxylic-acids-derivatives" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg_carboxylic-acids-derivatives)"/>
+  <rect width="800" height="500" fill="url(#grid_carboxylic-acids-derivatives)"/>
+  <rect width="800" height="500" fill="url(#glow1_carboxylic-acids-derivatives)"/>
+  <rect width="800" height="500" fill="url(#glow2_carboxylic-acids-derivatives)"/>
+  <g>
+      <g transform="translate(210,195)">
+        <rect x="-125" y="-58" width="250" height="116" rx="18" fill="#082f49" stroke="#38bdf8" stroke-width="2.5"/>
+        <text x="0" y="-14" text-anchor="middle" font-family="monospace" font-size="16" font-weight="800" fill="#bae6fd">O ··· H–O</text>
+        <text x="0" y="10" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#fff">R–C         C–R</text>
+        <text x="0" y="34" text-anchor="middle" font-family="monospace" font-size="16" font-weight="800" fill="#bae6fd">O–H ··· O</text>
+        <text x="0" y="96" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#7dd3fc">Cyclic H-Bonded Dimer (Mw=120)</text>
+      </g>
+      <rect x="385" y="88" width="355" height="278" rx="16" fill="#0b1120" stroke="#2dd4bf" stroke-width="2"/>
+      <text x="408" y="124" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#5eead4">Acidity &amp; Derivative Conversions</text>
+      <text x="408" y="160" font-family="monospace" font-size="13" fill="#fda4af">CF₃COOH &gt; HCOOH &gt; PhCOOH &gt; AcOH</text>
+      <text x="408" y="194" font-family="monospace" font-size="13" fill="#fde68a">RCOOH + SOCl₂ → RCOCl + SO₂ + HCl</text>
+      <text x="408" y="228" font-family="monospace" font-size="13" fill="#6ee7b7">HVZ: RCH₂COOH + X₂/Red P → α-Halo</text>
+      <text x="408" y="262" font-family="monospace" font-size="13" fill="#7dd3fc">Isotope: RCOOH+R'¹⁸OH → RCO¹⁸OR'</text>
+      <text x="408" y="296" font-family="monospace" font-size="13" fill="#e2e8f0">RCONH₂ + P₂O₅ → R–C≡N</text>
+    </g>
+  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Carboxylic Acid Dimer, HVZ &amp; Acyl Substitutions</text>
+  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#60a5fa">RCOCl &gt; (RCO)₂O &gt; RCOOR' &gt; RCONH₂  |  RCOOH + NaHCO₃ → CO₂↑  |  C₉H₈O₄ (Aspirin)</text>
+</svg>

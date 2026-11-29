@@ -23,6 +23,7 @@ export const Navbar: React.FC = () => {
     { label: "Subjects", path: "/subjects" },
     { label: "Human Body", path: "/human-body" },
     { label: "Physics Atlas", path: "/physics" },
+    { label: "Chemistry Atlas", path: "/chemistry" },
     { label: "Leaderboard", path: "/leaderboard" },
     { label: "Saved", path: "/saved" },
     ...(isAuthenticated ? [{ label: "Dashboard", path: "/dashboard" }] : []),
@@ -51,7 +52,7 @@ export const Navbar: React.FC = () => {
         </Link>
 
         {/* Zone 2: Navigation links */}
-        <nav className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <nav className="hidden md:flex items-center gap-3.5 lg:gap-5 xl:gap-6 text-xs lg:text-sm font-medium text-slate-600 dark:text-slate-300">
           {navLinks.map((link) => (
             <Link
               key={link.path}

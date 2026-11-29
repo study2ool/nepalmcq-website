@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Victor Meyer Test, Phenol Acidity &amp; Williamson Ether">
+  <defs>
+    <linearGradient id="bg_alcohols-phenols-ethers" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07171a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="glow1_alcohols-phenols-ethers" cx="28%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#0d9488" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2_alcohols-phenols-ethers" cx="75%" cy="62%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid_alcohols-phenols-ethers" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg_alcohols-phenols-ethers)"/>
+  <rect width="800" height="500" fill="url(#grid_alcohols-phenols-ethers)"/>
+  <rect width="800" height="500" fill="url(#glow1_alcohols-phenols-ethers)"/>
+  <rect width="800" height="500" fill="url(#glow2_alcohols-phenols-ethers)"/>
+  <g>
+      
+        <rect x="92" y="112" width="52" height="186" rx="26" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/>
+        <rect x="97" y="195" width="42" height="96" rx="20" fill="#ef4444" fill-opacity="0.85"/>
+        <text x="118" y="330" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#e2e8f0">1° Red</text>
+      
+        <rect x="185" y="112" width="52" height="186" rx="26" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/>
+        <rect x="190" y="195" width="42" height="96" rx="20" fill="#3b82f6" fill-opacity="0.85"/>
+        <text x="211" y="330" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#e2e8f0">2° Blue</text>
+      
+        <rect x="278" y="112" width="52" height="186" rx="26" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5"/>
+        <rect x="283" y="195" width="42" height="96" rx="20" fill="#334155" fill-opacity="0.85"/>
+        <text x="304" y="330" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#e2e8f0">3° Clear</text>
+      
+      <text x="210" y="362" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#5eead4">Victor Meyer (RBC Rule)</text>
+      <rect x="385" y="88" width="355" height="278" rx="16" fill="#0b1120" stroke="#3b82f6" stroke-width="2"/>
+      <text x="408" y="124" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#93c5fd">Phenols, Dehydration &amp; Ethers</text>
+      <text x="408" y="160" font-family="monospace" font-size="13" fill="#e2e8f0">PhOH + FeCl₃ → Violet complex</text>
+      <text x="408" y="194" font-family="monospace" font-size="13" fill="#fde68a">PhOH + 3Br₂(aq) → 2,4,6-Br₃PhOH↓</text>
+      <text x="408" y="228" font-family="monospace" font-size="13" fill="#6ee7b7">Reimer-Tiemann: CHCl₃/OH⁻→Salicylald.</text>
+      <text x="408" y="262" font-family="monospace" font-size="13" fill="#7dd3fc">Kolbe: PhONa+CO₂ → Salicylic Acid</text>
+      <text x="408" y="296" font-family="monospace" font-size="13" fill="#f9a8d4">EtOH+H₂SO₄: 413K Ether | 443K C₂H₄</text>
+    </g>
+  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Victor Meyer Test, Phenol Acidity &amp; Williamson Ether</text>
+  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#60a5fa">ROH (1° Red · 2° Blue · 3° Colorless)  |  PhOCH₃ + HI → PhOH + CH₃I</text>
+</svg>

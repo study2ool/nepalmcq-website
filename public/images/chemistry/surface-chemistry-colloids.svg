@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Tyndall Effect, Micelles &amp; Freundlich Adsorption">
+  <defs>
+    <linearGradient id="bg_surface-chemistry-colloids" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080d1f"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="glow1_surface-chemistry-colloids" cx="28%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2_surface-chemistry-colloids" cx="75%" cy="62%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid_surface-chemistry-colloids" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg_surface-chemistry-colloids)"/>
+  <rect width="800" height="500" fill="url(#grid_surface-chemistry-colloids)"/>
+  <rect width="800" height="500" fill="url(#glow1_surface-chemistry-colloids)"/>
+  <rect width="800" height="500" fill="url(#glow2_surface-chemistry-colloids)"/>
+  <g>
+      <polygon points="65,205 160,185 160,245 65,225" fill="#f43f5e" fill-opacity="0.7"/>
+      <rect x="160" y="120" width="190" height="215" rx="12" fill="#082f49" fill-opacity="0.75" stroke="#38bdf8" stroke-width="2.5"/>
+      <polygon points="160,185 350,165 350,265 160,245" fill="#fbbf24" fill-opacity="0.32"/>
+      <circle cx="215" cy="200" r="6" fill="#fde047"/><circle cx="255" cy="222" r="7" fill="#fde047"/>
+      <circle cx="295" cy="195" r="6" fill="#fde047"/><circle cx="320" cy="235" r="5" fill="#fde047"/>
+      <text x="255" y="362" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#fde68a">Tyndall Scattering (1–1000 nm)</text>
+      <g transform="translate(565,225)">
+        <circle cx="0" cy="0" r="95" fill="#1e1b4b" stroke="#818cf8" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="28" y1="0" x2="72" y2="0" stroke="#fbbf24" stroke-width="3"/><circle cx="72" cy="0" r="10" fill="#38bdf8"/><line x1="19.79898987322333" y1="19.798989873223327" x2="50.91168824543143" y2="50.91168824543142" stroke="#fbbf24" stroke-width="3"/><circle cx="50.91168824543143" cy="50.91168824543142" r="10" fill="#38bdf8"/><line x1="1.7145055188062944e-15" y1="28" x2="4.408728476930472e-15" y2="72" stroke="#fbbf24" stroke-width="3"/><circle cx="4.408728476930472e-15" cy="72" r="10" fill="#38bdf8"/><line x1="-19.798989873223327" y1="19.79898987322333" x2="-50.91168824543142" y2="50.91168824543143" stroke="#fbbf24" stroke-width="3"/><circle cx="-50.91168824543142" cy="50.91168824543143" r="10" fill="#38bdf8"/><line x1="-28" y1="3.429011037612589e-15" x2="-72" y2="8.817456953860943e-15" stroke="#fbbf24" stroke-width="3"/><circle cx="-72" cy="8.817456953860943e-15" r="10" fill="#38bdf8"/><line x1="-19.798989873223334" y1="-19.798989873223327" x2="-50.911688245431435" y2="-50.91168824543142" stroke="#fbbf24" stroke-width="3"/><circle cx="-50.911688245431435" cy="-50.91168824543142" r="10" fill="#38bdf8"/><line x1="-5.143516556418883e-15" y1="-28" x2="-1.3226185430791413e-14" y2="-72" stroke="#fbbf24" stroke-width="3"/><circle cx="-1.3226185430791413e-14" cy="-72" r="10" fill="#38bdf8"/><line x1="19.798989873223327" y1="-19.798989873223334" x2="50.91168824543141" y2="-50.911688245431435" stroke="#fbbf24" stroke-width="3"/><circle cx="50.91168824543141" cy="-50.911688245431435" r="10" fill="#38bdf8"/>
+        <text x="0" y="132" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#a5b4fc">Associated Micelle (&gt;CMC)</text>
+      </g>
+    </g>
+  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#818cf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Tyndall Effect, Micelles &amp; Freundlich Adsorption</text>
+  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#38bdf8">x/m = k·P^(1/n)  |  As₂S₃(−): Al³⁺ &gt; Ba²⁺ &gt; Na⁺  |  C₁₇H₃₅COO⁻Na⁺ Micelle</text>
+</svg>

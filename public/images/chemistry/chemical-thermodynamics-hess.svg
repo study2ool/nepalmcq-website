@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Born-Haber Cycle, Enthalpy &amp; Gibbs Free Energy">
+  <defs>
+    <linearGradient id="bg_chemical-thermodynamics-hess" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080d1f"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <radialGradient id="glow1_chemical-thermodynamics-hess" cx="28%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2_chemical-thermodynamics-hess" cx="75%" cy="62%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid_chemical-thermodynamics-hess" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg_chemical-thermodynamics-hess)"/>
+  <rect width="800" height="500" fill="url(#grid_chemical-thermodynamics-hess)"/>
+  <rect width="800" height="500" fill="url(#glow1_chemical-thermodynamics-hess)"/>
+  <rect width="800" height="500" fill="url(#glow2_chemical-thermodynamics-hess)"/>
+  <g>
+      <rect x="75" y="88" width="180" height="58" rx="12" fill="#1e1b4b" stroke="#818cf8" stroke-width="2.5"/>
+      <text x="165" y="122" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#e0e7ff">Na(s) + ½Cl₂(g)</text>
+      <rect x="465" y="88" width="215" height="58" rx="12" fill="#083344" stroke="#22d3ee" stroke-width="2.5"/>
+      <text x="572" y="122" text-anchor="middle" font-family="monospace" font-size="15" font-weight="700" fill="#cffafe">Na⁺(g) + Cl⁻(g)</text>
+      <rect x="260" y="285" width="235" height="60" rx="12" fill="#064e3b" stroke="#34d399" stroke-width="2.5"/>
+      <text x="377" y="321" text-anchor="middle" font-family="monospace" font-size="16" font-weight="800" fill="#a7f3d0">NaCl(s) Crystal</text>
+      <line x1="255" y1="117" x2="460" y2="117" stroke="#38bdf8" stroke-width="3"/>
+      <text x="357" y="102" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#7dd3fc">ΔH_sub + IE + ½D + EA</text>
+      <line x1="560" y1="146" x2="440" y2="282" stroke="#34d399" stroke-width="3"/>
+      <text x="565" y="222" font-family="monospace" font-size="13.5" font-weight="700" fill="#6ee7b7">U (Lattice)</text>
+      <line x1="170" y1="146" x2="310" y2="282" stroke="#fb7185" stroke-width="3"/>
+      <text x="165" y="225" font-family="monospace" font-size="13.5" font-weight="700" fill="#fda4af">ΔH°_f(NaCl)</text>
+    </g>
+  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#818cf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Born-Haber Cycle, Enthalpy &amp; Gibbs Free Energy</text>
+  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#38bdf8">ΔU = q + w  |  ΔH = ΔU + Δn_g RT  |  ΔG = ΔH − TΔS = −RT ln K</text>
+</svg>

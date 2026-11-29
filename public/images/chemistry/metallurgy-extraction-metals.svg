@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Blast Furnace, Matte Smelting &amp; Hall-Héroult Al">
+  <defs>
+    <linearGradient id="bg_metallurgy-extraction-metals" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141008"/>
+      <stop offset="100%" stop-color="#1c1917"/>
+    </linearGradient>
+    <radialGradient id="glow1_metallurgy-extraction-metals" cx="28%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2_metallurgy-extraction-metals" cx="75%" cy="62%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid_metallurgy-extraction-metals" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg_metallurgy-extraction-metals)"/>
+  <rect width="800" height="500" fill="url(#grid_metallurgy-extraction-metals)"/>
+  <rect width="800" height="500" fill="url(#glow1_metallurgy-extraction-metals)"/>
+  <rect width="800" height="500" fill="url(#glow2_metallurgy-extraction-metals)"/>
+  <g>
+      <polygon points="165,85 255,85 280,295 255,365 165,365 140,295" fill="#1c1917" stroke="#f59e0b" stroke-width="3"/>
+      <rect x="160" y="275" width="100" height="82" fill="#dc2626" fill-opacity="0.65"/>
+      <rect x="155" y="195" width="110" height="80" fill="#ea580c" fill-opacity="0.45"/>
+      <text x="210" y="135" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#fde68a">600K: CO</text>
+      <text x="210" y="235" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#fed7aa">1123K: CaSiO₃</text>
+      <text x="210" y="322" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#fecaca">1500K: Pig Fe</text>
+      <rect x="330" y="88" width="410" height="278" rx="16" fill="#0b1120" stroke="#fbbf24" stroke-width="2"/>
+      <text x="355" y="124" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fde68a">Key Ores &amp; Refining Processes</text>
+      <text x="355" y="160" font-family="monospace" font-size="13" fill="#e2e8f0">Fe₂O₃ (Hematite) | CuFeS₂ (Pyrites)</text>
+      <text x="355" y="194" font-family="monospace" font-size="13" fill="#7dd3fc">ZnS (Blende) | Al₂O₃·2H₂O (Bauxite)</text>
+      <text x="355" y="228" font-family="monospace" font-size="13" fill="#6ee7b7">Mond Ni: Ni(CO)₄ | van Arkel: TiI₄</text>
+      <text x="355" y="262" font-family="monospace" font-size="13" fill="#f9a8d4">Slag: SiO₂ + CaO → CaSiO₃</text>
+      <text x="355" y="296" font-family="monospace" font-size="13" fill="#fda4af">Copper Matte = Cu₂S + FeS</text>
+    </g>
+  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Blast Furnace, Matte Smelting &amp; Hall-Héroult Al</text>
+  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#34d399">Fe₂O₃+3CO→2Fe+3CO₂  |  2Cu₂O+Cu₂S→6Cu+SO₂  |  Al₂O₃ + Na₃AlF₆</text>
+</svg>

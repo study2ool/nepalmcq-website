@@ -466,13 +466,13 @@ export const HumanBody: React.FC = () => {
           type="button"
           onClick={() => setIsPageQuizOpen(true)}
           className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white shadow-xl shadow-indigo-600/30 border border-indigo-400/30 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-          aria-label="Start 10-question Quick Quiz based on displayed body notes"
+          aria-label="Start 20-question Quick Quiz based on displayed body notes"
         >
           <ClipboardCheck className="w-5 h-5 shrink-0" />
           <div className="text-left leading-tight">
             <div className="text-xs sm:text-sm font-bold">Quick Quiz</div>
             <div className="text-[10px] font-medium text-indigo-100">
-              10 MCQs ·{" "}
+              20 MCQs ·{" "}
               {selectedSystem !== "All"
                 ? selectedSystem
                 : `${filteredOrgans.length} parts`}

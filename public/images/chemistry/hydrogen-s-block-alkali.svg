@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="s-Block Flame Colors, H₂O₂ &amp; Solvay Chemistry">
+  <defs>
+    <linearGradient id="bg_hydrogen-s-block-alkali" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141008"/>
+      <stop offset="100%" stop-color="#1c1917"/>
+    </linearGradient>
+    <radialGradient id="glow1_hydrogen-s-block-alkali" cx="28%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2_hydrogen-s-block-alkali" cx="75%" cy="62%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid_hydrogen-s-block-alkali" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg_hydrogen-s-block-alkali)"/>
+  <rect width="800" height="500" fill="url(#grid_hydrogen-s-block-alkali)"/>
+  <rect width="800" height="500" fill="url(#glow1_hydrogen-s-block-alkali)"/>
+  <rect width="800" height="500" fill="url(#glow2_hydrogen-s-block-alkali)"/>
+  <g>
+      
+        <path d="M 115 115 Q 147 210 115 260 Q 83 210 115 115 Z" fill="#ef4444" fill-opacity="0.82"/>
+        <rect x="107" y="260" width="16" height="44" fill="#64748b"/>
+        <text x="115" y="330" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#ef4444">Li⁺ Crimson</text>
+      
+        <path d="M 215 115 Q 247 210 215 260 Q 183 210 215 115 Z" fill="#facc15" fill-opacity="0.82"/>
+        <rect x="207" y="260" width="16" height="44" fill="#64748b"/>
+        <text x="215" y="330" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#facc15">Na⁺ Yellow</text>
+      
+        <path d="M 315 115 Q 347 210 315 260 Q 283 210 315 115 Z" fill="#c084fc" fill-opacity="0.82"/>
+        <rect x="307" y="260" width="16" height="44" fill="#64748b"/>
+        <text x="315" y="330" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#c084fc">K⁺ Lilac</text>
+      
+        <path d="M 415 115 Q 447 210 415 260 Q 383 210 415 115 Z" fill="#fb923c" fill-opacity="0.82"/>
+        <rect x="407" y="260" width="16" height="44" fill="#64748b"/>
+        <text x="415" y="330" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#fb923c">Ca²⁺ Brick</text>
+      
+        <path d="M 515 115 Q 547 210 515 260 Q 483 210 515 115 Z" fill="#22c55e" fill-opacity="0.82"/>
+        <rect x="507" y="260" width="16" height="44" fill="#64748b"/>
+        <text x="515" y="330" text-anchor="middle" font-family="monospace" font-size="12.5" font-weight="700" fill="#22c55e">Ba²⁺ Green</text>
+      
+      <rect x="570" y="98" width="175" height="250" rx="14" fill="#0b1120" stroke="#fbbf24" stroke-width="2"/>
+      <text x="586" y="134" font-family="monospace" font-size="13" font-weight="700" fill="#fde68a">Key Formulas</text>
+      <text x="586" y="168" font-family="monospace" font-size="12.5" fill="#e2e8f0">CaO (Quicklime)</text>
+      <text x="586" y="198" font-family="monospace" font-size="12.5" fill="#e2e8f0">Ca(OH)₂ (Slaked)</text>
+      <text x="586" y="228" font-family="monospace" font-size="12.5" fill="#6ee7b7">CaOCl₂ (Bleach)</text>
+      <text x="586" y="258" font-family="monospace" font-size="12.5" fill="#7dd3fc">NaHCO₃ (Baking)</text>
+      <text x="586" y="288" font-family="monospace" font-size="12.5" fill="#f9a8d4">CaSO₄·2H₂O(Gyp)</text>
+    </g>
+  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">s-Block Flame Colors, H₂O₂ &amp; Solvay Chemistry</text>
+  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#34d399">Na₂CO₃·10H₂O  |  CaSO₄·½H₂O (PoP)  |  KO₂ (Superoxide)  |  N(H₂O₂) = Vol/5.6</text>
+</svg>

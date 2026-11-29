@@ -292,19 +292,21 @@ function generateCandidatesForOrgan(
         `${label}: ${detail}`,
       );
       if (qStep) candidates.push(qStep);
-    } else if (idx === 0 && organ.howItWorks.length >= 3) {
-      const qInit = buildQuestion(
-        `${organ.id}-how-init`,
+    } else {
+      const qStepRaw = buildQuestion(
+        `${organ.id}-how-raw-${idx}`,
         organ,
         "How It Works",
         "how",
-        `Which event represents the initial step in how the ${organ.name} works?`,
+        idx === 0
+          ? `Which event represents the initial step in how the ${organ.name} works?`
+          : `Which physiological step occurs during the normal operation of the ${organ.name}?`,
         step,
-        organ.howItWorks.slice(1),
+        organ.howItWorks.filter((_, i) => i !== idx),
         otherOrgans.flatMap((o) => o.howItWorks),
-        `Step 1 of ${organ.name} physiology: ${step}`,
+        `Step ${idx + 1} of ${organ.name} physiology: ${step}`,
       );
-      if (qInit) candidates.push(qInit);
+      if (qStepRaw) candidates.push(qStepRaw);
     }
   });
 
@@ -510,7 +512,7 @@ function generateCandidatesForOrgan(
 export function generateAnatomyQuickQuiz(
   displayedOrgans: HumanBodyPart[],
   preferredSection: QuizSectionScope = "all",
-  questionCount = 10,
+  questionCount = 20,
 ): AnatomyMCQ[] {
   if (displayedOrgans.length === 0) return [];
 

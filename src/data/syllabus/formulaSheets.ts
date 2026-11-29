@@ -1017,60 +1017,105 @@ export const formulaSheets: Record<string, SubjectFormulaSheet> = {
     grade: 11,
     title: "Grade 11 Chemistry Formula Cheatsheet",
     description:
-      "Stoichiometry, gas laws, chemical bonding, and equilibrium constants for NEB Grade 11.",
+      "Stoichiometry, atomic quantum numbers, gas laws, bonding, thermodynamics, chemical equilibrium, and nuclear chemistry for NEB Grade 11.",
     units: [
       {
-        unitName: "Stoichiometry & Mole Concept",
+        unitName: "Stoichiometry, Mole Concept & Redox",
         chapterNames: [
           "Foundation & Chemical Calculations",
-          "Atomic Structure",
+          "Stoichiometry",
+          "Oxidation and Reduction",
         ],
         formulas: [
           {
             id: "c11_mole_1",
-            name: "Mole Concept & Concentrations",
+            name: "Mole Concept, Vapor Density & Concentrations",
             formula:
-              "$$n = \\frac{w}{M} = \\frac{V(\\text{STP})}{22.4\\text{ L}} = \\frac{N}{6.022 \\times 10^{23}}, \\quad M = \\frac{n}{V(\\text{L})}, \\quad N = M \\times \\text{n-factor}$$",
+              "$$n = \\frac{w}{M} = \\frac{V(\\text{STP})}{22.4\\text{ L}} = \\frac{N}{6.022 \\times 10^{23}}, \\quad M_{\\text{mol}} = 2 \\times \\text{V.D.}, \\quad N = M \\times \\text{n-factor}$$",
             description:
-              "Standard molar relationships, molarity $M$, and normality $N$ with equivalence relation $N_1 V_1 = N_2 V_2$.",
+              "Standard molar conversions, molarity $M$, molality $m = \\frac{1000 w_2}{M_2 w_1}$, and equivalence relation $N_1 V_1 = N_2 V_2$.",
             keyApplication:
-              "Titration calculations, acid-base volumetric analysis.",
+              "Limiting reagent yield calculations, acid-base and redox titrations.",
           },
           {
-            id: "c11_gas_1",
-            name: "Ideal Gas & van der Waals Equation",
+            id: "c11_redox_1",
+            name: "Equivalent Weight & H₂O₂ Volume Strength",
             formula:
-              "$$PV = nRT = \\frac{w}{M}RT, \\quad \\left(P + \\frac{a n^2}{V^2}\\right)(V - nb) = nRT, \\quad \\frac{r_1}{r_2} = \\sqrt{\\frac{M_2}{M_1}}$$",
+              "$$E = \\frac{M}{\\text{n-factor}}, \\quad N_{\\text{H}_2\\text{O}_2} = \\frac{\\text{Volume Strength}}{5.6}, \\quad M_{\\text{H}_2\\text{O}_2} = \\frac{\\text{Volume Strength}}{11.2}$$",
             description:
-              "Ideal gas law, real gas corrections with constants $a$ (intermolecular attraction) and $b$ (molecular volume), and Graham's diffusion law.",
+              "For $\\text{KMnO}_4$: $n=5$ ($M/5$) in acidic, $n=3$ ($M/3$) in neutral, $n=1$ ($M$) in strong base; $10\\text{-vol H}_2\\text{O}_2 \\approx 3.035\\%\\text{ w/v}$.",
             keyApplication:
-              "Gas stoichiometry, molecular weight determination.",
+              "Permanganometry assays and commercial peroxide titration.",
           },
         ],
       },
       {
-        unitName: "Chemical Equilibrium & Thermodynamics",
-        chapterNames: ["Chemical Equilibrium", "Chemical Thermodynamics"],
+        unitName: "Atomic Structure & States of Matter",
+        chapterNames: [
+          "Atomic Structure",
+          "States of Matter",
+          "Chemical Bonding and Shapes of Molecules",
+        ],
+        formulas: [
+          {
+            id: "c11_atom_1",
+            name: "Bohr Model, Rydberg Spectrum & de Broglie",
+            formula:
+              "$$r_n = 0.529\\frac{n^2}{Z}\\text{ \\AA}, \\quad E_n = -13.6\\frac{Z^2}{n^2}\\text{ eV}, \\quad \\frac{1}{\\lambda} = R_H Z^2\\left(\\frac{1}{n_1^2}-\\frac{1}{n_2^2}\\right), \\quad \\lambda = \\frac{h}{mv}$$",
+            description:
+              "Bohr radii, energy levels, hydrogen spectral lines (Lyman UV, Balmer visible), de Broglie wavelength, and Heisenberg $\\Delta x\\cdot \\Delta p \\ge \\frac{h}{4\\pi}$.",
+            keyApplication:
+              "Ionization energy of H-like ions, orbital nodes $(n-l-1)$ and spin-only $\\mu = \\sqrt{n(n+2)}\\text{ BM}$.",
+          },
+          {
+            id: "c11_gas_1",
+            name: "Ideal Gas, van der Waals & Molecular Speeds",
+            formula:
+              "$$PV = nRT, \\quad \\left(P + \\frac{a n^2}{V^2}\\right)(V - nb) = nRT, \\quad \\frac{r_1}{r_2} = \\sqrt{\\frac{M_2}{M_1}}, \\quad v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}$$",
+            description:
+              "Real gas attraction ($a$) and volume ($b$) constants, Graham effusion law, and speed ratio $v_{\\text{mp}}:v_{\\text{avg}}:v_{\\text{rms}} = \\sqrt{2}:\\sqrt{8/\\pi}:\\sqrt{3}$.",
+            keyApplication:
+              "Gas stoichiometry, liquefaction ($T_c = \\frac{8a}{27Rb}$), molar mass via effusion.",
+          },
+          {
+            id: "c11_bond_1",
+            name: "Hybridization, Bond Order & Dipole Moment",
+            formula:
+              "$$H = \\frac{1}{2}(V + M - C + A), \\quad \\text{BO} = \\frac{1}{2}(N_b - N_a), \\quad \\mu = q \\times d$$",
+            description:
+              "Steric number $H$ predicts VSEPR geometry ($2\\to sp, 3\\to sp^2, 4\\to sp^3, 5\\to sp^3d, 6\\to sp^3d^2$) and MOT bond order predicts bond strength and paramagnetism.",
+            keyApplication:
+              "Geometry of $\\text{XeF}_4, \\text{ClF}_3, \\text{SF}_4$, and paramagnetic $\\text{O}_2$ / $\\text{B}_2$.",
+          },
+        ],
+      },
+      {
+        unitName: "Chemical Equilibrium & Nuclear Chemistry",
+        chapterNames: [
+          "Chemical Equilibrium",
+          "Nuclear Chemistry",
+          "Applied Chemistry",
+        ],
         formulas: [
           {
             id: "c11_eq_1",
-            name: "Equilibrium Constant Relations",
+            name: "Equilibrium Constants & Dissociation",
             formula:
-              "$$K_p = K_c(RT)^{\\Delta n_g}, \\quad \\Delta G^\\circ = -RT\\ln K, \\quad \\text{pH} = -\\log[H^+], \\quad \\text{pH} + \\text{pOH} = 14$$",
+              "$$K_p = K_c(RT)^{\\Delta n_g}, \\quad \\Delta G^\\circ = -RT\\ln K, \\quad \\alpha = \\frac{D - d}{(n - 1)d}$$",
             description:
-              "Relation between partial pressure constant $K_p$ and concentration constant $K_c$, standard free energy, and auto-ionization of water ($K_w = 10^{-14}$).",
+              "Partial pressure vs. molar equilibrium constants, standard free energy, and degree of dissociation $\\alpha$ from theoretical ($D$) and observed ($d$) vapor densities.",
             keyApplication:
-              "Equilibrium yield predictions, pH of weak acids and bases.",
+              "Haber ammonia and Contact $\\text{SO}_3$ Le Chatelier yield shifts.",
           },
           {
-            id: "c11_therm_1",
-            name: "Hess's Law & Enthalpy Relations",
+            id: "c11_nuc_1",
+            name: "Nuclear Decay, Half-Life & Binding Energy",
             formula:
-              "$$\\Delta H = \\Delta U + \\Delta n_g RT, \\quad \\Delta H_{\\text{rxn}}^\\circ = \\sum \\Delta H_f^\\circ(\\text{products}) - \\sum \\Delta H_f^\\circ(\\text{reactants})$$",
+              "$$N = N_0 e^{-\\lambda t}, \\quad t_{1/2} = \\frac{0.693}{\\lambda}, \\quad R = R_0 A^{1/3}, \\quad \\Delta E = \\Delta m\\,(\\text{amu}) \\times 931.5\\text{ MeV}$$",
             description:
-              "Relation between constant pressure heat $\\Delta H$ and constant volume heat $\\Delta U$.",
+              "First-order radioactive decay, Soddy-Fajans group shifts ($\\alpha: Z-2, A-4$; $\\beta^-: Z+1$), and ${}^{14}\\text{C}$ dating ($t_{1/2} = 5730\\text{ yr}$).",
             keyApplication:
-              "Calorific value determination, bond enthalpy calculations.",
+              "Archaeological radiocarbon dating and nuclear mass defect calculations.",
           },
         ],
       },
@@ -1082,67 +1127,144 @@ export const formulaSheets: Record<string, SubjectFormulaSheet> = {
     grade: 12,
     title: "Grade 12 Chemistry Formula Cheatsheet",
     description:
-      "Electrochemistry, chemical kinetics, organic mechanisms and functional group transformations.",
+      "Volumetric analysis, ionic equilibrium, thermodynamics, electrochemistry, solid state, kinetics, surface chemistry, and organic syntheses for NEB Grade 12.",
     units: [
       {
-        unitName: "Electrochemistry & Solutions",
-        chapterNames: ["Solid State", "Solutions", "Electrochemistry"],
+        unitName: "Volumetric Analysis, Solutions & Solid State",
+        chapterNames: [
+          "Volumetric Analysis",
+          "Solutions",
+          "Solid State",
+        ],
         formulas: [
           {
-            id: "c12_nernst_1",
-            name: "Nernst Equation & Cell Potential",
+            id: "c12_vol_1",
+            name: "Volumetric Conversions & Double Indicator",
             formula:
-              "$$E_{\\text{cell}} = E_{\\text{cell}}^\\circ - \\frac{0.0591}{n}\\log_{10} Q \\; (\\text{at } 298\\text{ K}), \\quad \\Delta G^\\circ = -n F E_{\\text{cell}}^\\circ$$",
+              "$$N_1 V_1 = N_2 V_2, \\quad M = \\frac{10 \\times d \\times \\%w/w}{M_{\\text{mol}}}, \\quad \\text{Hardness (ppm)} = \\frac{m_{\\text{CaCO}_3\\text{ eq}}}{V(\\text{L})}$$",
             description:
-              "Electrode potential under non-standard concentrations with reaction quotient $Q$ and Faraday constant $F = 96500\\text{ C/mol}$.",
+              "Titration normality balance, acid-bottle molarity formula, and $\\text{NaOH}+\\text{Na}_2\\text{CO}_3$ phenolphthalein/methyl orange volume split.",
             keyApplication:
-              "Galvanic cells, battery voltage drop, pH sensor calculations.",
+              "NEB practical titrations (oxalic acid vs. $\\text{KMnO}_4$, iodometry of $\\text{Cu}^{2+}$).",
           },
           {
             id: "c12_collig_1",
-            name: "Colligative Properties & Raoult Law",
+            name: "Raoult Law, Colligative Properties & van't Hoff",
             formula:
-              "$$\\frac{P^\\circ - P_s}{P^\\circ} = X_B = \\frac{n_B}{n_A + n_B}, \\quad \\Delta T_b = K_b \\cdot m, \\quad \\Delta T_f = K_f \\cdot m, \\quad \\pi = C R T = \\frac{n}{V}RT$$",
+              "$$\\frac{P^\\circ - P_s}{P^\\circ} = i X_B, \\quad \\Delta T_b = i K_b m, \\quad \\Delta T_f = i K_f m, \\quad \\pi = i C R T$$",
             description:
-              "Relative lowering of vapor pressure, boiling point elevation, freezing point depression, and osmotic pressure $\\pi$.",
-            keyApplication: "Molar mass determination of non-volatile solutes.",
+              "Relative vapor pressure lowering, ebullioscopy, cryoscopy, osmotic pressure, and dissociation factor $\\alpha = \\frac{i - 1}{n - 1}$.",
+            keyApplication: "Molar mass of electrolytes and reverse osmosis desalination.",
+          },
+          {
+            id: "c12_solid_1",
+            name: "Unit Cell Density & Bragg Diffraction",
+            formula:
+              "$$\\rho = \\frac{Z \\times M}{a^3 \\times N_A}, \\quad n\\lambda = 2d\\sin\\theta, \\quad r_{\\text{FCC}} = \\frac{a}{2\\sqrt{2}}, \\quad r_{\\text{BCC}} = \\frac{\\sqrt{3}a}{4}$$",
+            description:
+              "Atoms per unit cell ($Z$: SC=1, BCC=2, FCC=4), packing efficiencies (52.4%, 68%, 74%), and X-ray interplanar spacing.",
+            keyApplication:
+              "Ionic crystal density ($1\\text{ pm} = 10^{-10}\\text{ cm}$) and defect analysis.",
           },
         ],
       },
       {
-        unitName: "Chemical Kinetics",
-        chapterNames: ["Chemical Kinetics"],
+        unitName: "Thermodynamics, Ionic Equilibrium & Surface Chemistry",
+        chapterNames: [
+          "Chemical Thermodynamics",
+          "Ionic Equilibrium",
+          "Surface Chemistry",
+        ],
         formulas: [
           {
-            id: "c12_kin_1",
-            name: "Rate Laws & Arrhenius Equation",
+            id: "c12_therm_1",
+            name: "First Law, Enthalpy & Gibbs Free Energy",
             formula:
-              "$$k = \\frac{2.303}{t}\\log_{10}\\left(\\frac{[A]_0}{[A]_t}\\right), \\quad t_{1/2} = \\frac{0.693}{k} \\text{ (1st Order)}, \\quad k = A e^{-E_a / RT}, \\quad \\log\\left(\\frac{k_2}{k_1}\\right) = \\frac{E_a}{2.303 R}\\left(\\frac{T_2 - T_1}{T_1 T_2}\\right)$$",
+              "$$\\Delta U = q + w, \\quad \\Delta H = \\Delta U + \\Delta n_g RT, \\quad \\Delta G = \\Delta H - T\\Delta S, \\quad \\Delta G^\\circ = -2.303 RT\\log K$$",
             description:
-              "First order integrated rate law, half-life independence of concentration, and temperature dependence of rate constant via activation energy $E_a$.",
+              "Spontaneity criterion ($\\Delta G < 0$), Hess's law summation, and Kirchhoff temperature variation $\\Delta H_2 - \\Delta H_1 = \\Delta C_p(T_2 - T_1)$.",
             keyApplication:
-              "Reaction rate monitoring, shelf-life prediction, catalyst comparison.",
+              "Born-Haber lattice cycles and spontaneity regimes across temperatures.",
+          },
+          {
+            id: "c12_ionic_1",
+            name: "pH, Ostwald Dilution, Buffers & Solubility Product",
+            formula:
+              "$$K_a = \\frac{C\\alpha^2}{1-\\alpha}, \\quad \\text{pH} = \\text{p}K_a + \\log\\frac{[\\text{Salt}]}{[\\text{Acid}]}, \\quad K_{\\text{sp}}(A_x B_y) = x^x y^y s^{x+y}$$",
+            description:
+              "Henderson-Hasselbalch buffer equation, salt hydrolysis ($\\text{pH} = 7 + \\frac{1}{2}(\\text{p}K_a - \\text{p}K_b)$), and selective precipitation ($Q_{\\text{sp}} > K_{\\text{sp}}$).",
+            keyApplication:
+              "Common-ion suppression in Group II/III qualitative salt analysis.",
+          },
+          {
+            id: "c12_surf_1",
+            name: "Freundlich Adsorption Isotherm",
+            formula:
+              "$$\\frac{x}{m} = k\\, P^{1/n} \\implies \\log\\left(\\frac{x}{m}\\right) = \\log k + \\frac{1}{n}\\log P \\quad (0 \\le \\tfrac{1}{n} \\le 1)$$",
+            description:
+              "Empirical adsorption isotherm pairing with Hardy-Schulze coagulation power ($\\text{Al}^{3+} > \\text{Ba}^{2+} > \\text{Na}^+$) and Gold Number.",
+            keyApplication:
+              "Charcoal gas adsorption, alum water purification, delta coagulation.",
           },
         ],
       },
       {
-        unitName: "Organic Reactions & Conversions",
+        unitName: "Electrochemistry & Chemical Kinetics",
+        chapterNames: ["Electrochemistry", "Chemical Kinetics"],
+        formulas: [
+          {
+            id: "c12_nernst_1",
+            name: "Nernst Equation, Faraday Laws & Kohlrausch",
+            formula:
+              "$$E = E^\\circ - \\frac{0.0591}{n}\\log_{10} Q, \\quad \\Delta G^\\circ = -nFE^\\circ, \\quad w = \\frac{E_{\\text{eq}} I t}{96500}, \\quad \\Lambda_m = \\frac{1000\\kappa}{M}$$",
+            description:
+              "Galvanic cell potential at $298\\text{ K}$, Faraday electrolysis mass deposition, and Kohlrausch limiting molar conductivity $\\alpha = \\Lambda_m / \\Lambda_m^\\circ$.",
+            keyApplication:
+              "Electrode EMF prediction, electroplating, fuel cells, and rusting prevention.",
+          },
+          {
+            id: "c12_kin_1",
+            name: "Rate Laws, Half-Life & Arrhenius Equation",
+            formula:
+              "$$k = \\frac{2.303}{t}\\log\\frac{[A]_0}{[A]_t}, \\quad t_{1/2}^{(1)} = \\frac{0.693}{k}, \\quad t_{1/2}^{(n)} \\propto [A]_0^{1-n}, \\quad \\log\\frac{k_2}{k_1} = \\frac{E_a}{2.303 R}\\left(\\frac{T_2 - T_1}{T_1 T_2}\\right)$$",
+            description:
+              "Zero-order ($t_{1/2} = [A]_0/2k$), first-order ($t_{99.9\\%} \\approx 10\\, t_{1/2}$), and Arrhenius activation energy determination.",
+            keyApplication:
+              "Reaction order kinetics, catalyst lowering $E_a$, drug shelf-life.",
+          },
+        ],
+      },
+      {
+        unitName: "Organic Conversions, Coordination & Polymers",
         chapterNames: [
+          "Coordination Chemistry",
           "Haloalkanes and Haloarenes",
           "Alcohols, Phenols and Ethers",
           "Aldehydes and Ketones",
           "Carboxylic Acids",
+          "Amines",
+          "Polymers",
         ],
         formulas: [
           {
-            id: "c12_org_1",
-            name: "Key Organic Named Reactions",
+            id: "c12_coord_1",
+            name: "CFSE & Spin-Only Magnetic Moment",
             formula:
-              "$$\\text{Aldol: } 2\\text{RCH}_2\\text{CHO} \\xrightarrow{\\text{dil. NaOH}} \\beta\\text{-hydroxy aldehyde} \\xrightarrow{\\Delta} \\alpha,\\beta\\text{-unsaturated enal}$$ $$\\text{Cannizzaro: } 2\\text{HCHO} \\xrightarrow{\\text{50\\% NaOH}} \\text{CH}_3\\text{OH} + \\text{HCOONa}$$ $$\\text{Wurtz: } 2R-X + 2Na \\xrightarrow{\\text{dry ether}} R-R + 2NaX$$",
+              "$$\\mu = \\sqrt{n(n+2)}\\text{ BM}, \\quad \\text{CFSE} = (-0.4\\, t_{2g} + 0.6\\, e_g)\\Delta_o + mP, \\quad \\Delta_t \\approx \\frac{4}{9}\\Delta_o$$",
             description:
-              "Classic condensations and cross-coupling reactions required for 5M and 8M synthesis chains in NEB Board exams.",
+              "Crystal field splitting in octahedral vs. tetrahedral complexes and spectrochemical ligand ordering ($\\text{CO} > \\text{CN}^- > \\text{NH}_3 > \\text{H}_2\\text{O} > \\text{F}^- > \\text{I}^-$).",
             keyApplication:
-              "Multi-step synthesis roadmaps and identification tests.",
+              "High-spin vs. low-spin geometry and magnetic moment of $3d$ ions.",
+          },
+          {
+            id: "c12_org_1",
+            name: "Essential NEB Named Organic Reactions",
+            formula:
+              "$$\\text{Aldol: } 2\\text{RCH}_2\\text{CHO} \\xrightarrow{\\text{dil. NaOH}} \\alpha,\\beta\\text{-enal} \\qquad \\text{Cannizzaro: } 2\\text{HCHO} \\xrightarrow{\\text{50\\% NaOH}} \\text{CH}_3\\text{OH} + \\text{HCOONa}$$ $$\\text{Hofmann: } R\\text{CONH}_2 + \\text{Br}_2 + 4\\text{KOH} \\to R\\text{NH}_2 \\qquad \\text{Sandmeyer: } \\text{ArN}_2^+\\text{Cl}^- \\xrightarrow{\\text{CuCl/HCl}} \\text{ArCl}$$",
+            description:
+              "Core step-up/step-down reactions alongside Wurtz, Kolbe, Reimer-Tiemann, HVZ, Carbylamine, and Diazonium coupling (0–5°C).",
+            keyApplication:
+              "5M & 8M organic conversion roadmaps and functional identification tests.",
           },
         ],
       },

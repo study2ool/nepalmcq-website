@@ -231,7 +231,7 @@ export const Physics: React.FC = () => {
             "@id": "https://nepalmcq.edu.np/physics#collection",
             url: "https://nepalmcq.edu.np/physics",
             name: "Physics Atlas, Formulas & Study Notes",
-            description: `Structured NEB Class 11 & 12 / IOE / CEE Physics notes covering derivations, constants, SI units, vector schematics, characteristic graphs, exam traps, and instant 10-question quizzes across ${PHYSICS_TOPICS.length} core chapters.`,
+            description: `Structured NEB Class 11 & 12 / IOE / CEE Physics notes covering derivations, constants, SI units, vector schematics, characteristic graphs, exam traps, and instant 20-question quizzes across ${PHYSICS_TOPICS.length} core chapters.`,
             mainEntity: {
               "@type": "ItemList",
               numberOfItems: PHYSICS_TOPICS.length,
@@ -260,7 +260,7 @@ export const Physics: React.FC = () => {
                 name: "What study materials are included inside each Physics chapter?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Each chapter includes physical definitions, scope, constants and benchmark metrics, vector/sign conventions, step-by-step mechanisms, regimes/classifications, core laws with formulas and SI dimensions, characteristic SVG schematics and graphs, common exam traps, and a 10-question Quick Quiz.",
+                  text: "Each chapter includes physical definitions, scope, constants and benchmark metrics, vector/sign conventions, step-by-step mechanisms, regimes/classifications, core laws with formulas and SI dimensions, characteristic SVG schematics and graphs, common exam traps, and a 20-question Quick Quiz.",
                 },
               },
             ],
@@ -486,13 +486,13 @@ export const Physics: React.FC = () => {
           type="button"
           onClick={() => setIsPageQuizOpen(true)}
           className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white shadow-xl shadow-indigo-600/30 border border-indigo-400/30 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
-          aria-label="Start 10-question Quick Quiz based on displayed physics notes"
+          aria-label="Start 20-question Quick Quiz based on displayed physics notes"
         >
           <ClipboardCheck className="w-5 h-5 shrink-0" />
           <div className="text-left leading-tight">
             <div className="text-xs sm:text-sm font-bold">Quick Quiz</div>
             <div className="text-[10px] font-medium text-indigo-100">
-              10 MCQs ·{" "}
+              20 MCQs ·{" "}
               {selectedDomain !== "All"
                 ? selectedDomain
                 : `${filteredTopics.length} chapters`}

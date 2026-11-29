@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="s/p/d/f Periodic Blocks &amp; Anomalous Trends">
+  <defs>
+    <linearGradient id="bg_periodic-table-periodicity" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141008"/>
+      <stop offset="100%" stop-color="#1c1917"/>
+    </linearGradient>
+    <radialGradient id="glow1_periodic-table-periodicity" cx="28%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2_periodic-table-periodicity" cx="75%" cy="62%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid_periodic-table-periodicity" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg_periodic-table-periodicity)"/>
+  <rect width="800" height="500" fill="url(#grid_periodic-table-periodicity)"/>
+  <rect width="800" height="500" fill="url(#glow1_periodic-table-periodicity)"/>
+  <rect width="800" height="500" fill="url(#glow2_periodic-table-periodicity)"/>
+  <g>
+      <rect x="65" y="110" width="76" height="235" rx="8" fill="#b45309" fill-opacity="0.7" stroke="#fbbf24" stroke-width="2.5"/>
+      <text x="103" y="232" text-anchor="middle" font-family="monospace" font-size="18" font-weight="800" fill="#fef3c7">s</text>
+      <rect x="155" y="185" width="235" height="160" rx="8" fill="#1e3a8a" fill-opacity="0.7" stroke="#60a5fa" stroke-width="2.5"/>
+      <text x="272" y="268" text-anchor="middle" font-family="monospace" font-size="18" font-weight="800" fill="#dbeafe">d-Block (3d–5d)</text>
+      <rect x="404" y="110" width="150" height="235" rx="8" fill="#065f46" fill-opacity="0.7" stroke="#34d399" stroke-width="2.5"/>
+      <text x="479" y="232" text-anchor="middle" font-family="monospace" font-size="18" font-weight="800" fill="#d1fae5">p-Block</text>
+      <rect x="572" y="110" width="168" height="235" rx="14" fill="#0b1120" stroke="#fbbf24" stroke-width="2"/>
+      <text x="588" y="146" font-family="monospace" font-size="13" font-weight="700" fill="#fde68a">Diagonal Pairs:</text>
+      <text x="588" y="176" font-family="monospace" font-size="13.5" fill="#fff">Li–Mg | Be–Al | B–Si</text>
+      <text x="588" y="218" font-family="monospace" font-size="13" font-weight="700" fill="#6ee7b7">Inert Pair:</text>
+      <text x="588" y="248" font-family="monospace" font-size="13" fill="#e2e8f0">Tl⁺, Pb²⁺, Bi³⁺</text>
+      <text x="588" y="294" font-family="monospace" font-size="13" fill="#7dd3fc">Zr ≈ Hf (4f contr.)</text>
+    </g>
+  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">s/p/d/f Periodic Blocks &amp; Anomalous Trends</text>
+  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#34d399">IE₁: Li &lt; B &lt; Be &lt; C &lt; O &lt; N &lt; F &lt; Ne  |  EA: Cl &gt; F &gt; Br &gt; I  |  χ(F) = 4.0</text>
+</svg>
