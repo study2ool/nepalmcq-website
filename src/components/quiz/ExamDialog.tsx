@@ -11,7 +11,6 @@ import {
   submitQuiz,
   discardCurrentQuiz,
 } from "../../store/api/quizApi";
-import { toggleBookmarkThunk } from "../../store/api/questionBankApi";
 import { setLatestResult } from "../../store/api/resultsApi";
 import { calculateQuizResult } from "../../utils/scoring";
 import { useSubmitAttemptMutation } from "../../store/api/apiSlice";
@@ -27,7 +26,6 @@ export const ExamDialog: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const session = useAppSelector((state) => state.quiz.session);
-  const bookmarks = useAppSelector((state) => state.questionBank.bookmarks);
   const [submitAttemptMutation] = useSubmitAttemptMutation();
 
   const [isSubmitModalOpen, setIsSubmitModalOpen] = useState(false);
@@ -262,7 +260,6 @@ export const ExamDialog: React.FC = () => {
   const totalQuestions = session.questions.length;
   const selectedOption = session.selectedAnswers[activeQuestion.id];
   const isMarked = !!session.markedForReview[activeQuestion.id];
-  const isBookmarked = bookmarks.includes(activeQuestion.id);
 
   return (
     <div
@@ -293,7 +290,6 @@ export const ExamDialog: React.FC = () => {
                   totalQuestions={totalQuestions}
                   selectedOption={selectedOption}
                   isMarkedForReview={isMarked}
-                  isBookmarked={isBookmarked}
                   isStudyMode={session?.config.mode === "study"}
                   onSelectOption={(optionId) =>
                     dispatch(
@@ -303,9 +299,6 @@ export const ExamDialog: React.FC = () => {
                   onClearOption={() => dispatch(clearAnswer(activeQuestion.id))}
                   onToggleReview={() =>
                     dispatch(toggleMarkForReview(activeQuestion.id))
-                  }
-                  onToggleBookmark={() =>
-                    dispatch(toggleBookmarkThunk(activeQuestion.id))
                   }
                   onNext={() =>
                     dispatch(setCurrentQuestionIndex(currentIndex + 1))

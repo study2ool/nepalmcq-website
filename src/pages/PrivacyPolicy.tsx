@@ -125,8 +125,8 @@ export const PrivacyPolicy: React.FC = () => {
                 <strong className="text-slate-900 dark:text-white">
                   Guest &amp; Local Preferences
                 </strong>
-                : If you practice as an unauthenticated guest, your bookmarked
-                questions and question reactions are stored strictly inside your
+                : If you practice as an unauthenticated guest, your question
+                reactions and preferences are stored strictly inside your
                 browser&apos;s local storage.
               </span>
             </li>
@@ -154,8 +154,8 @@ export const PrivacyPolicy: React.FC = () => {
               standings on the public leaderboard.
             </li>
             <li>
-              Syncing your bookmarked questions and exam attempts across your
-              smartphones, tablets, and computers.
+              Syncing your exam attempts and progress across your smartphones,
+              tablets, and computers.
             </li>
             <li>
               Analyzing curriculum difficulty to improve explanation derivations

@@ -1,48 +1,206 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Ozone (O₃) Resonating Bent Geometry &amp; Water Softening">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="OXYGEN, OZONE &amp; WATER HARDNESS">
+  
   <defs>
-    <linearGradient id="bg_oxygen-ozone-water-chemistry" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#141008"/>
-      <stop offset="100%" stop-color="#1c1917"/>
+    <filter id="drop3d" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#334155" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 3D Glossy Spheres -->
+    <radialGradient id="sphBlue" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#bae6fd"/><stop offset="35%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/>
+    </radialGradient>
+    <radialGradient id="sphCyan" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#cffafe"/><stop offset="35%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#155e75"/>
+    </radialGradient>
+    <radialGradient id="sphIndigo" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#e0e7ff"/><stop offset="35%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#1e1b4b"/>
+    </radialGradient>
+    <radialGradient id="sphRed" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fecdd3"/><stop offset="35%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/>
+    </radialGradient>
+    <radialGradient id="sphAmber" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fef3c7"/><stop offset="35%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+    </radialGradient>
+    <radialGradient id="sphEmerald" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#d1fae5"/><stop offset="35%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/>
+    </radialGradient>
+    <radialGradient id="sphPurple" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#f3e8ff"/><stop offset="35%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#3b0764"/>
+    </radialGradient>
+    <radialGradient id="sphCarbon" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#94a3b8"/><stop offset="35%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+    <radialGradient id="sphWhite" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/>
+    </radialGradient>
+
+    <!-- 3D Metals & Glass -->
+    <linearGradient id="steelH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748b"/><stop offset="28%" stop-color="#f1f5f9"/><stop offset="55%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <radialGradient id="glow1_oxygen-ozone-water-chemistry" cx="28%" cy="35%" r="55%">
-      <stop offset="0%" stop-color="#d97706" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2_oxygen-ozone-water-chemistry" cx="75%" cy="62%" r="50%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid_oxygen-ozone-water-chemistry" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
-    </pattern>
+    <linearGradient id="steelV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569"/><stop offset="30%" stop-color="#f8fafc"/><stop offset="60%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="brassH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#92400e"/><stop offset="30%" stop-color="#fef3c7"/><stop offset="60%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="brassV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350f"/><stop offset="32%" stop-color="#fde68a"/><stop offset="62%" stop-color="#d97706"/><stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="copperH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12"/><stop offset="30%" stop-color="#fed7aa"/><stop offset="60%" stop-color="#ea580c"/><stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="copperV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c2d12"/><stop offset="32%" stop-color="#ffedd5"/><stop offset="62%" stop-color="#c2410c"/><stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="glassBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.72"/>
+      <stop offset="18%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#f0f9ff" stop-opacity="0.45"/>
+      <stop offset="85%" stop-color="#bae6fd" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="liqBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.78"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="liqPink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.75"/><stop offset="100%" stop-color="#db2777" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="liqAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.8"/><stop offset="100%" stop-color="#b45309" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="liqGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.75"/><stop offset="100%" stop-color="#047857" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="liqPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.8"/><stop offset="100%" stop-color="#7e22ce" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="prismGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="woodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/><stop offset="50%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <marker id="arrDark" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrBlue" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrRed" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#059669"/>
+    </marker>
   </defs>
-  <rect width="800" height="500" fill="url(#bg_oxygen-ozone-water-chemistry)"/>
-  <rect width="800" height="500" fill="url(#grid_oxygen-ozone-water-chemistry)"/>
-  <rect width="800" height="500" fill="url(#glow1_oxygen-ozone-water-chemistry)"/>
-  <rect width="800" height="500" fill="url(#glow2_oxygen-ozone-water-chemistry)"/>
+
+  <rect width="800" height="500" fill="#ffffff"/>
+  <rect x="14" y="48" width="772" height="402" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <!-- Top Dorling-Kindersley Atlas Header -->
+  <text x="400" y="31" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18.5" font-weight="900" letter-spacing="0.4" fill="#0f172a">OXYGEN, OZONE &amp; WATER HARDNESS: <tspan font-weight="400" fill="#334155">3D SCIENTIFIC ATLAS</tspan></text>
+  <line x1="18" y1="40" x2="782" y2="40" stroke="#0f172a" stroke-width="1.6"/>
+  <!-- Central 3D Scene + Framed Insets -->
   <g>
-      <g transform="translate(215,195)">
-        <circle cx="0" cy="-35" r="28" fill="#0284c7" stroke="#bae6fd" stroke-width="3"/>
-        <text x="0" y="-29" text-anchor="middle" font-family="monospace" font-size="16" font-weight="800" fill="#fff">O⁺</text>
-        <line x1="-20" y1="-16" x2="-82" y2="48" stroke="#38bdf8" stroke-width="5"/>
-        <line x1="20" y1="-16" x2="82" y2="48" stroke="#38bdf8" stroke-width="5"/>
-        <circle cx="-90" cy="56" r="26" fill="#0d9488" stroke="#99f6e4" stroke-width="3"/>
-        <text x="-90" y="62" text-anchor="middle" font-family="monospace" font-size="15" font-weight="800" fill="#fff">O</text>
-        <circle cx="90" cy="56" r="26" fill="#0d9488" stroke="#99f6e4" stroke-width="3"/>
-        <text x="90" y="62" text-anchor="middle" font-family="monospace" font-size="15" font-weight="800" fill="#fff">O⁻</text>
-        <text x="0" y="42" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#fde68a">116.8° (BO = 1.5)</text>
-        <text x="0" y="132" text-anchor="middle" font-family="monospace" font-size="13.5" fill="#7dd3fc">O₃ Diamagnetic vs O₂ Paramagnetic</text>
+      
+    <g>
+      <rect x="28" y="66" width="200" height="148" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4" filter="url(#drop3d)"/>
+      <rect x="29" y="67" width="198" height="24" rx="8" fill="#e2e8f0"/>
+      <rect x="29" y="83" width="198" height="8" fill="#e2e8f0"/>
+      <line x1="28" y1="91" x2="228" y2="91" stroke="#94a3b8" stroke-width="1"/>
+      <text x="128" y="82.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#0f172a">OXIDE ACIDITY ORDER</text>
+      <g transform="translate(28, 91)">
+        
+        <text x="100" y="34" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#e11d48">Acidic: SO₃, N₂O₅, Cl₂O₇</text>
+        <text x="100" y="60" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#0284c7">Amphoteric: Al₂O₃, ZnO</text>
+        <text x="100" y="86" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="800" fill="#059669">Basic: Na₂O, CaO, MgO</text>
+        <text x="100" y="110" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#475569">Neutral: CO, NO, N₂O</text>
+      
       </g>
-      <rect x="435" y="90" width="305" height="275" rx="16" fill="#0b1120" stroke="#fbbf24" stroke-width="2"/>
-      <text x="458" y="126" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#fde68a">Oxide &amp; Hardness Chemistry</text>
-      <text x="458" y="162" font-family="monospace" font-size="13" fill="#e2e8f0">Amphoteric: Al₂O₃, ZnO, PbO</text>
-      <text x="458" y="196" font-family="monospace" font-size="13" fill="#7dd3fc">Neutral: CO, NO, N₂O, H₂O</text>
-      <text x="458" y="230" font-family="monospace" font-size="13" fill="#6ee7b7">Hg Tailing: 2Hg+O₃ → Hg₂O+O₂</text>
-      <text x="458" y="264" font-family="monospace" font-size="13" fill="#f9a8d4">Permutit: Na₂Al₂Si₂O₈·xH₂O</text>
-      <text x="458" y="298" font-family="monospace" font-size="13" fill="#fda4af">Red Lead: Pb₃O₄ (2PbO·PbO₂)</text>
     </g>
-  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>
-  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Ozone (O₃) Resonating Bent Geometry &amp; Water Softening</text>
-  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#34d399">3O₂ ⇌ 2O₃ (116.8°)  |  Ca(HCO₃)₂ + Ca(OH)₂ → 2CaCO₃↓  |  Calgon: Na₆P₆O₁₈</text>
+  
+      
+    <g>
+      <rect x="572" y="66" width="200" height="148" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4" filter="url(#drop3d)"/>
+      <rect x="573" y="67" width="198" height="24" rx="8" fill="#e2e8f0"/>
+      <rect x="573" y="83" width="198" height="8" fill="#e2e8f0"/>
+      <line x1="572" y1="91" x2="772" y2="91" stroke="#94a3b8" stroke-width="1"/>
+      <text x="672" y="82.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#0f172a">WATER HARDNESS REMOVAL</text>
+      <g transform="translate(572, 91)">
+        
+        <text x="100" y="30" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#0f172a">Temp (HCO₃⁻): Boil / Clark</text>
+        <text x="100" y="56" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#0284c7">Perm (Cl⁻/SO₄²⁻): Calgon</text>
+        <text x="100" y="84" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#059669">Permutit Na₂Al₂Si₂O₈</text>
+        <text x="100" y="108" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">Heavy Water: D₂O Moderator</text>
+      
+      </g>
+    </g>
+  
+      <!-- Central 3D Siemens Ozonizer Glass Tube + Bent O3 Resonance Molecule -->
+      <ellipse cx="400" cy="408" rx="165" ry="14" fill="url(#groundShadow)"/>
+      <g filter="url(#drop3d)">
+        <!-- O3 Bent 116.8 deg 3D Molecule -->
+        <line x1="330" y1="265" x2="400" y2="215" stroke="#0284c7" stroke-width="8"/>
+        <line x1="400" y1="215" x2="470" y2="265" stroke="#0284c7" stroke-width="8"/>
+        <line x1="336" y1="274" x2="402" y2="227" stroke="#38bdf8" stroke-width="3" stroke-dasharray="5 3"/>
+        <line x1="398" y1="227" x2="464" y2="274" stroke="#38bdf8" stroke-width="3" stroke-dasharray="5 3"/>
+        
+    <g filter="url(#drop3d)">
+      <circle cx="400" cy="215" r="24" fill="url(#sphRed)"/>
+      <ellipse cx="393.28" cy="207.8" rx="6.720000000000001" ry="3.84" transform="rotate(-25 393.28 207.8)" fill="#ffffff" fill-opacity="0.45"/>
+      <text x="400" y="218.96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#ffffff">O⁺</text>
+    </g>
+  
+        
+    <g filter="url(#drop3d)">
+      <circle cx="330" cy="265" r="22" fill="url(#sphBlue)"/>
+      <ellipse cx="323.84" cy="258.4" rx="6.16" ry="3.52" transform="rotate(-25 323.84 258.4)" fill="#ffffff" fill-opacity="0.45"/>
+      <text x="330" y="268.96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#ffffff">O</text>
+    </g>
+  
+        
+    <g filter="url(#drop3d)">
+      <circle cx="470" cy="265" r="22" fill="url(#sphBlue)"/>
+      <ellipse cx="463.84" cy="258.4" rx="6.16" ry="3.52" transform="rotate(-25 463.84 258.4)" fill="#ffffff" fill-opacity="0.45"/>
+      <text x="470" y="268.96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#ffffff">O⁻</text>
+    </g>
+  
+        <!-- Silent Discharge Glass Ozonizer Tube below -->
+        <rect x="275" y="330" width="250" height="44" rx="12" fill="url(#glassBody)" stroke="#0284c7" stroke-width="1.8"/>
+        <rect x="295" y="342" width="210" height="20" rx="6" fill="url(#liqBlue)"/>
+      </g>
+      
+    <g>
+      <circle cx="400" cy="191" r="2.6" fill="#0f172a"/>
+      <line x1="400" y1="191" x2="455" y2="165" stroke="#334155" stroke-width="1.25"/>
+      <text x="460" y="169" text-anchor="start" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">sp² Bent O₃ (116.8°, BO = 1.5)</text>
+    </g>
+  
+      
+    <g>
+      <circle cx="275" cy="352" r="2.6" fill="#0f172a"/>
+      <line x1="275" y1="352" x2="232" y2="352" stroke="#334155" stroke-width="1.25"/>
+      <text x="227" y="356" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Silent Electric Discharge</text>
+    </g>
+  
+    </g>
+  <!-- Bottom Formula Ribbon -->
+  <rect x="18" y="458" width="764" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="18" y="458" width="6" height="32" rx="3" fill="#0ea5e9"/>
+  <text x="36" y="479" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700" fill="#0f172a">3O₂ ⇌ 2O₃ (ΔH=+142 kJ)  |  Na₂[Na₄(PO₃)₆] (Calgon)  |  O₂ Paramagnetic (2 e⁻)</text>
 </svg>

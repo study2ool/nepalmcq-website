@@ -1,51 +1,242 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Chirality, Resonance &amp; Lassaigne Fusion Tests">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="GOC, IUPAC &amp; STEREOISOMERISM">
+  
   <defs>
-    <linearGradient id="bg_goc-iupac-isomerism" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#07171a"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+    <filter id="drop3d" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#334155" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 3D Glossy Spheres -->
+    <radialGradient id="sphBlue" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#bae6fd"/><stop offset="35%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/>
+    </radialGradient>
+    <radialGradient id="sphCyan" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#cffafe"/><stop offset="35%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#155e75"/>
+    </radialGradient>
+    <radialGradient id="sphIndigo" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#e0e7ff"/><stop offset="35%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#1e1b4b"/>
+    </radialGradient>
+    <radialGradient id="sphRed" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fecdd3"/><stop offset="35%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/>
+    </radialGradient>
+    <radialGradient id="sphAmber" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fef3c7"/><stop offset="35%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+    </radialGradient>
+    <radialGradient id="sphEmerald" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#d1fae5"/><stop offset="35%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/>
+    </radialGradient>
+    <radialGradient id="sphPurple" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#f3e8ff"/><stop offset="35%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#3b0764"/>
+    </radialGradient>
+    <radialGradient id="sphCarbon" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#94a3b8"/><stop offset="35%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+    <radialGradient id="sphWhite" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/>
+    </radialGradient>
+
+    <!-- 3D Metals & Glass -->
+    <linearGradient id="steelH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748b"/><stop offset="28%" stop-color="#f1f5f9"/><stop offset="55%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <radialGradient id="glow1_goc-iupac-isomerism" cx="28%" cy="35%" r="55%">
-      <stop offset="0%" stop-color="#0d9488" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2_goc-iupac-isomerism" cx="75%" cy="62%" r="50%">
-      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid_goc-iupac-isomerism" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
-    </pattern>
+    <linearGradient id="steelV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569"/><stop offset="30%" stop-color="#f8fafc"/><stop offset="60%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="brassH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#92400e"/><stop offset="30%" stop-color="#fef3c7"/><stop offset="60%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="brassV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350f"/><stop offset="32%" stop-color="#fde68a"/><stop offset="62%" stop-color="#d97706"/><stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="copperH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12"/><stop offset="30%" stop-color="#fed7aa"/><stop offset="60%" stop-color="#ea580c"/><stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="copperV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c2d12"/><stop offset="32%" stop-color="#ffedd5"/><stop offset="62%" stop-color="#c2410c"/><stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="glassBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.72"/>
+      <stop offset="18%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#f0f9ff" stop-opacity="0.45"/>
+      <stop offset="85%" stop-color="#bae6fd" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="liqBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.78"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="liqPink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.75"/><stop offset="100%" stop-color="#db2777" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="liqAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.8"/><stop offset="100%" stop-color="#b45309" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="liqGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.75"/><stop offset="100%" stop-color="#047857" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="liqPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.8"/><stop offset="100%" stop-color="#7e22ce" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="prismGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="woodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/><stop offset="50%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <marker id="arrDark" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrBlue" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrRed" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#059669"/>
+    </marker>
   </defs>
-  <rect width="800" height="500" fill="url(#bg_goc-iupac-isomerism)"/>
-  <rect width="800" height="500" fill="url(#grid_goc-iupac-isomerism)"/>
-  <rect width="800" height="500" fill="url(#glow1_goc-iupac-isomerism)"/>
-  <rect width="800" height="500" fill="url(#glow2_goc-iupac-isomerism)"/>
+
+  <rect width="800" height="500" fill="#ffffff"/>
+  <rect x="14" y="48" width="772" height="402" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <!-- Top Dorling-Kindersley Atlas Header -->
+  <text x="400" y="31" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18.5" font-weight="900" letter-spacing="0.4" fill="#0f172a">GOC, IUPAC &amp; STEREOISOMERISM: <tspan font-weight="400" fill="#334155">3D SCIENTIFIC ATLAS</tspan></text>
+  <line x1="18" y1="40" x2="782" y2="40" stroke="#0f172a" stroke-width="1.6"/>
+  <!-- Central 3D Scene + Framed Insets -->
   <g>
-      <line x1="255" y1="88" x2="255" y2="352" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5"/>
-      <g transform="translate(150,215)">
-        <circle cx="0" cy="0" r="20" fill="#0d9488" stroke="#99f6e4" stroke-width="2"/>
-        <text x="0" y="5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#fff">C*</text>
-        <line x1="0" y1="-20" x2="0" y2="-75" stroke="#cbd5e1" stroke-width="3"/><text x="0" y="-85" text-anchor="middle" font-family="monospace" font-size="13" fill="#fde68a">COOH</text>
-        <line x1="-18" y1="12" x2="-65" y2="48" stroke="#cbd5e1" stroke-width="3"/><text x="-78" y="64" text-anchor="middle" font-family="monospace" font-size="13" fill="#7dd3fc">OH</text>
-        <line x1="18" y1="12" x2="65" y2="48" stroke="#cbd5e1" stroke-width="3"/><text x="74" y="64" text-anchor="middle" font-family="monospace" font-size="13" fill="#e2e8f0">H</text>
+      
+    <g>
+      <rect x="28" y="66" width="200" height="148" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4" filter="url(#drop3d)"/>
+      <rect x="29" y="67" width="198" height="24" rx="8" fill="#e2e8f0"/>
+      <rect x="29" y="83" width="198" height="8" fill="#e2e8f0"/>
+      <line x1="28" y1="91" x2="228" y2="91" stroke="#94a3b8" stroke-width="1"/>
+      <text x="128" y="82.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#0f172a">REACTIVE INTERMEDIATES</text>
+      <g transform="translate(28, 91)">
+        
+        <text x="100" y="30" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="800" fill="#e11d48">R₃C⁺: sp², Planar (3°>2°>1°)</text>
+        <text x="100" y="56" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="800" fill="#0284c7">R₃C⁻: sp³, Pyramidal (1°>2°>3°)</text>
+        <text x="100" y="84" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#059669">Free Radical R•: 3° > 2° > 1°</text>
+        <text x="100" y="108" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#475569">Hyperconjugation = α-H count</text>
+      
       </g>
-      <g transform="translate(360,215)">
-        <circle cx="0" cy="0" r="20" fill="#0d9488" stroke="#99f6e4" stroke-width="2"/>
-        <text x="0" y="5" text-anchor="middle" font-family="monospace" font-size="14" font-weight="800" fill="#fff">C*</text>
-        <line x1="0" y1="-20" x2="0" y2="-75" stroke="#cbd5e1" stroke-width="3"/><text x="0" y="-85" text-anchor="middle" font-family="monospace" font-size="13" fill="#fde68a">COOH</text>
-        <line x1="-18" y1="12" x2="-65" y2="48" stroke="#cbd5e1" stroke-width="3"/><text x="-74" y="64" text-anchor="middle" font-family="monospace" font-size="13" fill="#e2e8f0">H</text>
-        <line x1="18" y1="12" x2="65" y2="48" stroke="#cbd5e1" stroke-width="3"/><text x="78" y="64" text-anchor="middle" font-family="monospace" font-size="13" fill="#7dd3fc">OH</text>
-      </g>
-      <rect x="460" y="88" width="285" height="278" rx="16" fill="#0b1120" stroke="#2dd4bf" stroke-width="2"/>
-      <text x="482" y="124" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#5eead4">Lassaigne &amp; Electronics</text>
-      <text x="482" y="160" font-family="monospace" font-size="13" fill="#60a5fa">N → NaCN → Fe₄[Fe(CN)₆]₃</text>
-      <text x="482" y="194" font-family="monospace" font-size="13" fill="#c084fc">S → Na₂S → Violet Nitropr.</text>
-      <text x="482" y="228" font-family="monospace" font-size="13" fill="#fde68a">N+S → NaSCN (Blood red)</text>
-      <text x="482" y="262" font-family="monospace" font-size="13" fill="#6ee7b7">Carbanion: CH₃⁻ &gt; 1° &gt; 2° &gt; 3°</text>
-      <text x="482" y="296" font-family="monospace" font-size="13" fill="#fda4af">Halogens: −I &gt; +M (o/p)</text>
     </g>
-  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="1.5"/>
-  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Chirality, Resonance &amp; Lassaigne Fusion Tests</text>
-  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#60a5fa">−COOH &gt; −SO₃H &gt; −COOR &gt; −CHO &gt; &gt;C=O &gt; −OH  |  Carbocation: 3° &gt; 2° &gt; 1°</text>
+  
+      
+    <g>
+      <rect x="572" y="66" width="200" height="148" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4" filter="url(#drop3d)"/>
+      <rect x="573" y="67" width="198" height="24" rx="8" fill="#e2e8f0"/>
+      <rect x="573" y="83" width="198" height="8" fill="#e2e8f0"/>
+      <line x1="572" y1="91" x2="772" y2="91" stroke="#94a3b8" stroke-width="1"/>
+      <text x="672" y="82.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#0f172a">GEOMETRICAL ISOMERISM</text>
+      <g transform="translate(572, 91)">
+        
+        <text x="100" y="32" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0f172a">Cis: Higher Dipole, Higher bp</text>
+        <text x="100" y="58" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0284c7">Trans: Symmetrical, Higher mp</text>
+        <text x="100" y="88" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#7c3aed">Meso: Chiral C + Plane of Sym.</text>
+      
+      </g>
+    </g>
+  
+      <!-- Central 3D Chiral Mirror Enantiomers -->
+      <ellipse cx="400" cy="408" rx="165" ry="14" fill="url(#groundShadow)"/>
+      <g filter="url(#drop3d)">
+        <!-- Mirror Plane -->
+        <rect x="396" y="180" width="8" height="205" rx="4" fill="#bae6fd" stroke="#0284c7" stroke-dasharray="5 3"/>
+        <!-- Left Enantiomer -->
+        <line x1="305" y1="285" x2="305" y2="215" stroke="#475569" stroke-width="5"/>
+        <line x1="305" y1="285" x2="250" y2="335" stroke="#475569" stroke-width="5"/>
+        <line x1="305" y1="285" x2="355" y2="325" stroke="#475569" stroke-width="5"/>
+        
+    <g filter="url(#drop3d)">
+      <circle cx="305" cy="285" r="20" fill="url(#sphCarbon)"/>
+      <ellipse cx="299.4" cy="279" rx="5.6000000000000005" ry="3.2" transform="rotate(-25 299.4 279)" fill="#ffffff" fill-opacity="0.45"/>
+      <text x="305" y="288.96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#ffffff">C*</text>
+    </g>
+  
+        
+    <g filter="url(#drop3d)">
+      <circle cx="305" cy="215" r="13" fill="url(#sphRed)"/>
+      <ellipse cx="301.36" cy="211.1" rx="3.6400000000000006" ry="2.08" transform="rotate(-25 301.36 211.1)" fill="#ffffff" fill-opacity="0.45"/>
+      <text x="305" y="217.88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="800" fill="#fff">OH</text>
+    </g>
+  
+        
+    <g filter="url(#drop3d)">
+      <circle cx="250" cy="335" r="14" fill="url(#sphBlue)"/>
+      <ellipse cx="246.08" cy="330.8" rx="3.9200000000000004" ry="2.24" transform="rotate(-25 246.08 330.8)" fill="#ffffff" fill-opacity="0.45"/>
+      <text x="250" y="337.88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="800" fill="#fff">Cl</text>
+    </g>
+  
+        
+    <g filter="url(#drop3d)">
+      <circle cx="355" cy="325" r="13" fill="url(#sphEmerald)"/>
+      <ellipse cx="351.36" cy="321.1" rx="3.6400000000000006" ry="2.08" transform="rotate(-25 351.36 321.1)" fill="#ffffff" fill-opacity="0.45"/>
+      <text x="355" y="327.7" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7.5" font-weight="800" fill="#fff">CH₃</text>
+    </g>
+  
+        <!-- Right Mirror Enantiomer -->
+        <line x1="495" y1="285" x2="495" y2="215" stroke="#475569" stroke-width="5"/>
+        <line x1="495" y1="285" x2="550" y2="335" stroke="#475569" stroke-width="5"/>
+        <line x1="495" y1="285" x2="445" y2="325" stroke="#475569" stroke-width="5"/>
+        
+    <g filter="url(#drop3d)">
+      <circle cx="495" cy="285" r="20" fill="url(#sphCarbon)"/>
+      <ellipse cx="489.4" cy="279" rx="5.6000000000000005" ry="3.2" transform="rotate(-25 489.4 279)" fill="#ffffff" fill-opacity="0.45"/>
+      <text x="495" y="288.96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#ffffff">C*</text>
+    </g>
+  
+        
+    <g filter="url(#drop3d)">
+      <circle cx="495" cy="215" r="13" fill="url(#sphRed)"/>
+      <ellipse cx="491.36" cy="211.1" rx="3.6400000000000006" ry="2.08" transform="rotate(-25 491.36 211.1)" fill="#ffffff" fill-opacity="0.45"/>
+      <text x="495" y="217.88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="800" fill="#fff">OH</text>
+    </g>
+  
+        
+    <g filter="url(#drop3d)">
+      <circle cx="550" cy="335" r="14" fill="url(#sphBlue)"/>
+      <ellipse cx="546.08" cy="330.8" rx="3.9200000000000004" ry="2.24" transform="rotate(-25 546.08 330.8)" fill="#ffffff" fill-opacity="0.45"/>
+      <text x="550" y="337.88" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="800" fill="#fff">Cl</text>
+    </g>
+  
+        
+    <g filter="url(#drop3d)">
+      <circle cx="445" cy="325" r="13" fill="url(#sphEmerald)"/>
+      <ellipse cx="441.36" cy="321.1" rx="3.6400000000000006" ry="2.08" transform="rotate(-25 441.36 321.1)" fill="#ffffff" fill-opacity="0.45"/>
+      <text x="445" y="327.7" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7.5" font-weight="800" fill="#fff">CH₃</text>
+    </g>
+  
+      </g>
+      
+    <g>
+      <circle cx="400" cy="180" r="2.6" fill="#0f172a"/>
+      <line x1="400" y1="180" x2="445" y2="152" stroke="#334155" stroke-width="1.25"/>
+      <text x="450" y="156" text-anchor="start" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Mirror Plane (Non-Superimposable)</text>
+    </g>
+  
+      
+    <g>
+      <circle cx="305" cy="305" r="2.6" fill="#0f172a"/>
+      <line x1="305" y1="305" x2="265" y2="378" stroke="#334155" stroke-width="1.25"/>
+      <text x="260" y="382" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">d / l Enantiomer Pair</text>
+    </g>
+  
+    </g>
+  <!-- Bottom Formula Ribbon -->
+  <rect x="18" y="458" width="764" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="18" y="458" width="6" height="32" rx="3" fill="#0d9488"/>
+  <text x="36" y="479" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700" fill="#0f172a">Carbocation: 3° &gt; 2° &gt; 1° &gt; CH₃⁺  |  Optical Isomers = 2ⁿ  |  Aromatic: (4n+2)π e⁻</text>
 </svg>

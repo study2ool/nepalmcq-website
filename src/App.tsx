@@ -16,7 +16,6 @@ const Physics = lazy(() => import("./pages/Physics"));
 const Chemistry = lazy(() => import("./pages/Chemistry"));
 const Practice = lazy(() => import("./pages/Practice"));
 const History = lazy(() => import("./pages/History"));
-const Bookmarks = lazy(() => import("./pages/Bookmarks"));
 const Leaderboard = lazy(() => import("./pages/Leaderboard"));
 const Contact = lazy(() => import("./pages/Contact"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -66,11 +65,6 @@ export default function App() {
                       <History />
                     </ProtectedRoute>
                   }
-                />
-                <Route path="saved" element={<Bookmarks />} />
-                <Route
-                  path="bookmarks"
-                  element={<Navigate to="/saved" replace />}
                 />
                 <Route path="contact" element={<Contact />} />
                 <Route path="privacy" element={<PrivacyPolicy />} />

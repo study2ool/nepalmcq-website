@@ -6,7 +6,6 @@ import {
   TrendingUp,
   AlertTriangle,
   School,
-  BookmarkCheck,
 } from "lucide-react";
 import {
   LineChart,
@@ -346,14 +345,6 @@ export const Dashboard: React.FC = () => {
           >
             <Trophy className="w-4 h-4 text-amber-500" />
             <span>Leaderboard {isRanked ? `(#${userRank})` : ""}</span>
-          </Link>
-
-          <Link
-            to="/saved"
-            className="flex-1 sm:flex-none justify-center inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors shadow-xs"
-          >
-            <BookmarkCheck className="w-4 h-4 text-emerald-500" />
-            <span>Saved Questions</span>
           </Link>
 
           <Link

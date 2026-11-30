@@ -1,4 +1,5 @@
 import type { ChemistryTopic } from "./types";
+import { CHEMISTRY_IMAGES } from "../../assets/assetPaths";
 
 export const ORGANIC_APPLIED_CHEMISTRY_TOPICS: ChemistryTopic[] = [
   {
@@ -233,7 +234,7 @@ export const ORGANIC_APPLIED_CHEMISTRY_TOPICS: ChemistryTopic[] = [
     domain: "Organic Chemistry",
     gradeLevel: "Class 11 & 12",
     subtitle: "Hückel 4n+2 π rule, EAS mechanisms, Friedel-Crafts, ortho/para vs meta directors & toluene chemistry",
-    image: "/images/chemistry/aromatic-benzene-electrophilic.svg",
+    image: CHEMISTRY_IMAGES.organicAtlas,
     heroFormula: "C₆H₆ (4n+2)π = 6π e⁻  |  NO₂⁺ (HNO₃+H₂SO₄)  |  C₆H₆ + 3Cl₂(UV) → C₆H₆Cl₆",
     whatIsIt:
       "Covers aromaticity criteria (Hückel 4n+2 π rule), resonance stabilization of benzene (150 kJ/mol), and Electrophilic Aromatic Substitution (nitration, sulfonation, halogenation, Friedel-Crafts) governed by ring-activating and deactivating substituents.",
@@ -798,7 +799,7 @@ export const ORGANIC_APPLIED_CHEMISTRY_TOPICS: ChemistryTopic[] = [
     domain: "Applied & Biomolecules",
     gradeLevel: "Class 11 & 12",
     subtitle: "Carbohydrates, proteins, DNA/RNA, Nylon/Bakelite/PVC polymers, cement, pulp/paper, fertilizers & drugs",
-    image: "/images/chemistry/biomolecules-polymers-applied.svg",
+    image: CHEMISTRY_IMAGES.biomoleculesAtlas,
     heroFormula: "C₆H₁₂O₆ (α +112° ↔ +52.5° ↔ β +19°)  |  DNA: A=T, G≡C  |  Urea: CO(NH₂)₂ (46.6% N)",
     whatIsIt:
       "Unites bio-organic macromolecules (monosaccharides, glycosidic linkages, amino acids, peptide chains, enzymes, vitamins, DNA/RNA base pairing) with synthetic polymerization and NEB Applied Chemistry (cement, paper/pulp, fertilizers, pharmaceuticals, pesticides, nuclear chemistry).",

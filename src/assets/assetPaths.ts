@@ -48,6 +48,20 @@ import chemInorganicMetallurgy3d from "./images/chemistry_inorganic_metallurgy_3
 import chemOrganicMechanisms3d from "./images/chemistry_organic_mechanisms_3d_1795943483596.jpg";
 import chemAppliedBiochem3d from "./images/chemistry_applied_biochem_3d_1795943482478.jpg";
 
+import physicsKinematicsAtlas from "./images/physics_kinematics_atlas_1796050873581.jpg";
+import physicsOpticsAtlas from "./images/physics_optics_atlas_1796050875532.jpg";
+import physicsEmAtlas from "./images/physics_em_atlas_1796050876240.jpg";
+import physicsThermoAtlas from "./images/physics_thermo_atlas_1796051682292.jpg";
+import physicsNuclearAtlas from "./images/physics_nuclear_atlas_1796051683483.jpg";
+import physicsSemiconductorAtlas from "./images/physics_semiconductor_atlas_1796051684138.jpg";
+
+import chemistryBondingAtlas from "./images/chemistry_bonding_atlas_1796050877620.jpg";
+import chemistryElectroAtlas from "./images/chemistry_electro_atlas_1796050877447.jpg";
+import chemistryOrganicAtlas from "./images/chemistry_organic_atlas_1796050878144.jpg";
+import chemistryAtomicAtlas from "./images/chemistry_atomic_atlas_1796051686813.jpg";
+import chemistryCoordinationAtlas from "./images/chemistry_coordination_atlas_1796051686832.jpg";
+import chemistryBiomoleculesAtlas from "./images/chemistry_biomolecules_atlas_1796051686634.jpg";
+
 export const ASSET_IMAGES = {
   hero,
   physics,
@@ -66,6 +80,12 @@ export const PHYSICS_IMAGES = {
   electromagnetism: physicsEM3d,
   modernNuclear: physicsModern3d,
   semiconductors: physicsSemi3d,
+  kinematicsAtlas: physicsKinematicsAtlas,
+  opticsAtlas: physicsOpticsAtlas,
+  emAtlas: physicsEmAtlas,
+  thermoAtlas: physicsThermoAtlas,
+  nuclearAtlas: physicsNuclearAtlas,
+  semiconductorAtlas: physicsSemiconductorAtlas,
 };
 
 export const CHEMISTRY_IMAGES = {
@@ -75,6 +95,12 @@ export const CHEMISTRY_IMAGES = {
   inorganicMetallurgy: chemInorganicMetallurgy3d,
   organicMechanisms: chemOrganicMechanisms3d,
   appliedBiochem: chemAppliedBiochem3d,
+  bondingAtlas: chemistryBondingAtlas,
+  electroAtlas: chemistryElectroAtlas,
+  organicAtlas: chemistryOrganicAtlas,
+  atomicAtlas: chemistryAtomicAtlas,
+  coordinationAtlas: chemistryCoordinationAtlas,
+  biomoleculesAtlas: chemistryBiomoleculesAtlas,
 };
 
 export const HUMAN_BODY_IMAGES = {

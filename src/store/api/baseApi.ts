@@ -58,7 +58,6 @@ export const apiSlice = createApi({
     "AdminSchools",
     "AccountDeletions",
     "ContactInquiries",
-    "Bookmarks",
     "Syllabus",
     "Reactions",
   ],

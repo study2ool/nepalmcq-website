@@ -1,5 +1,4 @@
 import type { PhysicsTopic } from "./types";
-import { PHYSICS_IMAGES } from "../../assets/assetPaths";
 
 export const EXTENDED_NEB_TOPICS: PhysicsTopic[] = [
   {
@@ -8,7 +7,7 @@ export const EXTENDED_NEB_TOPICS: PhysicsTopic[] = [
     domain: "Mechanics",
     gradeLevel: "Class 11",
     subtitle: "SI fundamental units, dimensional homogeneity, error propagation, significant figures, and vernier/screw gauge",
-    image: PHYSICS_IMAGES.mechanics,
+    image: "/images/physics/units-dimensions-errors.svg",
     whatIsIt:
       "The foundational metrology of physics—defining 7 fundamental SI base quantities, expressing all derived quantities via powers of [M, L, T, A, K, mol, cd], verifying physical equations through dimensional homogeneity, and quantifying experimental uncertainty.",
     whereApplied:
@@ -115,7 +114,7 @@ export const EXTENDED_NEB_TOPICS: PhysicsTopic[] = [
     domain: "Heat & Thermodynamics",
     gradeLevel: "Class 11",
     subtitle: "Relative humidity, dew point, thermal conductivity slabs, Kirchhoff/Stefan/Wien laws, and Newton's cooling",
-    image: PHYSICS_IMAGES.thermodynamics,
+    image: "/images/physics/hygrometry-heat-transfer.svg",
     whatIsIt:
       "Thermal transport and atmospheric moisture physics—covering saturated vapor pressure & hygrometry, steady-state heat conduction through composite solids, and electromagnetic thermal emission from blackbodies.",
     whereApplied:
@@ -222,7 +221,7 @@ export const EXTENDED_NEB_TOPICS: PhysicsTopic[] = [
     domain: "Waves & Optics",
     gradeLevel: "Class 12",
     subtitle: "Sonometer laws, Melde's experiment, resonance air tubes, decibels, reverberation, and ultrasonic waves",
-    image: PHYSICS_IMAGES.optics,
+    image: "/images/physics/waves-strings-pipes-acoustics.svg",
     whatIsIt:
       "Applied mechanical wave acoustics from the NEB Grade 12 curriculum—covering standing-wave modes in stretched strings (sonometer), resonant air columns, overtone harmonics, acoustic loudness/decibels, and architectural reverberation.",
     whereApplied:
@@ -329,7 +328,7 @@ export const EXTENDED_NEB_TOPICS: PhysicsTopic[] = [
     domain: "Electricity & Magnetism",
     gradeLevel: "Class 12",
     subtitle: "Geomagnetism (declination & dip), magnetometers, Hall voltage, Curie's law, and hysteresis",
-    image: PHYSICS_IMAGES.electromagnetism,
+    image: "/images/physics/geomagnetism-magnetic-materials.svg",
     whatIsIt:
       "Magnetostatics of matter and planetary fields—covering Earth's geomagnetic elements (declination, dip, horizontal field BH), bar-magnet dipoles, the Hall voltage proving charge-carrier sign in conductors, and dia/para/ferromagnetic classification.",
     whereApplied:
@@ -434,7 +433,7 @@ export const EXTENDED_NEB_TOPICS: PhysicsTopic[] = [
     domain: "Electricity & Magnetism",
     gradeLevel: "Class 12",
     subtitle: "Displacement current, Maxwell's 4 laws, transverse E×B propagation, Poynting intensity, and EM spectrum",
-    image: PHYSICS_IMAGES.electromagnetism,
+    image: "/images/physics/electromagnetic-waves-maxwell.svg",
     whatIsIt:
       "The grand unification of electricity, magnetism, and light—showing how a time-varying electric flux creates displacement current (Maxwell), locking oscillating perpendicular E and B fields into self-sustaining transverse waves traveling at speed c = 1/√(μ₀ε₀).",
     whereApplied:
@@ -539,7 +538,7 @@ export const EXTENDED_NEB_TOPICS: PhysicsTopic[] = [
     domain: "Modern & Nuclear",
     gradeLevel: "Class 11 & 12",
     subtitle: "Quarks & leptons, Big Bang & Hubble's law, Chandrasekhar limit, seismology P/S waves, and lasers/nanotech",
-    image: PHYSICS_IMAGES.modernNuclear,
+    image: "/images/physics/particle-astrophysics-recent-trends.svg",
     whatIsIt:
       "Modern frontier physics directly mandated in the NEB Grade 11 & 12 curriculum—covering the Standard Model of quarks and leptons, Big Bang cosmology & stellar evolution, Earth seismology waves, and gravitational waves & nanotechnology.",
     whereApplied:

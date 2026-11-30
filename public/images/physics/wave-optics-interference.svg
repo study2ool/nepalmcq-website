@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="WAVE OPTICS &amp; INTERFERENCE">
+  
+  <defs>
+    <filter id="drop3d" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#334155" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 3D Glossy Spheres -->
+    <radialGradient id="sphBlue" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#bae6fd"/><stop offset="35%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/>
+    </radialGradient>
+    <radialGradient id="sphCyan" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#cffafe"/><stop offset="35%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#155e75"/>
+    </radialGradient>
+    <radialGradient id="sphIndigo" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#e0e7ff"/><stop offset="35%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#1e1b4b"/>
+    </radialGradient>
+    <radialGradient id="sphRed" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fecdd3"/><stop offset="35%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/>
+    </radialGradient>
+    <radialGradient id="sphAmber" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fef3c7"/><stop offset="35%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+    </radialGradient>
+    <radialGradient id="sphEmerald" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#d1fae5"/><stop offset="35%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/>
+    </radialGradient>
+    <radialGradient id="sphPurple" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#f3e8ff"/><stop offset="35%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#3b0764"/>
+    </radialGradient>
+    <radialGradient id="sphCarbon" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#94a3b8"/><stop offset="35%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+    <radialGradient id="sphWhite" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/>
+    </radialGradient>
+
+    <!-- 3D Metals & Glass -->
+    <linearGradient id="steelH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748b"/><stop offset="28%" stop-color="#f1f5f9"/><stop offset="55%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="steelV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569"/><stop offset="30%" stop-color="#f8fafc"/><stop offset="60%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="brassH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#92400e"/><stop offset="30%" stop-color="#fef3c7"/><stop offset="60%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="brassV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350f"/><stop offset="32%" stop-color="#fde68a"/><stop offset="62%" stop-color="#d97706"/><stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="copperH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12"/><stop offset="30%" stop-color="#fed7aa"/><stop offset="60%" stop-color="#ea580c"/><stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="copperV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c2d12"/><stop offset="32%" stop-color="#ffedd5"/><stop offset="62%" stop-color="#c2410c"/><stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="glassBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.72"/>
+      <stop offset="18%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#f0f9ff" stop-opacity="0.45"/>
+      <stop offset="85%" stop-color="#bae6fd" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="liqBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.78"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="liqPink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.75"/><stop offset="100%" stop-color="#db2777" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="liqAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.8"/><stop offset="100%" stop-color="#b45309" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="liqGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.75"/><stop offset="100%" stop-color="#047857" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="liqPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.8"/><stop offset="100%" stop-color="#7e22ce" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="prismGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="woodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/><stop offset="50%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <marker id="arrDark" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrBlue" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrRed" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="500" fill="#ffffff"/>
+  <rect x="14" y="48" width="772" height="402" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <!-- Top Dorling-Kindersley Atlas Header -->
+  <text x="400" y="31" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18.5" font-weight="900" letter-spacing="0.4" fill="#0f172a">WAVE OPTICS &amp; INTERFERENCE: <tspan font-weight="400" fill="#334155">3D SCIENTIFIC ATLAS</tspan></text>
+  <line x1="18" y1="40" x2="782" y2="40" stroke="#0f172a" stroke-width="1.6"/>
+  <!-- Central 3D Scene + Framed Insets -->
+  <g>
+      
+    <g>
+      <rect x="28" y="66" width="200" height="148" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4" filter="url(#drop3d)"/>
+      <rect x="29" y="67" width="198" height="24" rx="8" fill="#e2e8f0"/>
+      <rect x="29" y="83" width="198" height="8" fill="#e2e8f0"/>
+      <line x1="28" y1="91" x2="228" y2="91" stroke="#94a3b8" stroke-width="1"/>
+      <text x="128" y="82.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#0f172a">FRINGE INTENSITY I(φ)</text>
+      <g transform="translate(28, 91)">
+        
+        <polyline points="24,95 176,95" stroke="#334155" stroke-width="1.3"/>
+        <path d="M28,94 Q48,22 68,94 Q88,22 108,94 Q128,22 148,94 Q168,22 174,60" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+        <text x="100" y="112" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#0f172a">I_max = (√I₁+√I₂)²</text>
+      
+      </g>
+    </g>
+  
+      
+    <g>
+      <rect x="572" y="66" width="200" height="148" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4" filter="url(#drop3d)"/>
+      <rect x="573" y="67" width="198" height="24" rx="8" fill="#e2e8f0"/>
+      <rect x="573" y="83" width="198" height="8" fill="#e2e8f0"/>
+      <line x1="572" y1="91" x2="772" y2="91" stroke="#94a3b8" stroke-width="1"/>
+      <text x="672" y="82.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#0f172a">BREWSTER POLARIZATION</text>
+      <g transform="translate(572, 91)">
+        
+        <line x1="25" y1="68" x2="175" y2="68" stroke="#334155" stroke-width="1.8"/>
+        <line x1="42" y1="22" x2="100" y2="68" stroke="#d97706" stroke-width="2" marker-end="url(#arrAmber)"/>
+        <line x1="100" y1="68" x2="158" y2="22" stroke="#0284c7" stroke-width="2" marker-end="url(#arrBlue)"/>
+        <line x1="100" y1="68" x2="136" y2="98" stroke="#059669" stroke-width="2"/>
+        <text x="100" y="112" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#0f172a">i_p + r = 90°</text>
+      
+      </g>
+    </g>
+  
+      <!-- Central 3D Young's Double Slit & Interference Screen -->
+      <ellipse cx="400" cy="408" rx="195" ry="15" fill="url(#groundShadow)"/>
+      <g filter="url(#drop3d)">
+        <!-- Laser Emitter -->
+        <rect x="195" y="268" width="66" height="32" rx="5" fill="url(#steelH)" stroke="#334155"/>
+        <rect x="261" y="278" width="12" height="12" fill="url(#sphCyan)"/>
+        <!-- Double Slit Plate -->
+        <rect x="330" y="195" width="14" height="178" rx="3" fill="url(#steelV)" stroke="#334155"/>
+        <rect x="330" y="254" width="14" height="10" fill="#ffffff"/>
+        <rect x="330" y="304" width="14" height="10" fill="#ffffff"/>
+        <!-- Glowing Cyan Wavefronts -->
+        <path d="M273,284 L330,259 M273,284 L330,309" stroke="#06b6d4" stroke-width="2.6"/>
+        <path d="M358,236 A40,40 0 0,1 358,282 M376,222 A60,60 0 0,1 376,296 M394,208 A80,80 0 0,1 394,310" fill="none" stroke="#06b6d4" stroke-width="1.8" stroke-opacity="0.75"/>
+        <path d="M358,286 A40,40 0 0,1 358,332 M376,272 A60,60 0 0,1 376,346 M394,258 A80,80 0 0,1 394,360" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-opacity="0.75"/>
+        <!-- Screen with Fringes -->
+        <polygon points="515,175 568,195 568,385 515,365" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+        <line x1="524" y1="210" x2="558" y2="222" stroke="#22d3ee" stroke-width="8" stroke-opacity="0.9"/><line x1="524" y1="236" x2="558" y2="248" stroke="#22d3ee" stroke-width="8" stroke-opacity="0.9"/><line x1="524" y1="262" x2="558" y2="274" stroke="#22d3ee" stroke-width="8" stroke-opacity="0.9"/><line x1="524" y1="288" x2="558" y2="300" stroke="#22d3ee" stroke-width="8" stroke-opacity="0.9"/><line x1="524" y1="314" x2="558" y2="326" stroke="#22d3ee" stroke-width="8" stroke-opacity="0.9"/><line x1="524" y1="340" x2="558" y2="352" stroke="#22d3ee" stroke-width="8" stroke-opacity="0.9"/>
+      </g>
+      
+    <g>
+      <circle cx="337" cy="195" r="2.6" fill="#0f172a"/>
+      <line x1="337" y1="195" x2="315" y2="165" stroke="#334155" stroke-width="1.25"/>
+      <text x="310" y="169" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Coherent Slits (d)</text>
+    </g>
+  
+      
+    <g>
+      <circle cx="542" cy="185" r="2.6" fill="#0f172a"/>
+      <line x1="542" y1="185" x2="555" y2="152" stroke="#334155" stroke-width="1.25"/>
+      <text x="560" y="156" text-anchor="start" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Screen Distance D</text>
+    </g>
+  
+      
+    <g>
+      <circle cx="542" cy="275" r="2.6" fill="#0f172a"/>
+      <line x1="542" y1="275" x2="588" y2="288" stroke="#334155" stroke-width="1.25"/>
+      <text x="593" y="292" text-anchor="start" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Fringe Width β = λD/d</text>
+    </g>
+  
+    </g>
+  <!-- Bottom Formula Ribbon -->
+  <rect x="18" y="458" width="764" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="18" y="458" width="6" height="32" rx="3" fill="#0284c7"/>
+  <text x="36" y="479" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700" fill="#0f172a">β = λD/d  |  I = 4I₀ cos²(φ/2)  |  d sinθ = nλ  |  n = tan i_p (Brewster)</text>
+</svg>

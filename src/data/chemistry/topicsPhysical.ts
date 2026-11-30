@@ -1,4 +1,5 @@
 import type { ChemistryTopic } from "./types";
+import { CHEMISTRY_IMAGES } from "../../assets/assetPaths";
 
 export const PHYSICAL_CHEMISTRY_TOPICS: ChemistryTopic[] = [
   {
@@ -122,7 +123,7 @@ export const PHYSICAL_CHEMISTRY_TOPICS: ChemistryTopic[] = [
     domain: "Physical Chemistry",
     gradeLevel: "Class 11",
     subtitle: "Bohr hydrogen model, spectra, de Broglie waves, uncertainty & quantum numbers",
-    image: "/images/chemistry/atomic-structure-quantum.svg",
+    image: CHEMISTRY_IMAGES.atomicAtlas,
     heroFormula: "E_n = −13.6(Z²/n²) eV  |  1/λ = R_H Z²(1/n₁² − 1/n₂²)  |  λ = h/mv",
     whatIsIt:
       "Atomic structure explains subatomic particle organization, quantized electronic energy levels in atoms, wave-particle duality of electrons, and the four quantum numbers defining atomic orbitals.",
@@ -237,7 +238,7 @@ export const PHYSICAL_CHEMISTRY_TOPICS: ChemistryTopic[] = [
     domain: "Physical Chemistry",
     gradeLevel: "Class 11",
     subtitle: "Ionic/covalent character, Fajan's rule, hybridization, VSEPR geometry & MOT bond order",
-    image: "/images/chemistry/chemical-bonding-vsepr-mot.svg",
+    image: CHEMISTRY_IMAGES.bondingAtlas,
     heroFormula: "SN = ½(V+M−C+A)  |  BO = ½(N_b − N_a)  |  μ = q·d",
     whatIsIt:
       "Chemical bonding describes the electrostatic, covalent, coordinate, metallic, and hydrogen-bonding forces holding atoms together, alongside VSEPR 3D shapes and Molecular Orbital Theory (MOT).",
@@ -804,7 +805,7 @@ export const PHYSICAL_CHEMISTRY_TOPICS: ChemistryTopic[] = [
     domain: "Physical Chemistry",
     gradeLevel: "Class 12",
     subtitle: "Galvanic/electrolytic cells, Nernst equation, Kohlrausch law, rate laws, half-life & Arrhenius",
-    image: "/images/chemistry/electrochemistry-kinetics.svg",
+    image: CHEMISTRY_IMAGES.electroAtlas,
     heroFormula: "E = E° − (0.0591/n)log Q  |  m = ZIt  |  t₁/₂ = 0.693/k  |  k = A e^(−E_a/RT)",
     whatIsIt:
       "Combines redox electrical energy conversion (galvanic cells, Nernst potentials, Faraday electrolysis, molar conductance) with reaction rate laws, order/molecularity, half-lives, and temperature catalysis (Arrhenius).",

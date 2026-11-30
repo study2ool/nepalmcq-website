@@ -33,6 +33,8 @@ import {
 } from "./ChemistryDiagram";
 import { ChemistryQuickQuizModal } from "./ChemistryQuickQuizModal";
 import { LazyImage } from "../common/LazyImage";
+import { TopicMasteryBadge } from "../common/TopicMasteryBadge";
+import { useAtlasProgress } from "../../hooks/useAtlasProgress";
 
 type NoteSectionTab =
   | "all"
@@ -78,6 +80,8 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
   const [isImageExpanded, setIsImageExpanded] = useState(false);
   const [isQuickQuizOpen, setIsQuickQuizOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const { progressMap, getMastery, markStudied, toggleStudied } =
+    useAtlasProgress("chemistry");
 
   useEffect(() => {
     setImgError(false);
@@ -88,6 +92,10 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
     if (scrollRef.current) {
       scrollRef.current.scrollTop = 0;
     }
+    if (topic && progressMap[topic.id] === undefined) {
+      markStudied(topic.id, true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [topic?.id]);
 
   useEffect(() => {
@@ -141,6 +149,7 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
   const { primaryLabel, conceptLabel, graphLabel } = getChemistryVisualLabels(
     topic.id,
   );
+  const mastery = getMastery(topic);
 
   const modalContent = (
     <div
@@ -167,6 +176,7 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
                 <span className="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                   {topic.gradeLevel}
                 </span>
+                <TopicMasteryBadge mastery={mastery} size="sm" />
                 <span className="text-xs text-slate-500 dark:text-slate-400">
                   {topic.concepts.length} laws &amp; reactions ·{" "}
                   {topic.types.length} tests/types · {topic.howItWorks.length}{" "}
@@ -191,14 +201,36 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={onClose}
-              className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors shrink-0"
-              aria-label="Close note"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => toggleStudied(topic.id)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  mastery.studied
+                    ? "bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800"
+                    : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700"
+                }`}
+                title={
+                  mastery.studied
+                    ? "Marked as studied (click to toggle)"
+                    : "Mark chapter as studied"
+                }
+              >
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">
+                  {mastery.studied ? "Studied" : "Mark Studied"}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onClose}
+                className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors shrink-0"
+                aria-label="Close note"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
           </div>
 
           {/* Interactive Section Filter Tabs */}
@@ -301,10 +333,10 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
                   referrerPolicy="no-referrer"
                   onClick={() => setIsImageExpanded((v) => !v)}
                   onError={() => setImgError(true)}
-                  containerClassName={`w-full bg-slate-950 flex items-center justify-center ${
+                  containerClassName={`w-full bg-white dark:bg-slate-950 flex items-center justify-center ${
                     isImageExpanded ? "min-h-80 max-h-[75vh]" : "min-h-64 max-h-96"
                   }`}
-                  className={`w-full object-contain mx-auto bg-slate-950 cursor-zoom-in transition-all ${
+                  className={`w-full object-contain mx-auto bg-white dark:bg-slate-950 cursor-zoom-in transition-all ${
                     isImageExpanded ? "max-h-[75vh]" : "max-h-96"
                   }`}
                 />

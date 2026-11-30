@@ -25,7 +25,6 @@ export const Navbar: React.FC = () => {
     { label: "Physics Atlas", path: "/physics" },
     { label: "Chemistry Atlas", path: "/chemistry" },
     { label: "Leaderboard", path: "/leaderboard" },
-    { label: "Saved", path: "/saved" },
     ...(isAuthenticated ? [{ label: "Dashboard", path: "/dashboard" }] : []),
     ...(isAuthenticated ? [{ label: "History", path: "/history" }] : []),
     ...(isAdmin ? [{ label: "Admin", path: "/admin" }] : []),

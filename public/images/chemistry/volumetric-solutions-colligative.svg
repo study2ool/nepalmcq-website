@@ -1,40 +1,193 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Raoult's Law, Osmotic Pressure &amp; Colligative Shifts">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="SOLUTIONS &amp; COLLIGATIVE PROPERTIES">
+  
   <defs>
-    <linearGradient id="bg_volumetric-solutions-colligative" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#080d1f"/>
-      <stop offset="100%" stop-color="#0f172a"/>
+    <filter id="drop3d" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#334155" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 3D Glossy Spheres -->
+    <radialGradient id="sphBlue" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#bae6fd"/><stop offset="35%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/>
+    </radialGradient>
+    <radialGradient id="sphCyan" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#cffafe"/><stop offset="35%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#155e75"/>
+    </radialGradient>
+    <radialGradient id="sphIndigo" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#e0e7ff"/><stop offset="35%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#1e1b4b"/>
+    </radialGradient>
+    <radialGradient id="sphRed" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fecdd3"/><stop offset="35%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/>
+    </radialGradient>
+    <radialGradient id="sphAmber" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fef3c7"/><stop offset="35%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+    </radialGradient>
+    <radialGradient id="sphEmerald" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#d1fae5"/><stop offset="35%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/>
+    </radialGradient>
+    <radialGradient id="sphPurple" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#f3e8ff"/><stop offset="35%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#3b0764"/>
+    </radialGradient>
+    <radialGradient id="sphCarbon" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#94a3b8"/><stop offset="35%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+    <radialGradient id="sphWhite" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/>
+    </radialGradient>
+
+    <!-- 3D Metals & Glass -->
+    <linearGradient id="steelH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748b"/><stop offset="28%" stop-color="#f1f5f9"/><stop offset="55%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <radialGradient id="glow1_volumetric-solutions-colligative" cx="28%" cy="35%" r="55%">
-      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2_volumetric-solutions-colligative" cx="75%" cy="62%" r="50%">
-      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid_volumetric-solutions-colligative" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
-    </pattern>
+    <linearGradient id="steelV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569"/><stop offset="30%" stop-color="#f8fafc"/><stop offset="60%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="brassH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#92400e"/><stop offset="30%" stop-color="#fef3c7"/><stop offset="60%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="brassV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350f"/><stop offset="32%" stop-color="#fde68a"/><stop offset="62%" stop-color="#d97706"/><stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="copperH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12"/><stop offset="30%" stop-color="#fed7aa"/><stop offset="60%" stop-color="#ea580c"/><stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="copperV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c2d12"/><stop offset="32%" stop-color="#ffedd5"/><stop offset="62%" stop-color="#c2410c"/><stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="glassBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.72"/>
+      <stop offset="18%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#f0f9ff" stop-opacity="0.45"/>
+      <stop offset="85%" stop-color="#bae6fd" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="liqBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.78"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="liqPink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.75"/><stop offset="100%" stop-color="#db2777" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="liqAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.8"/><stop offset="100%" stop-color="#b45309" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="liqGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.75"/><stop offset="100%" stop-color="#047857" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="liqPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.8"/><stop offset="100%" stop-color="#7e22ce" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="prismGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="woodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/><stop offset="50%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <marker id="arrDark" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrBlue" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrRed" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#059669"/>
+    </marker>
   </defs>
-  <rect width="800" height="500" fill="url(#bg_volumetric-solutions-colligative)"/>
-  <rect width="800" height="500" fill="url(#grid_volumetric-solutions-colligative)"/>
-  <rect width="800" height="500" fill="url(#glow1_volumetric-solutions-colligative)"/>
-  <rect width="800" height="500" fill="url(#glow2_volumetric-solutions-colligative)"/>
+
+  <rect width="800" height="500" fill="#ffffff"/>
+  <rect x="14" y="48" width="772" height="402" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <!-- Top Dorling-Kindersley Atlas Header -->
+  <text x="400" y="31" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18.5" font-weight="900" letter-spacing="0.4" fill="#0f172a">SOLUTIONS &amp; COLLIGATIVE PROPERTIES: <tspan font-weight="400" fill="#334155">3D SCIENTIFIC ATLAS</tspan></text>
+  <line x1="18" y1="40" x2="782" y2="40" stroke="#0f172a" stroke-width="1.6"/>
+  <!-- Central 3D Scene + Framed Insets -->
   <g>
-      <path d="M 110 110 L 110 295 Q 110 340 155 340 L 245 340 Q 290 340 290 295 L 290 110" fill="none" stroke="#94a3b8" stroke-width="28" stroke-linecap="round"/>
-      <path d="M 110 190 L 110 295 Q 110 340 155 340 L 245 340 Q 290 340 290 295 L 290 128" fill="none" stroke="#0284c7" stroke-width="20"/>
-      <line x1="200" y1="316" x2="200" y2="364" stroke="#fbbf24" stroke-width="5" stroke-dasharray="5 4"/>
-      <text x="200" y="385" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#fde68a">Semipermeable Membrane (π = iCRT)</text>
-      <rect x="360" y="88" width="380" height="275" rx="16" fill="#0b1120" stroke="#38bdf8" stroke-width="2"/>
-      <text x="385" y="124" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#bae6fd">Colligative Particle Scaling (i × C)</text>
-      <text x="385" y="162" font-family="monospace" font-size="13.5" fill="#e2e8f0">P_T = P°_A X_A + P°_B X_B (Raoult)</text>
-      <text x="385" y="198" font-family="monospace" font-size="13.5" fill="#7dd3fc">α = (i − 1) / (n − 1)  [Dissociation]</text>
-      <text x="385" y="234" font-family="monospace" font-size="13.5" fill="#6ee7b7">Al₂(SO₄)₃ (i=5) &gt; BaCl₂ (3) &gt; NaCl (2)</text>
-      <text x="385" y="270" font-family="monospace" font-size="13.5" fill="#fda4af">H₂O: K_b = 0.52 | K_f = 1.86 K·kg/mol</text>
-      <text x="385" y="306" font-family="monospace" font-size="13" fill="#fde68a">RO Desalination: P_ext &gt; π_soln</text>
+      
+    <g>
+      <rect x="28" y="66" width="200" height="148" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4" filter="url(#drop3d)"/>
+      <rect x="29" y="67" width="198" height="24" rx="8" fill="#e2e8f0"/>
+      <rect x="29" y="83" width="198" height="8" fill="#e2e8f0"/>
+      <line x1="28" y1="91" x2="228" y2="91" stroke="#94a3b8" stroke-width="1"/>
+      <text x="128" y="82.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#0f172a">RAOULT BOILING/FREEZING</text>
+      <g transform="translate(28, 91)">
+        
+        <polyline points="24,96 24,18 24,96 176,96" fill="none" stroke="#334155" stroke-width="1.4"/>
+        <path d="M36,88 Q90,68 135,24" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+        <path d="M46,94 Q102,76 152,32" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="4 3"/>
+        <text x="100" y="112" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#0f172a">ΔT_f↓ &amp; ΔT_b↑ with i·m</text>
+      
+      </g>
     </g>
-  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#818cf8" stroke-opacity="0.45" stroke-width="1.5"/>
-  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">Raoult's Law, Osmotic Pressure &amp; Colligative Shifts</text>
-  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#38bdf8">ΔT_b = i K_b m  |  ΔT_f = i K_f m  |  π = iCRT  |  p = K_H · X</text>
+  
+      
+    <g>
+      <rect x="572" y="66" width="200" height="148" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4" filter="url(#drop3d)"/>
+      <rect x="573" y="67" width="198" height="24" rx="8" fill="#e2e8f0"/>
+      <rect x="573" y="83" width="198" height="8" fill="#e2e8f0"/>
+      <line x1="572" y1="91" x2="772" y2="91" stroke="#94a3b8" stroke-width="1"/>
+      <text x="672" y="82.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#0f172a">VAN'T HOFF FACTOR (i)</text>
+      <g transform="translate(572, 91)">
+        
+        <text x="100" y="30" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#0f172a">Urea / Glucose: i = 1</text>
+        <text x="100" y="54" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#0284c7">NaCl → Na⁺+Cl⁻: i = 2</text>
+        <text x="100" y="78" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#059669">CaCl₂ / Na₂SO₄: i = 3</text>
+        <text x="100" y="102" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#7c3aed">K₄[Fe(CN)₆]: i = 5</text>
+      
+      </g>
+    </g>
+  
+      <!-- Central 3D Semi-Permeable Membrane Osmosis U-Tube -->
+      <ellipse cx="400" cy="408" rx="145" ry="14" fill="url(#groundShadow)"/>
+      <g filter="url(#drop3d)">
+        <path d="M300,192 L300,340 Q300,392 400,392 Q500,392 500,340 L500,152 L538,152 L538,342 Q538,424 400,424 Q262,424 262,342 L262,192 Z" fill="url(#glassBody)" stroke="#475569" stroke-width="1.8"/>
+        <path d="M266,245 L296,245 L296,342 Q296,396 400,396 L400,420 Q266,420 266,342 Z" fill="url(#liqBlue)"/>
+        <path d="M400,396 Q504,396 504,342 L504,185 L534,185 L534,342 Q534,420 400,420 Z" fill="url(#liqAmber)"/>
+        <!-- Semi-permeable Membrane (SPM) -->
+        <rect x="394" y="388" width="12" height="36" rx="2" fill="#e11d48" stroke="#881337" stroke-dasharray="3 2"/>
+        <!-- Piston for Reverse Osmosis -->
+        <rect x="502" y="156" width="34" height="14" rx="2" fill="url(#steelH)" stroke="#334155"/>
+        <line x1="519" y1="126" x2="519" y2="156" stroke="#334155" stroke-width="4"/>
+      </g>
+      <line x1="519" y1="112" x2="519" y2="136" stroke="#e11d48" stroke-width="2.6" marker-end="url(#arrRed)"/>
+      
+    <g>
+      <circle cx="262" cy="245" r="2.6" fill="#0f172a"/>
+      <line x1="262" y1="245" x2="225" y2="245" stroke="#334155" stroke-width="1.25"/>
+      <text x="220" y="249" text-anchor="end" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Pure Solvent Level</text>
+    </g>
+  
+      
+    <g>
+      <circle cx="538" cy="185" r="2.6" fill="#0f172a"/>
+      <line x1="538" y1="185" x2="568" y2="212" stroke="#334155" stroke-width="1.25"/>
+      <text x="573" y="216" text-anchor="start" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Osmotic Rise h (π = ρgh)</text>
+    </g>
+  
+      
+    <g>
+      <circle cx="400" cy="388" r="2.6" fill="#0f172a"/>
+      <line x1="400" y1="388" x2="400" y2="340" stroke="#334155" stroke-width="1.25"/>
+      <text x="405" y="344" text-anchor="start" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Semi-Permeable Membrane</text>
+    </g>
+  
+    </g>
+  <!-- Bottom Formula Ribbon -->
+  <rect x="18" y="458" width="764" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="18" y="458" width="6" height="32" rx="3" fill="#0284c7"/>
+  <text x="36" y="479" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700" fill="#0f172a">ΔT_b = i K_b m  |  ΔT_f = i K_f m  |  π = iCRT  |  (P°−P)/P° = i χ_solute</text>
 </svg>

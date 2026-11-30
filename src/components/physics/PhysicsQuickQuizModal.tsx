@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   CheckCircle2,
@@ -17,6 +17,10 @@ import {
   PhysicsQuizSectionScope,
   generatePhysicsQuickQuiz,
 } from "../../utils/physicsQuizGenerator";
+import {
+  markAtlasQuizCompleted,
+  recordAtlasQuizAnswer,
+} from "../../utils/atlasProgress";
 
 interface PhysicsQuickQuizModalProps {
   isOpen: boolean;
@@ -39,6 +43,8 @@ export const PhysicsQuickQuizModal: React.FC<PhysicsQuickQuizModalProps> = ({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [showSummary, setShowSummary] = useState(false);
+  const recordedIndicesRef = useRef<Set<number>>(new Set());
+  const completionRecordedRef = useRef(false);
 
   const buildNewQuiz = () => {
     const generated = generatePhysicsQuickQuiz(topics, preferredSection, 20);
@@ -46,6 +52,8 @@ export const PhysicsQuickQuizModal: React.FC<PhysicsQuickQuizModalProps> = ({
     setCurrentIndex(0);
     setAnswers({});
     setShowSummary(false);
+    recordedIndicesRef.current = new Set();
+    completionRecordedRef.current = false;
   };
 
   useEffect(() => {
@@ -91,8 +99,27 @@ export const PhysicsQuickQuizModal: React.FC<PhysicsQuickQuizModalProps> = ({
   const accuracyPct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
 
   const handleSelectOption = (optionIdx: number) => {
-    if (hasAnsweredCurrent) return;
+    if (hasAnsweredCurrent || !currentQuestion) return;
     setAnswers((prev) => ({ ...prev, [currentIndex]: optionIdx }));
+    if (!recordedIndicesRef.current.has(currentIndex)) {
+      recordedIndicesRef.current.add(currentIndex);
+      recordAtlasQuizAnswer(
+        "physics",
+        currentQuestion.topicId,
+        optionIdx === currentQuestion.correctIndex,
+      );
+    }
+  };
+
+  const handleViewResults = () => {
+    if (!completionRecordedRef.current) {
+      completionRecordedRef.current = true;
+      const answeredTopicIds = Object.keys(answers)
+        .map((idxStr) => questions[Number(idxStr)]?.topicId)
+        .filter((id): id is string => Boolean(id));
+      markAtlasQuizCompleted("physics", answeredTopicIds);
+    }
+    setShowSummary(true);
   };
 
   const modalContent = (
@@ -394,7 +421,7 @@ export const PhysicsQuickQuizModal: React.FC<PhysicsQuickQuizModalProps> = ({
               {answeredCount === total || currentIndex === total - 1 ? (
                 <button
                   type="button"
-                  onClick={() => setShowSummary(true)}
+                  onClick={handleViewResults}
                   className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
                 >
                   <Award className="w-3.5 h-3.5" />

@@ -8,7 +8,7 @@ export const MODERN_SEMI_TOPICS: PhysicsTopic[] = [
     domain: "Modern & Nuclear",
     gradeLevel: "Class 12",
     subtitle: "Planck energy quanta, Einstein's photoelectric law, Millikan's stopping potential, de Broglie matter waves, and X-rays",
-    image: PHYSICS_IMAGES.modernNuclear,
+    image: "/images/physics/quantum-photoelectric-xray.svg",
     whatIsIt:
       "The dawn of quantum physics demonstrating wave–particle duality: electromagnetic light arrives in discrete energy packets called photons (E = hf), material particles like electrons exhibit wave interference (λ = h/p), and braking high-speed electrons generates penetrating X-rays.",
     whereApplied:
@@ -113,7 +113,7 @@ export const MODERN_SEMI_TOPICS: PhysicsTopic[] = [
     domain: "Modern & Nuclear",
     gradeLevel: "Class 12",
     subtitle: "Bohr quantized orbits, hydrogen spectral series, half-life decay law, binding energy, and fission/fusion",
-    image: PHYSICS_IMAGES.modernNuclear,
+    image: PHYSICS_IMAGES.nuclearAtlas,
     whatIsIt:
       "Quantum atomic and subatomic nuclear physics—explaining quantized electron shells and sharp line emission spectra around a dense femtometer nucleus, radioactive α/β/γ transmutation rates, and Einstein mass-energy release E = Δmc².",
     whereApplied:
@@ -218,7 +218,7 @@ export const MODERN_SEMI_TOPICS: PhysicsTopic[] = [
     domain: "Semiconductors & Logic",
     gradeLevel: "Class 12",
     subtitle: "Energy band gaps, n/p-type doping, P-N junction barrier, rectifiers, Zener/LEDs, and BJT amplifiers",
-    image: PHYSICS_IMAGES.semiconductors,
+    image: PHYSICS_IMAGES.semiconductorAtlas,
     whatIsIt:
       "Solid-state electronics exploiting crystalline silicon and germanium—whose intermediate energy band gaps (~1.1 eV & ~0.7 eV) and controllable pentavalent/trivalent doping enable one-way P-N diodes, voltage regulators, LEDs, solar cells, and amplifying transistors.",
     whereApplied:
@@ -323,7 +323,7 @@ export const MODERN_SEMI_TOPICS: PhysicsTopic[] = [
     domain: "Semiconductors & Logic",
     gradeLevel: "Class 12",
     subtitle: "Binary Boolean algebra, basic & universal NAND/NOR gates, truth tables, AM/FM modulation, and fiber links",
-    image: PHYSICS_IMAGES.semiconductors,
+    image: "/images/physics/digital-logic-communications.svg",
     whatIsIt:
       "Digital electronics and communication physics—representing binary 0/1 voltage levels through Boolean logic gates (building blocks of microprocessors) alongside high-frequency carrier modulation and optical waveguides transmitting signals globally.",
     whereApplied:

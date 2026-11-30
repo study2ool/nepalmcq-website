@@ -3,7 +3,6 @@ import { QuizResult } from "../types/results";
 
 const ACTIVE_QUIZ_KEY = "nepal_mcq_active_session_v1";
 const QUIZ_HISTORY_KEY = "nepal_mcq_quiz_history_v1";
-const BOOKMARKS_KEY = "nepal_mcq_bookmarks_v1";
 const THEME_KEY = "nepal_mcq_theme_v1";
 const USER_REACTIONS_KEY = "nepal_mcq_user_reactions_v1";
 const REACTION_COUNTS_KEY = "nepal_mcq_reaction_counts_v1";
@@ -62,29 +61,6 @@ export const storage = {
   getResultById: (resultId: string): QuizResult | null => {
     const list = storage.getResultsHistory();
     return list.find((r) => r.id === resultId) || null;
-  },
-
-  // Bookmarks
-  getBookmarks: (): string[] => {
-    try {
-      const data = localStorage.getItem(BOOKMARKS_KEY);
-      return data ? JSON.parse(data) : [];
-    } catch {
-      return [];
-    }
-  },
-
-  toggleBookmark: (questionId: string): string[] => {
-    try {
-      const current = storage.getBookmarks();
-      const updated = current.includes(questionId)
-        ? current.filter((id) => id !== questionId)
-        : [...current, questionId];
-      localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(updated));
-      return updated;
-    } catch {
-      return [];
-    }
   },
 
   // Theme

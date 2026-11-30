@@ -3,8 +3,6 @@ import {
   ChevronLeft,
   ChevronRight,
   RotateCcw,
-  Bookmark,
-  BookmarkCheck,
   Flag,
   CheckCircle2,
   XCircle,
@@ -21,12 +19,10 @@ interface QuestionCardProps {
   totalQuestions: number;
   selectedOption?: "A" | "B" | "C" | "D";
   isMarkedForReview: boolean;
-  isBookmarked: boolean;
   isStudyMode?: boolean;
   onSelectOption: (optionId: "A" | "B" | "C" | "D") => void;
   onClearOption: () => void;
   onToggleReview: () => void;
-  onToggleBookmark: () => void;
   onNext: () => void;
   onPrev: () => void;
   hasPrev: boolean;
@@ -39,12 +35,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   totalQuestions,
   selectedOption,
   isMarkedForReview,
-  isBookmarked,
   isStudyMode = false,
   onSelectOption,
   onClearOption,
   onToggleReview,
-  onToggleBookmark,
   onNext,
   onPrev,
   hasPrev,
@@ -134,22 +128,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
 
             {/* Like & Dislike Reactions */}
             <QuestionReactionButtons questionId={question.id} size="sm" />
-
-            {/* Bookmark button */}
-            <button
-              type="button"
-              onClick={onToggleBookmark}
-              title={
-                isBookmarked ? "Remove Bookmark" : "Bookmark this question"
-              }
-              className="p-1 sm:p-1.5 rounded-md text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-            >
-              {isBookmarked ? (
-                <BookmarkCheck className="w-4 h-4 text-indigo-600 dark:text-indigo-400 fill-indigo-600 dark:fill-indigo-400" />
-              ) : (
-                <Bookmark className="w-4 h-4" />
-              )}
-            </button>
           </div>
         </div>
 

@@ -17,6 +17,14 @@ import { PhysicsTopicModal } from "../components/physics/PhysicsTopicModal";
 import { PhysicsDiagram } from "../components/physics/PhysicsDiagram";
 import { PhysicsQuickQuizModal } from "../components/physics/PhysicsQuickQuizModal";
 import { LazyImage } from "../components/common/LazyImage";
+import { TopicProgressMeter } from "../components/common/TopicMasteryBadge";
+import {
+  AtlasProgressSummaryBar,
+  MasteryCounts,
+  MasteryFilterOption,
+} from "../components/common/AtlasProgressSummaryBar";
+import { useAtlasProgress } from "../hooks/useAtlasProgress";
+import type { ComputedTopicMastery } from "../utils/atlasProgress";
 import { useSEO } from "../hooks/useSEO";
 
 const DOMAIN_BADGE_STYLES: Record<PhysicsDomain, string> = {
@@ -39,9 +47,10 @@ const GRADE_FILTERS: GradeFilter[] = ["All", "Class 11", "Class 12"];
 
 interface TopicCardProps {
   topic: PhysicsTopic;
+  mastery: ComputedTopicMastery;
 }
 
-const TopicCard: React.FC<TopicCardProps> = ({ topic }) => {
+const TopicCard: React.FC<TopicCardProps> = ({ topic, mastery }) => {
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -50,7 +59,7 @@ const TopicCard: React.FC<TopicCardProps> = ({ topic }) => {
       className="group text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col"
     >
       {/* Image or Precision Physics Vector Schematic */}
-      <div className="relative aspect-[16/10] w-full bg-slate-50 dark:bg-slate-950/60 border-b border-slate-100 dark:border-slate-800 overflow-hidden flex items-center justify-center">
+      <div className="relative aspect-[16/10] w-full bg-white dark:bg-slate-950/60 border-b border-slate-100 dark:border-slate-800 overflow-hidden flex items-center justify-center">
         {topic.image && !imgError ? (
           <LazyImage
             src={topic.image}
@@ -90,14 +99,18 @@ const TopicCard: React.FC<TopicCardProps> = ({ topic }) => {
           </p>
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800/80 text-xs">
-          <span className="text-slate-500 dark:text-slate-400">
-            {topic.concepts.length} laws · {topic.types.length} regimes
-          </span>
-          <span className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400">
-            <span>Read full note</span>
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-          </span>
+        <div className="space-y-3">
+          <TopicProgressMeter mastery={mastery} />
+
+          <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800/80 text-xs">
+            <span className="text-slate-500 dark:text-slate-400">
+              {topic.concepts.length} laws · {topic.types.length} regimes
+            </span>
+            <span className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400">
+              <span>Read full note</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </span>
+          </div>
         </div>
       </div>
     </Link>
@@ -113,10 +126,13 @@ export const Physics: React.FC = () => {
     "All",
   );
   const [selectedGrade, setSelectedGrade] = useState<GradeFilter>("All");
+  const [selectedStatus, setSelectedStatus] =
+    useState<MasteryFilterOption>("All");
   const [searchQuery, setSearchQuery] = useState(
     () => searchParams.get("q") || "",
   );
   const [isPageQuizOpen, setIsPageQuizOpen] = useState(false);
+  const { getMastery } = useAtlasProgress("physics");
 
   const selectedTopic = useMemo(
     () =>
@@ -272,7 +288,7 @@ export const Physics: React.FC = () => {
 
   useSEO(seoConfig);
 
-  const filteredTopics = useMemo(() => {
+  const baseFilteredTopics = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return PHYSICS_TOPICS.filter((topic) => {
       const matchesDomain =
@@ -324,19 +340,64 @@ export const Physics: React.FC = () => {
     });
   }, [selectedDomain, selectedGrade, searchQuery]);
 
+  const overallCounts = useMemo<MasteryCounts>(() => {
+    const counts: MasteryCounts = {
+      all: PHYSICS_TOPICS.length,
+      mastered: 0,
+      proficient: 0,
+      needs_revision: 0,
+      studied: 0,
+      unstarted: 0,
+    };
+    for (const topic of PHYSICS_TOPICS) {
+      counts[getMastery(topic).status] += 1;
+    }
+    return counts;
+  }, [getMastery]);
+
+  const filterCounts = useMemo<MasteryCounts>(() => {
+    const counts: MasteryCounts = {
+      all: baseFilteredTopics.length,
+      mastered: 0,
+      proficient: 0,
+      needs_revision: 0,
+      studied: 0,
+      unstarted: 0,
+    };
+    for (const topic of baseFilteredTopics) {
+      counts[getMastery(topic).status] += 1;
+    }
+    return counts;
+  }, [baseFilteredTopics, getMastery]);
+
+  const filteredTopics = useMemo(() => {
+    if (selectedStatus === "All") return baseFilteredTopics;
+    return baseFilteredTopics.filter(
+      (topic) => getMastery(topic).status === selectedStatus,
+    );
+  }, [baseFilteredTopics, selectedStatus, getMastery]);
+
+  const navTopics = useMemo(() => {
+    if (!selectedTopic) return filteredTopics;
+    if (filteredTopics.some((t) => t.id === selectedTopic.id)) {
+      return filteredTopics;
+    }
+    return baseFilteredTopics;
+  }, [selectedTopic, filteredTopics, baseFilteredTopics]);
+
   const selectedIndex = selectedTopic
-    ? filteredTopics.findIndex((t) => t.id === selectedTopic.id)
+    ? navTopics.findIndex((t) => t.id === selectedTopic.id)
     : -1;
 
   const handlePrev = () => {
     if (selectedIndex > 0) {
-      navigate(`/physics/${filteredTopics[selectedIndex - 1].id}`);
+      navigate(`/physics/${navTopics[selectedIndex - 1].id}`);
     }
   };
 
   const handleNext = () => {
-    if (selectedIndex >= 0 && selectedIndex < filteredTopics.length - 1) {
-      navigate(`/physics/${filteredTopics[selectedIndex + 1].id}`);
+    if (selectedIndex >= 0 && selectedIndex < navTopics.length - 1) {
+      navigate(`/physics/${navTopics[selectedIndex + 1].id}`);
     }
   };
 
@@ -450,20 +511,36 @@ export const Physics: React.FC = () => {
           </div>
         </div>
 
+        {/* Mastery Progress Overview & Status Filters */}
+        <AtlasProgressSummaryBar
+          subjectLabel="Physics"
+          overallCounts={overallCounts}
+          filterCounts={filterCounts}
+          selectedStatus={selectedStatus}
+          onSelectStatus={setSelectedStatus}
+        />
+
         {/* Topic Cards Grid */}
         {filteredTopics.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {filteredTopics.map((topic) => (
-              <TopicCard key={topic.id} topic={topic} />
+              <TopicCard
+                key={topic.id}
+                topic={topic}
+                mastery={getMastery(topic)}
+              />
             ))}
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-12 text-center">
             <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-              No physics chapters matched "{searchQuery}"
+              {searchQuery
+                ? `No physics chapters matched "${searchQuery}"`
+                : "No physics chapters match the selected mastery filter"}
             </p>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Try clearing your search or selecting "All" branches &amp; grades.
+              Try clearing your search or resetting branch, grade &amp; mastery
+              status filters.
             </p>
             <button
               type="button"
@@ -471,6 +548,7 @@ export const Physics: React.FC = () => {
                 setSearchQuery("");
                 setSelectedDomain("All");
                 setSelectedGrade("All");
+                setSelectedStatus("All");
               }}
               className="mt-4 px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"
             >
@@ -517,7 +595,7 @@ export const Physics: React.FC = () => {
         onNext={handleNext}
         hasPrev={selectedIndex > 0}
         hasNext={
-          selectedIndex >= 0 && selectedIndex < filteredTopics.length - 1
+          selectedIndex >= 0 && selectedIndex < navTopics.length - 1
         }
         domainBadgeClass={(domain) => DOMAIN_BADGE_STYLES[domain]}
       />

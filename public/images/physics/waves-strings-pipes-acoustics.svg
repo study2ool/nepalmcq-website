@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="STRINGS, ORGAN PIPES &amp; ACOUSTICS">
+  
+  <defs>
+    <filter id="drop3d" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#334155" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 3D Glossy Spheres -->
+    <radialGradient id="sphBlue" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#bae6fd"/><stop offset="35%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/>
+    </radialGradient>
+    <radialGradient id="sphCyan" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#cffafe"/><stop offset="35%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#155e75"/>
+    </radialGradient>
+    <radialGradient id="sphIndigo" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#e0e7ff"/><stop offset="35%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#1e1b4b"/>
+    </radialGradient>
+    <radialGradient id="sphRed" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fecdd3"/><stop offset="35%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/>
+    </radialGradient>
+    <radialGradient id="sphAmber" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fef3c7"/><stop offset="35%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+    </radialGradient>
+    <radialGradient id="sphEmerald" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#d1fae5"/><stop offset="35%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/>
+    </radialGradient>
+    <radialGradient id="sphPurple" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#f3e8ff"/><stop offset="35%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#3b0764"/>
+    </radialGradient>
+    <radialGradient id="sphCarbon" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#94a3b8"/><stop offset="35%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+    <radialGradient id="sphWhite" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/>
+    </radialGradient>
+
+    <!-- 3D Metals & Glass -->
+    <linearGradient id="steelH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748b"/><stop offset="28%" stop-color="#f1f5f9"/><stop offset="55%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="steelV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569"/><stop offset="30%" stop-color="#f8fafc"/><stop offset="60%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="brassH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#92400e"/><stop offset="30%" stop-color="#fef3c7"/><stop offset="60%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="brassV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350f"/><stop offset="32%" stop-color="#fde68a"/><stop offset="62%" stop-color="#d97706"/><stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="copperH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12"/><stop offset="30%" stop-color="#fed7aa"/><stop offset="60%" stop-color="#ea580c"/><stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="copperV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c2d12"/><stop offset="32%" stop-color="#ffedd5"/><stop offset="62%" stop-color="#c2410c"/><stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="glassBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.72"/>
+      <stop offset="18%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#f0f9ff" stop-opacity="0.45"/>
+      <stop offset="85%" stop-color="#bae6fd" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="liqBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.78"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="liqPink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.75"/><stop offset="100%" stop-color="#db2777" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="liqAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.8"/><stop offset="100%" stop-color="#b45309" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="liqGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.75"/><stop offset="100%" stop-color="#047857" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="liqPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.8"/><stop offset="100%" stop-color="#7e22ce" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="prismGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="woodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/><stop offset="50%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <marker id="arrDark" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrBlue" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrRed" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="500" fill="#ffffff"/>
+  <rect x="14" y="48" width="772" height="402" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <!-- Top Dorling-Kindersley Atlas Header -->
+  <text x="400" y="31" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18.5" font-weight="900" letter-spacing="0.4" fill="#0f172a">STRINGS, ORGAN PIPES &amp; ACOUSTICS: <tspan font-weight="400" fill="#334155">3D SCIENTIFIC ATLAS</tspan></text>
+  <line x1="18" y1="40" x2="782" y2="40" stroke="#0f172a" stroke-width="1.6"/>
+  <!-- Central 3D Scene + Framed Insets -->
+  <g>
+      
+    <g>
+      <rect x="28" y="66" width="200" height="148" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4" filter="url(#drop3d)"/>
+      <rect x="29" y="67" width="198" height="24" rx="8" fill="#e2e8f0"/>
+      <rect x="29" y="83" width="198" height="8" fill="#e2e8f0"/>
+      <line x1="28" y1="91" x2="228" y2="91" stroke="#94a3b8" stroke-width="1"/>
+      <text x="128" y="82.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#0f172a">PIPE HARMONICS</text>
+      <g transform="translate(28, 91)">
+        
+        <path d="M24,42 Q62,18 100,42 Q138,66 176,42" fill="none" stroke="#0284c7" stroke-width="2.2"/>
+        <path d="M24,42 Q62,66 100,42 Q138,18 176,42" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="3 2"/>
+        <text x="100" y="84" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#0f172a">Open: All 1:2:3</text>
+        <text x="100" y="106" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#e11d48">Closed: Odd 1:3:5</text>
+      
+      </g>
+    </g>
+  
+      
+    <g>
+      <rect x="572" y="66" width="200" height="148" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4" filter="url(#drop3d)"/>
+      <rect x="573" y="67" width="198" height="24" rx="8" fill="#e2e8f0"/>
+      <rect x="573" y="83" width="198" height="8" fill="#e2e8f0"/>
+      <line x1="572" y1="91" x2="772" y2="91" stroke="#94a3b8" stroke-width="1"/>
+      <text x="672" y="82.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#0f172a">DOPPLER SHIFT</text>
+      <g transform="translate(572, 91)">
+        
+        <circle cx="80" cy="56" r="14" fill="none" stroke="#0284c7" stroke-width="1.4"/>
+        <circle cx="90" cy="56" r="24" fill="none" stroke="#0284c7" stroke-width="1.4"/>
+        <circle cx="102" cy="56" r="35" fill="none" stroke="#0284c7" stroke-width="1.4"/>
+        
+    <g filter="url(#drop3d)">
+      <circle cx="68" cy="56" r="8" fill="url(#sphRed)"/>
+      <ellipse cx="65.76" cy="53.6" rx="2.24" ry="1.28" transform="rotate(-25 65.76 53.6)" fill="#ffffff" fill-opacity="0.45"/>
+      <text x="68" y="59.96" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#ffffff">S</text>
+    </g>
+  
+        <text x="100" y="110" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#0f172a">f' = f (v±v_o)/(v∓v_s)</text>
+      
+      </g>
+    </g>
+  
+      <!-- Central 3D Sonometer Wooden Sound Box + Brass Organ Pipe -->
+      <ellipse cx="400" cy="408" rx="185" ry="15" fill="url(#groundShadow)"/>
+      <g filter="url(#drop3d)">
+        <!-- Wooden Sonometer Box -->
+        <rect x="215" y="315" width="350" height="68" rx="6" fill="url(#woodGrad)" stroke="#78350f" stroke-width="1.6"/>
+        <!-- Bridges & Pulley -->
+        <polygon points="265,315 275,292 285,315" fill="url(#steelH)" stroke="#334155"/>
+        <polygon points="485,315 495,292 505,315" fill="url(#steelH)" stroke="#334155"/>
+        <circle cx="565" cy="296" r="14" fill="url(#steelV)" stroke="#334155"/>
+        <!-- Hanging Weight -->
+        <line x1="230" y1="315" x2="275" y2="292" stroke="#1e293b" stroke-width="2.2"/>
+        <path d="M275,292 Q330,256 385,292 Q440,328 495,292" fill="none" stroke="#0284c7" stroke-width="2.8"/>
+        <path d="M275,292 Q330,328 385,292 Q440,256 495,292" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="495" y1="292" x2="565" y2="282" stroke="#1e293b" stroke-width="2.2"/>
+        <line x1="579" y1="296" x2="579" y2="352" stroke="#1e293b" stroke-width="2.2"/>
+        <rect x="562" y="352" width="34" height="36" rx="4" fill="url(#brassH)" stroke="#78350f"/>
+        <text x="579" y="375" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="800" fill="#fff">Mg</text>
+        <!-- Open Glass Resonance Pipe Above -->
+        <rect x="275" y="168" width="230" height="44" rx="6" fill="url(#glassBody)" stroke="#475569" stroke-width="1.5"/>
+        <path d="M278,190 Q335,170 390,190 Q445,210 502,190" fill="none" stroke="#e11d48" stroke-width="2.2"/>
+        <path d="M278,190 Q335,210 390,190 Q445,170 502,190" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="3 3"/>
+      </g>
+      
+    <g>
+      <circle cx="390" cy="168" r="2.6" fill="#0f172a"/>
+      <line x1="390" y1="168" x2="390" y2="134" stroke="#334155" stroke-width="1.25"/>
+      <text x="395" y="138" text-anchor="start" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Standing Sound Wave (λ/2)</text>
+    </g>
+  
+      
+    <g>
+      <circle cx="385" cy="292" r="2.6" fill="#0f172a"/>
+      <line x1="385" y1="292" x2="385" y2="245" stroke="#334155" stroke-width="1.25"/>
+      <text x="390" y="249" text-anchor="start" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Node (2nd Harmonic)</text>
+    </g>
+  
+      
+    <g>
+      <circle cx="579" cy="370" r="2.6" fill="#0f172a"/>
+      <line x1="579" y1="370" x2="610" y2="345" stroke="#334155" stroke-width="1.25"/>
+      <text x="615" y="349" text-anchor="start" font-family="system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">String Tension T = Mg</text>
+    </g>
+  
+    </g>
+  <!-- Bottom Formula Ribbon -->
+  <rect x="18" y="458" width="764" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="18" y="458" width="6" height="32" rx="3" fill="#06b6d4"/>
+  <text x="36" y="479" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700" fill="#0f172a">f = (p/2L)√(T/μ)  |  f_closed = (2n+1)v/4L  |  β = 10 log₁₀(I/I₀)</text>
+</svg>

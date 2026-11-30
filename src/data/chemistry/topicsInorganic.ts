@@ -1,4 +1,5 @@
 import type { ChemistryTopic } from "./types";
+import { CHEMISTRY_IMAGES } from "../../assets/assetPaths";
 
 export const INORGANIC_CHEMISTRY_TOPICS: ChemistryTopic[] = [
   {
@@ -459,7 +460,7 @@ export const INORGANIC_CHEMISTRY_TOPICS: ChemistryTopic[] = [
     domain: "Inorganic Chemistry",
     gradeLevel: "Class 12",
     subtitle: "3d series chemistry, KMnO₄, K₂Cr₂O₇, Cu/Fe/Zn/Hg salts, Werner theory, IUPAC, CFT & isomerism",
-    image: "/images/chemistry/transition-coordination-chemistry.svg",
+    image: CHEMISTRY_IMAGES.coordinationAtlas,
     heroFormula: "μ = √(n(n+2)) BM  |  Δ_t = 4/9 Δ_o  |  EAN = Z − OS + 2·CN",
     whatIsIt:
       "Explores d-block transition metals (variable oxidation states, colored paramagnetic ions, catalytic activity, alloys, heavy metal compounds) alongside Werner's coordination theory, IUPAC ligand nomenclature, VBT/CFT splitting, and isomerism.",

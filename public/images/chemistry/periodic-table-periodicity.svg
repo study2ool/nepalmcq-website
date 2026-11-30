@@ -1,41 +1,175 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="s/p/d/f Periodic Blocks &amp; Anomalous Trends">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="PERIODIC TABLE &amp; PERIODICITY">
+  
   <defs>
-    <linearGradient id="bg_periodic-table-periodicity" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#141008"/>
-      <stop offset="100%" stop-color="#1c1917"/>
+    <filter id="drop3d" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#334155" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 3D Glossy Spheres -->
+    <radialGradient id="sphBlue" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#bae6fd"/><stop offset="35%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/>
+    </radialGradient>
+    <radialGradient id="sphCyan" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#cffafe"/><stop offset="35%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#155e75"/>
+    </radialGradient>
+    <radialGradient id="sphIndigo" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#e0e7ff"/><stop offset="35%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#1e1b4b"/>
+    </radialGradient>
+    <radialGradient id="sphRed" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fecdd3"/><stop offset="35%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/>
+    </radialGradient>
+    <radialGradient id="sphAmber" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fef3c7"/><stop offset="35%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+    </radialGradient>
+    <radialGradient id="sphEmerald" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#d1fae5"/><stop offset="35%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/>
+    </radialGradient>
+    <radialGradient id="sphPurple" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#f3e8ff"/><stop offset="35%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#3b0764"/>
+    </radialGradient>
+    <radialGradient id="sphCarbon" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#94a3b8"/><stop offset="35%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+    <radialGradient id="sphWhite" cx="32%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/>
+    </radialGradient>
+
+    <!-- 3D Metals & Glass -->
+    <linearGradient id="steelH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748b"/><stop offset="28%" stop-color="#f1f5f9"/><stop offset="55%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <radialGradient id="glow1_periodic-table-periodicity" cx="28%" cy="35%" r="55%">
-      <stop offset="0%" stop-color="#d97706" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2_periodic-table-periodicity" cx="75%" cy="62%" r="50%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid_periodic-table-periodicity" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.07" stroke-width="1"/>
-    </pattern>
+    <linearGradient id="steelV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569"/><stop offset="30%" stop-color="#f8fafc"/><stop offset="60%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="brassH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#92400e"/><stop offset="30%" stop-color="#fef3c7"/><stop offset="60%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="brassV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350f"/><stop offset="32%" stop-color="#fde68a"/><stop offset="62%" stop-color="#d97706"/><stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <linearGradient id="copperH" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12"/><stop offset="30%" stop-color="#fed7aa"/><stop offset="60%" stop-color="#ea580c"/><stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="copperV" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c2d12"/><stop offset="32%" stop-color="#ffedd5"/><stop offset="62%" stop-color="#c2410c"/><stop offset="100%" stop-color="#431407"/>
+    </linearGradient>
+    <linearGradient id="glassBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.72"/>
+      <stop offset="18%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#f0f9ff" stop-opacity="0.45"/>
+      <stop offset="85%" stop-color="#bae6fd" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.82"/>
+    </linearGradient>
+    <linearGradient id="liqBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.78"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="liqPink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.75"/><stop offset="100%" stop-color="#db2777" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="liqAmber" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.8"/><stop offset="100%" stop-color="#b45309" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="liqGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.75"/><stop offset="100%" stop-color="#047857" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="liqPurple" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.8"/><stop offset="100%" stop-color="#7e22ce" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="prismGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="woodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/><stop offset="50%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <marker id="arrDark" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrBlue" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrRed" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#d97706"/>
+    </marker>
+    <marker id="arrGreen" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#059669"/>
+    </marker>
   </defs>
-  <rect width="800" height="500" fill="url(#bg_periodic-table-periodicity)"/>
-  <rect width="800" height="500" fill="url(#grid_periodic-table-periodicity)"/>
-  <rect width="800" height="500" fill="url(#glow1_periodic-table-periodicity)"/>
-  <rect width="800" height="500" fill="url(#glow2_periodic-table-periodicity)"/>
+
+  <rect width="800" height="500" fill="#ffffff"/>
+  <rect x="14" y="48" width="772" height="402" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <!-- Top Dorling-Kindersley Atlas Header -->
+  <text x="400" y="31" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18.5" font-weight="900" letter-spacing="0.4" fill="#0f172a">PERIODIC TABLE &amp; PERIODICITY: <tspan font-weight="400" fill="#334155">3D SCIENTIFIC ATLAS</tspan></text>
+  <line x1="18" y1="40" x2="782" y2="40" stroke="#0f172a" stroke-width="1.6"/>
+  <!-- Central 3D Scene + Framed Insets -->
   <g>
-      <rect x="65" y="110" width="76" height="235" rx="8" fill="#b45309" fill-opacity="0.7" stroke="#fbbf24" stroke-width="2.5"/>
-      <text x="103" y="232" text-anchor="middle" font-family="monospace" font-size="18" font-weight="800" fill="#fef3c7">s</text>
-      <rect x="155" y="185" width="235" height="160" rx="8" fill="#1e3a8a" fill-opacity="0.7" stroke="#60a5fa" stroke-width="2.5"/>
-      <text x="272" y="268" text-anchor="middle" font-family="monospace" font-size="18" font-weight="800" fill="#dbeafe">d-Block (3d–5d)</text>
-      <rect x="404" y="110" width="150" height="235" rx="8" fill="#065f46" fill-opacity="0.7" stroke="#34d399" stroke-width="2.5"/>
-      <text x="479" y="232" text-anchor="middle" font-family="monospace" font-size="18" font-weight="800" fill="#d1fae5">p-Block</text>
-      <rect x="572" y="110" width="168" height="235" rx="14" fill="#0b1120" stroke="#fbbf24" stroke-width="2"/>
-      <text x="588" y="146" font-family="monospace" font-size="13" font-weight="700" fill="#fde68a">Diagonal Pairs:</text>
-      <text x="588" y="176" font-family="monospace" font-size="13.5" fill="#fff">Li–Mg | Be–Al | B–Si</text>
-      <text x="588" y="218" font-family="monospace" font-size="13" font-weight="700" fill="#6ee7b7">Inert Pair:</text>
-      <text x="588" y="248" font-family="monospace" font-size="13" fill="#e2e8f0">Tl⁺, Pb²⁺, Bi³⁺</text>
-      <text x="588" y="294" font-family="monospace" font-size="13" fill="#7dd3fc">Zr ≈ Hf (4f contr.)</text>
+      
+    <g>
+      <rect x="28" y="66" width="200" height="148" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4" filter="url(#drop3d)"/>
+      <rect x="29" y="67" width="198" height="24" rx="8" fill="#e2e8f0"/>
+      <rect x="29" y="83" width="198" height="8" fill="#e2e8f0"/>
+      <line x1="28" y1="91" x2="228" y2="91" stroke="#94a3b8" stroke-width="1"/>
+      <text x="128" y="82.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#0f172a">PERIOD 2 IE₁ ANOMALIES</text>
+      <g transform="translate(28, 91)">
+        
+        <polyline points="24,96 24,18 24,96 176,96" fill="none" stroke="#334155" stroke-width="1.4"/>
+        <polyline points="32,84 52,58 72,66 92,48 112,30 132,40 152,22 170,14" fill="none" stroke="#4f46e5" stroke-width="2.4"/>
+        <text x="100" y="112" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#e11d48">Be > B (2s²)  |  N > O (2p³)</text>
+      
+      </g>
     </g>
-  <rect x="28" y="422" width="744" height="54" rx="14" fill="#020617" fill-opacity="0.84" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.5"/>
-  <text x="48" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">s/p/d/f Periodic Blocks &amp; Anomalous Trends</text>
-  <text x="48" y="466" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#34d399">IE₁: Li &lt; B &lt; Be &lt; C &lt; O &lt; N &lt; F &lt; Ne  |  EA: Cl &gt; F &gt; Br &gt; I  |  χ(F) = 4.0</text>
+  
+      
+    <g>
+      <rect x="572" y="66" width="200" height="148" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4" filter="url(#drop3d)"/>
+      <rect x="573" y="67" width="198" height="24" rx="8" fill="#e2e8f0"/>
+      <rect x="573" y="83" width="198" height="8" fill="#e2e8f0"/>
+      <line x1="572" y1="91" x2="772" y2="91" stroke="#94a3b8" stroke-width="1"/>
+      <text x="672" y="82.5" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.4" fill="#0f172a">DIAGONAL &amp; OXIDES</text>
+      <g transform="translate(572, 91)">
+        
+        <text x="100" y="32" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#0284c7">Li↔Mg | Be↔Al | B↔Si</text>
+        <text x="100" y="60" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#059669">Amphoteric: Al₂O₃, ZnO, PbO</text>
+        <text x="100" y="88" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#d97706">Neutral: CO, NO, N₂O</text>
+      
+      </g>
+    </g>
+  
+      <!-- Central 3D Periodic Block Staircase & Atomic Radius Spheres -->
+      <ellipse cx="400" cy="408" rx="185" ry="15" fill="url(#groundShadow)"/>
+      <g filter="url(#drop3d)">
+        <!-- s-block -->
+        <rect x="225" y="218" width="58" height="158" rx="6" fill="url(#sphRed)" fill-opacity="0.88" stroke="#881337"/>
+        <text x="254" y="302" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="900" fill="#fff">s</text>
+        <!-- d-block -->
+        <rect x="287" y="274" width="166" height="102" rx="6" fill="url(#sphBlue)" fill-opacity="0.88" stroke="#0c4a6e"/>
+        <text x="370" y="330" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="900" fill="#fff">d-Block</text>
+        <!-- p-block -->
+        <rect x="457" y="218" width="118" height="158" rx="6" fill="url(#sphEmerald)" fill-opacity="0.88" stroke="#064e3b"/>
+        <text x="516" y="302" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="900" fill="#fff">p-Block</text>
+        <!-- f-block -->
+        <rect x="287" y="384" width="230" height="24" rx="5" fill="url(#sphAmber)" stroke="#78350f"/>
+        <text x="402" y="400" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#fff">f-Block (Lanthanides / Actinides)</text>
+      </g>
+      <line x1="254" y1="196" x2="545" y2="196" stroke="#0284c7" stroke-width="2.6" marker-end="url(#arrBlue)"/>
+      <text x="400" y="186" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0284c7">IE, EN, Non-Metallic ↑ | Atomic Radius ↓</text>
+    </g>
+  <!-- Bottom Formula Ribbon -->
+  <rect x="18" y="458" width="764" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="18" y="458" width="6" height="32" rx="3" fill="#4f46e5"/>
+  <text x="36" y="479" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700" fill="#0f172a">Z_eff = Z − σ  |  IE₁: N &gt; O, Be &gt; B  |  EA: Cl &gt; F  |  EN: F(4.0) &gt; O(3.5)</text>
 </svg>

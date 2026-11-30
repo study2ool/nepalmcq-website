@@ -7,7 +7,6 @@ export * from "./resultsApi";
 export * from "./authApi";
 export * from "./leaderboardApi";
 export * from "./syllabusApi";
-export * from "./questionBankApi";
 export * from "./adminApi";
 export * from "./accountDeletionApi";
 export * from "./contactApi";

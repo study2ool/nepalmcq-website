@@ -8,7 +8,7 @@ export const MECHANICS_THERMO_TOPICS: PhysicsTopic[] = [
     domain: "Mechanics",
     gradeLevel: "Class 11",
     subtitle: "1D/2D motion, SUVAT equations, relative velocity, and parabolic trajectories",
-    image: PHYSICS_IMAGES.mechanics,
+    image: PHYSICS_IMAGES.kinematicsAtlas,
     whatIsIt:
       "Kinematics is the mathematical description of motion—tracking position, displacement, velocity, and acceleration in time without referencing the forces causing the motion—combined with vector algebra to resolve 2D trajectories.",
     whereApplied:
@@ -120,7 +120,7 @@ export const MECHANICS_THERMO_TOPICS: PhysicsTopic[] = [
     domain: "Mechanics",
     gradeLevel: "Class 11",
     subtitle: "Inertia, F = ma, impulse–momentum, static/kinetic friction, and centripetal dynamics",
-    image: PHYSICS_IMAGES.mechanics,
+    image: "/images/physics/laws-of-motion-friction.svg",
     whatIsIt:
       "Classical dynamics governed by Newton's three laws of motion—explaining how net unbalanced forces change linear momentum, how contact surfaces resist sliding via friction, and how centripetal forces curve paths into circles.",
     whereApplied:
@@ -227,7 +227,7 @@ export const MECHANICS_THERMO_TOPICS: PhysicsTopic[] = [
     domain: "Mechanics",
     gradeLevel: "Class 11",
     subtitle: "Scalar work, work–energy theorem, conservative potentials, power, and restitution",
-    image: PHYSICS_IMAGES.mechanics,
+    image: "/images/physics/work-energy-power.svg",
     whatIsIt:
       "The scalar formulation of mechanics analyzing how forces transfer energy into or out of systems via mechanical work, how potential and kinetic energy interconvert, and how momentum and energy behave during collisions.",
     whereApplied:
@@ -336,7 +336,7 @@ export const MECHANICS_THERMO_TOPICS: PhysicsTopic[] = [
     domain: "Mechanics",
     gradeLevel: "Class 11 & 12",
     subtitle: "Torque, moment of inertia, angular momentum, Kepler's laws, and satellite orbits",
-    image: PHYSICS_IMAGES.mechanics,
+    image: "/images/physics/rotational-gravitation.svg",
     whatIsIt:
       "Rotational mechanics extends Newton's laws to rigid extended bodies spinning about axes (replacing mass with Moment of Inertia I and force with Torque τ), paired with Newton's Universal Gravitation governing planetary and satellite orbits.",
     whereApplied:
@@ -443,7 +443,7 @@ export const MECHANICS_THERMO_TOPICS: PhysicsTopic[] = [
     domain: "Mechanics",
     gradeLevel: "Class 11 & 12",
     subtitle: "Stress–strain moduli, capillary rise, Stokes' viscosity, and Bernoulli's theorem",
-    image: PHYSICS_IMAGES.mechanics,
+    image: "/images/physics/elasticity-fluid-mechanics.svg",
     whatIsIt:
       "Continuum mechanics of deformable solids and flowing fluids—analyzing internal interatomic restoring forces (elasticity), liquid surface cohesive tension, internal fluid friction (viscosity), and conservation of energy in streamlined flow.",
     whereApplied:
@@ -552,7 +552,7 @@ export const MECHANICS_THERMO_TOPICS: PhysicsTopic[] = [
     domain: "Heat & Thermodynamics",
     gradeLevel: "Class 11",
     subtitle: "Temperature scales, α/β/γ expansion, latent heat, heat transfer, and gas molecule speeds",
-    image: PHYSICS_IMAGES.thermodynamics,
+    image: "/images/physics/heat-calorimetry-kinetic-theory.svg",
     whatIsIt:
       "Thermal physics connecting macroscopic heat, temperature, thermal expansion, and phase changes with the microscopic kinetic theory of gases (KTG) linking temperature directly to average molecular kinetic energy.",
     whereApplied:
@@ -659,7 +659,7 @@ export const MECHANICS_THERMO_TOPICS: PhysicsTopic[] = [
     domain: "Heat & Thermodynamics",
     gradeLevel: "Class 11 & 12",
     subtitle: "Zeroth, First & Second laws, PV diagrams, adiabatic vs. isothermal work, and entropy",
-    image: PHYSICS_IMAGES.thermodynamics,
+    image: PHYSICS_IMAGES.thermoAtlas,
     whatIsIt:
       "Macroscopic thermodynamics studying energy transformations between heat (Q), mechanical work (W = ∫PdV), internal energy (U), and disorder (Entropy S) across reversible and irreversible cycles.",
     whereApplied:
