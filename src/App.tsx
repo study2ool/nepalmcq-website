@@ -14,6 +14,7 @@ const Subjects = lazy(() => import("./pages/Subjects"));
 const HumanBody = lazy(() => import("./pages/HumanBody"));
 const Physics = lazy(() => import("./pages/Physics"));
 const Chemistry = lazy(() => import("./pages/Chemistry"));
+const ComputerScience = lazy(() => import("./pages/ComputerScience"));
 const Practice = lazy(() => import("./pages/Practice"));
 const History = lazy(() => import("./pages/History"));
 const Leaderboard = lazy(() => import("./pages/Leaderboard"));
@@ -56,6 +57,11 @@ export default function App() {
                 <Route path="physics/:topicId" element={<Physics />} />
                 <Route path="chemistry" element={<Chemistry />} />
                 <Route path="chemistry/:topicId" element={<Chemistry />} />
+                <Route path="computer-science" element={<ComputerScience />} />
+                <Route
+                  path="computer-science/:topicId"
+                  element={<ComputerScience />}
+                />
                 <Route path="practice" element={<Practice />} />
                 <Route path="leaderboard" element={<Leaderboard />} />
                 <Route

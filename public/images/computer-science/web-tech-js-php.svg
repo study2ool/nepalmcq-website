@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="WEB TECHNOLOGY II: JAVASCRIPT, PHP &amp; MYSQL">
+  <defs>
+    <filter id="drop3d" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <linearGradient id="dbCyl" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f766e"/><stop offset="40%" stop-color="#5eead4"/><stop offset="100%" stop-color="#115e59"/>
+    </linearGradient>
+    <marker id="arrBlue" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0284c7"/></marker>
+    <marker id="arrAmber" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#d97706"/></marker>
+  </defs>
+  <rect width="800" height="500" fill="#ffffff"/>
+  <rect x="14" y="48" width="772" height="402" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="400" y="31" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="900" letter-spacing="0.4" fill="#0f172a">FULL-STACK JS, PHP &amp; MYSQL: <tspan font-weight="400" fill="#334155">3D REQUEST PIPELINE</tspan></text>
+  <line x1="18" y1="40" x2="782" y2="40" stroke="#0f172a" stroke-width="1.6"/>
+
+  <!-- Client Browser Block -->
+  <g filter="url(#drop3d)">
+    <rect x="38" y="106" width="208" height="236" rx="12" fill="#f8fafc" stroke="#0284c7" stroke-width="2"/>
+    <rect x="39" y="107" width="206" height="28" rx="10" fill="#0284c7"/>
+    <text x="142" y="125" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">1. CLIENT BROWSER (JS)</text>
+    <text x="142" y="160" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0f172a">DOM + EventListener</text>
+    <rect x="54" y="176" width="176" height="58" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+    <text x="142" y="198" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="800" fill="#854d0e">fetch('/api.php')</text>
+    <text x="142" y="218" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#713f12">Instant JS Validation</text>
+    <text x="142" y="268" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#0369a1">Cookies (4KB Client)</text>
+    <text x="142" y="294" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#475569">JSON.parse(response)</text>
+  </g>
+
+  <!-- HTTP Arrows -->
+  <path d="M252,188 L302,188" stroke="#0284c7" stroke-width="3" marker-end="url(#arrBlue)"/>
+  <text x="277" y="176" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="800" fill="#0284c7">POST/GET</text>
+  <path d="M308,248 L258,248" stroke="#d97706" stroke-width="3" marker-end="url(#arrAmber)"/>
+  <text x="283" y="270" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="800" fill="#d97706">JSON/HTML</text>
+
+  <!-- Server PHP Engine -->
+  <g filter="url(#drop3d)">
+    <rect x="312" y="96" width="212" height="256" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="313" y="97" width="210" height="28" rx="10" fill="#4f46e5"/>
+    <text x="418" y="115" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">2. WEB SERVER (PHP 8)</text>
+    <text x="418" y="152" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#312e81">session_start();</text>
+    <rect x="328" y="168" width="180" height="72" rx="8" fill="#ffffff" stroke="#818cf8"/>
+    <text x="418" y="190" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#1e1b4b">$_POST['email']</text>
+    <text x="418" y="208" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#1e1b4b">$_SESSION['uid']</text>
+    <text x="418" y="226" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#059669">$conn-&gt;prepare(...)</text>
+    <text x="418" y="276" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#4338ca">Enforces Auth &amp; Security</text>
+    <text x="418" y="302" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">mysqli_fetch_assoc()</text>
+    <text x="418" y="324" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">echo json_encode($res);</text>
+  </g>
+
+  <!-- DB Arrows -->
+  <path d="M530,196 L584,196" stroke="#0284c7" stroke-width="3" marker-end="url(#arrBlue)"/>
+  <path d="M590,242 L536,242" stroke="#d97706" stroke-width="3" marker-end="url(#arrAmber)"/>
+
+  <!-- 3D MySQL Cylinder -->
+  <g filter="url(#drop3d)">
+    <path d="M596,154 L596,296 A84,22 0 0,0 764,296 L764,154 Z" fill="url(#dbCyl)" stroke="#0f766e" stroke-width="2"/>
+    <ellipse cx="680" cy="154" rx="84" ry="22" fill="#99f6e4" stroke="#0f766e" stroke-width="2"/>
+    <ellipse cx="680" cy="204" rx="84" ry="18" fill="none" stroke="#ccfbf1" stroke-width="1.5"/>
+    <ellipse cx="680" cy="252" rx="84" ry="18" fill="none" stroke="#ccfbf1" stroke-width="1.5"/>
+    <text x="680" y="159" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="900" fill="#134e4a">3. MYSQL DB</text>
+    <text x="680" y="232" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#ffffff">Prepared SQL</text>
+    <text x="680" y="280" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#ffffff">CRUD Tables</text>
+  </g>
+
+  <text x="400" y="410" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#475569">Browser JS never talks directly to MySQL; PHP mediates securely on port 80/443</text>
+  <rect x="18" y="458" width="764" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="18" y="458" width="6" height="32" rx="3" fill="#4f46e5"/>
+  <text x="36" y="479" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700" fill="#0f172a">JS: === strict equality  |  PHP: $var, $_GET/$_POST/$_SESSION  |  SQLi Defense: Prepared Stmts</text>
+</svg>

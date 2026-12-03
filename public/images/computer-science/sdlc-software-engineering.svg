@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <defs>
+    <radialGradient id="sdlcBg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </radialGradient>
+    <filter id="sdlcShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="640" fill="url(#sdlcBg)"/>
+
+  <!-- Header -->
+  <text x="52" y="54" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#4f46e5">NEB COMPUTER SCIENCE • 3D SOFTWARE ENGINEERING ATLAS</text>
+  <text x="52" y="88" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#0f172a">SDLC Iterative Lifecycle &amp; System Modeling</text>
+
+  <!-- Left: 6-Phase Waterfall-to-Agile Staircase -->
+  <g filter="url(#sdlcShadow)">
+    <rect x="52" y="126" width="490" height="458" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="80" y="162" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#0f172a">6-Phase SDLC Cascade &amp; Verification</text>
+
+    <rect x="80" y="184" width="190" height="46" rx="12" fill="#3b82f6"/>
+    <text x="175" y="212" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#ffffff">1. Requirement &amp; SRS</text>
+
+    <rect x="125" y="242" width="210" height="46" rx="12" fill="#6366f1"/>
+    <text x="230" y="270" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#ffffff">2. Feasibility Study</text>
+
+    <rect x="170" y="300" width="220" height="46" rx="12" fill="#0ea5e9"/>
+    <text x="280" y="328" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#ffffff">3. System Design (DFD/ER)</text>
+
+    <rect x="215" y="358" width="220" height="46" rx="12" fill="#10b981"/>
+    <text x="325" y="386" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#ffffff">4. Coding / Implementation</text>
+
+    <rect x="260" y="416" width="220" height="46" rx="12" fill="#f59e0b"/>
+    <text x="370" y="444" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#ffffff">5. Testing (Black &amp; White Box)</text>
+
+    <rect x="305" y="474" width="210" height="46" rx="12" fill="#f43f5e"/>
+    <text x="410" y="502" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#ffffff">6. Deploy &amp; Maintenance</text>
+
+    <!-- Iterative feedback arc -->
+    <path d="M515,497 C532,497 532,207 270,207" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-dasharray="6,4"/>
+    <text x="260" y="558" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#475569">Feasibility: Technical • Economic • Operational • Legal • Schedule</text>
+  </g>
+
+  <!-- Right: DFD & Agile Sprint Wheel -->
+  <g filter="url(#sdlcShadow)">
+    <rect x="568" y="126" width="340" height="218" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="596" y="160" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#0f172a">DFD Modeling Symbols</text>
+
+    <rect x="596" y="182" width="90" height="44" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="641" y="209" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#0369a1">Entity</text>
+
+    <circle cx="755" cy="204" r="28" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <text x="755" y="208" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#047857">Process</text>
+
+    <line x1="802" y1="186" x2="880" y2="186" stroke="#f59e0b" stroke-width="2.5"/>
+    <line x1="802" y1="222" x2="880" y2="222" stroke="#f59e0b" stroke-width="2.5"/>
+    <line x1="802" y1="186" x2="802" y2="222" stroke="#f59e0b" stroke-width="2.5"/>
+    <text x="843" y="209" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#b45309">Store</text>
+
+    <text x="596" y="266" font-family="Inter, sans-serif" font-size="12" fill="#475569">• Context Diagram = Level-0 DFD (1 process)</text>
+    <text x="596" y="288" font-family="Inter, sans-serif" font-size="12" fill="#475569">• Decision Table &amp; Flowchart = Logic Specs</text>
+    <text x="596" y="310" font-family="Inter, sans-serif" font-size="12" fill="#475569">• CASE Tools automate diagrams &amp; code</text>
+  </g>
+
+  <g filter="url(#sdlcShadow)">
+    <rect x="568" y="366" width="340" height="218" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="596" y="400" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#0f172a">SDLC Models Compared</text>
+    <rect x="596" y="420" width="284" height="36" rx="8" fill="#eff6ff"/>
+    <text x="610" y="443" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1e40af">Waterfall: Rigid linear stages, fixed SRS</text>
+
+    <rect x="596" y="466" width="284" height="36" rx="8" fill="#ecfdf5"/>
+    <text x="610" y="489" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#065f46">Prototyping: Rapid UI mockup feedback</text>
+
+    <rect x="596" y="512" width="284" height="36" rx="8" fill="#fef3c7"/>
+    <text x="610" y="535" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#92400e">Spiral &amp; Agile: Risk analysis + 2w Sprints</text>
+  </g>
+</svg>

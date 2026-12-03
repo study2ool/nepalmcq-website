@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <defs>
+    <radialGradient id="studioGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </radialGradient>
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <linearGradient id="layer7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="layer6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="layer5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <linearGradient id="layer4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="layer3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="layer2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="layer1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <linearGradient id="tcpBox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="640" fill="url(#studioGlow)"/>
+
+  <!-- Header -->
+  <text x="52" y="54" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#0284c7">NEB COMPUTER SCIENCE • 3D PROTOCOL ATLAS</text>
+  <text x="52" y="88" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#0f172a">OSI 7-Layer &amp; TCP/IP Encapsulation Stack</text>
+
+  <!-- Soft floor ellipse shadow -->
+  <ellipse cx="320" cy="575" rx="220" ry="26" fill="#e2e8f0" opacity="0.7"/>
+
+  <!-- Isometric 3D OSI Stack (Left) -->
+  <g filter="url(#dropShadow)">
+    <!-- Layer 1 Physical -->
+    <polygon points="110,515 320,455 530,515 320,575" fill="url(#layer1)"/>
+    <polygon points="110,515 320,575 320,593 110,533" fill="#9f1239"/>
+    <polygon points="320,575 530,515 530,533 320,593" fill="#881337"/>
+    <text x="320" y="523" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#ffffff">L1 PHYSICAL (Bits / Signal)</text>
+
+    <!-- Layer 2 Data Link -->
+    <polygon points="110,460 320,400 530,460 320,520" fill="url(#layer2)"/>
+    <polygon points="110,460 320,520 320,536 110,476" fill="#c2410c"/>
+    <polygon points="320,520 530,460 530,476 320,536" fill="#9a3412"/>
+    <text x="320" y="468" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#ffffff">L2 DATA LINK (Frames • MAC)</text>
+
+    <!-- Layer 3 Network -->
+    <polygon points="110,405 320,345 530,405 320,465" fill="url(#layer3)"/>
+    <polygon points="110,405 320,465 320,481 110,421" fill="#b45309"/>
+    <polygon points="320,465 530,405 530,421 320,481" fill="#92400e"/>
+    <text x="320" y="413" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#ffffff">L3 NETWORK (Packets • IP)</text>
+
+    <!-- Layer 4 Transport -->
+    <polygon points="110,350 320,290 530,350 320,410" fill="url(#layer4)"/>
+    <polygon points="110,350 320,410 320,426 110,366" fill="#047857"/>
+    <polygon points="320,410 530,350 530,366 320,426" fill="#065f46"/>
+    <text x="320" y="358" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#ffffff">L4 TRANSPORT (Segments • TCP/UDP)</text>
+
+    <!-- Layer 5 Session -->
+    <polygon points="110,295 320,235 530,295 320,355" fill="url(#layer5)"/>
+    <polygon points="110,295 320,355 320,371 110,311" fill="#4338ca"/>
+    <polygon points="320,355 530,295 530,311 320,371" fill="#3730a3"/>
+    <text x="320" y="303" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#ffffff">L5 SESSION (Dialog Control)</text>
+
+    <!-- Layer 6 Presentation -->
+    <polygon points="110,240 320,180 530,240 320,300" fill="url(#layer6)"/>
+    <polygon points="110,240 320,300 320,316 110,256" fill="#1d4ed8"/>
+    <polygon points="320,300 530,240 530,256 320,316" fill="#1e40af"/>
+    <text x="320" y="248" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#ffffff">L6 PRESENTATION (SSL / Encryption)</text>
+
+    <!-- Layer 7 Application -->
+    <polygon points="110,185 320,125 530,185 320,245" fill="url(#layer7)"/>
+    <polygon points="110,185 320,245 320,261 110,201" fill="#0369a1"/>
+    <polygon points="320,245 530,185 530,201 320,261" fill="#075985"/>
+    <text x="320" y="193" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#ffffff">L7 APPLICATION (HTTP • DNS • SMTP)</text>
+  </g>
+
+  <!-- Right Panel: TCP/IP Mapping & PDU Encapsulation -->
+  <g filter="url(#dropShadow)">
+    <rect x="575" y="130" width="335" height="450" rx="22" fill="url(#tcpBox)" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="605" y="168" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#0f172a">TCP/IP 4-Layer Suite &amp; PDU</text>
+    <line x1="605" y1="184" x2="880" y2="184" stroke="#e2e8f0" stroke-width="1.5"/>
+
+    <!-- Application -->
+    <rect x="605" y="200" width="275" height="92" rx="14" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="1.5"/>
+    <text x="625" y="226" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0369a1">Application Layer (OSI L5–L7)</text>
+    <text x="625" y="248" font-family="Inter, sans-serif" font-size="12" fill="#334155">Protocols: HTTP/S, FTP, DNS, SMTP</text>
+    <rect x="625" y="260" width="120" height="22" rx="6" fill="#0284c7"/>
+    <text x="685" y="275" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">PDU: Data</text>
+
+    <!-- Transport -->
+    <rect x="605" y="306" width="275" height="74" rx="14" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1.5"/>
+    <text x="625" y="330" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#047857">Transport Layer (OSI L4)</text>
+    <text x="625" y="350" font-family="Inter, sans-serif" font-size="12" fill="#334155">TCP (Reliable) • UDP (Fast Datagram)</text>
+    <text x="625" y="368" font-family="monospace" font-size="11" font-weight="700" fill="#065f46">[TCP Hdr | Data] → Segment</text>
+
+    <!-- Internet -->
+    <rect x="605" y="394" width="275" height="74" rx="14" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+    <text x="625" y="418" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#b45309">Internet Layer (OSI L3)</text>
+    <text x="625" y="438" font-family="Inter, sans-serif" font-size="12" fill="#334155">IPv4 / IPv6 • ICMP • Routing</text>
+    <text x="625" y="456" font-family="monospace" font-size="11" font-weight="700" fill="#92400e">[IP Hdr | TCP | Data] → Packet</text>
+
+    <!-- Network Access -->
+    <rect x="605" y="482" width="275" height="78" rx="14" fill="#ffe4e6" stroke="#fda4af" stroke-width="1.5"/>
+    <text x="625" y="506" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#be123c">Network Access (OSI L1–L2)</text>
+    <text x="625" y="526" font-family="Inter, sans-serif" font-size="12" fill="#334155">Ethernet 802.3 • Wi-Fi • ARP • MAC</text>
+    <text x="625" y="544" font-family="monospace" font-size="11" font-weight="700" fill="#9f1239">[MAC | IP | TCP | Data | FCS] → Frame</text>
+  </g>
+
+  <!-- Connector brackets -->
+  <path d="M535,195 L570,220" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <path d="M535,355 L570,340" stroke="#059669" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <path d="M535,410 L570,430" stroke="#d97706" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <path d="M535,495 L570,520" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="5,4"/>
+</svg>

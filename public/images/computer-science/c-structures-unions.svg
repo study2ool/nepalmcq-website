@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <defs>
+    <radialGradient id="stBg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </radialGradient>
+    <filter id="stShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="640" fill="url(#stBg)"/>
+
+  <!-- Header -->
+  <text x="52" y="54" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#0f766e">NEB COMPUTER SCIENCE • 3D MEMORY LAYOUT ATLAS</text>
+  <text x="52" y="88" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#0f172a">struct vs union Memory Allocation Comparison</text>
+
+  <!-- Left Card: struct -->
+  <g filter="url(#stShadow)">
+    <rect x="52" y="128" width="415" height="456" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="80" y="156" width="359" height="44" rx="12" fill="#0284c7"/>
+    <text x="260" y="183" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#ffffff">struct Student (Dedicated Blocks)</text>
+
+    <text x="85" y="232" font-family="monospace" font-size="13" font-weight="700" fill="#334155">struct Student {</text>
+    <text x="105" y="254" font-family="monospace" font-size="13" fill="#0369a1">int roll;       // 4 bytes</text>
+    <text x="105" y="276" font-family="monospace" font-size="13" fill="#047857">char name[20];  // 20 bytes</text>
+    <text x="105" y="298" font-family="monospace" font-size="13" fill="#b45309">float gpa;      // 4 bytes</text>
+    <text x="85" y="320" font-family="monospace" font-size="13" font-weight="700" fill="#334155">};</text>
+
+    <!-- 3 stacked memory slabs -->
+    <rect x="85" y="346" width="120" height="58" rx="12" fill="#38bdf8"/>
+    <text x="145" y="373" text-anchor="middle" font-family="monospace" font-size="13" font-weight="800" fill="#ffffff">roll (4B)</text>
+    <text x="145" y="392" text-anchor="middle" font-family="monospace" font-size="11" fill="#e0f2fe">0x2000–03</text>
+
+    <rect x="212" y="346" width="145" height="58" rx="12" fill="#10b981"/>
+    <text x="284" y="373" text-anchor="middle" font-family="monospace" font-size="13" font-weight="800" fill="#ffffff">name[20] (20B)</text>
+    <text x="284" y="392" text-anchor="middle" font-family="monospace" font-size="11" fill="#d1fae5">0x2004–17</text>
+
+    <rect x="364" y="346" width="80" height="58" rx="12" fill="#f59e0b"/>
+    <text x="404" y="373" text-anchor="middle" font-family="monospace" font-size="12" font-weight="800" fill="#ffffff">gpa</text>
+    <text x="404" y="392" text-anchor="middle" font-family="monospace" font-size="10" fill="#fef3c7">(4B)</text>
+
+    <rect x="85" y="428" width="359" height="128" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="105" y="458" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Total Size = Sum of Members = 28 Bytes</text>
+    <text x="105" y="486" font-family="Inter, sans-serif" font-size="13" fill="#475569">• Every member holds an independent value.</text>
+    <text x="105" y="510" font-family="Inter, sans-serif" font-size="13" fill="#475569">• Access via dot (s.roll) or arrow (p-&gt;roll).</text>
+    <text x="105" y="534" font-family="Inter, sans-serif" font-size="13" fill="#475569">• Supports nested struct &amp; arrays of structs.</text>
+  </g>
+
+  <!-- Right Card: union -->
+  <g filter="url(#stShadow)">
+    <rect x="493" y="128" width="415" height="456" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <rect x="521" y="156" width="359" height="44" rx="12" fill="#7c3aed"/>
+    <text x="700" y="183" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="800" fill="#ffffff">union Data (Shared Memory Block)</text>
+
+    <text x="526" y="232" font-family="monospace" font-size="13" font-weight="700" fill="#334155">union Data {</text>
+    <text x="546" y="254" font-family="monospace" font-size="13" fill="#0369a1">int roll;       // 4 bytes</text>
+    <text x="546" y="276" font-family="monospace" font-size="13" fill="#047857">char name[20];  // 20 bytes (largest)</text>
+    <text x="546" y="298" font-family="monospace" font-size="13" fill="#b45309">float gpa;      // 4 bytes</text>
+    <text x="526" y="320" font-family="monospace" font-size="13" font-weight="700" fill="#334155">};</text>
+
+    <!-- Overlapping shared slab -->
+    <rect x="526" y="346" width="350" height="58" rx="12" fill="#10b981" opacity="0.25" stroke="#059669" stroke-width="2"/>
+    <rect x="526" y="346" width="108" height="58" rx="12" fill="#38bdf8" opacity="0.75"/>
+    <rect x="526" y="376" width="108" height="28" rx="8" fill="#f59e0b" opacity="0.85"/>
+    <text x="705" y="370" text-anchor="middle" font-family="monospace" font-size="13" font-weight="800" fill="#065f46">Shared 20 Bytes (0x3000–0x3013)</text>
+    <text x="705" y="390" text-anchor="middle" font-family="monospace" font-size="11" fill="#0f172a">roll, name, gpa start at same base!</text>
+
+    <rect x="526" y="428" width="350" height="128" rx="14" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="546" y="458" font-family="Inter, sans-serif" font-size="14" font-weight="800" fill="#0f172a">Total Size = Max Member = 20 Bytes</text>
+    <text x="546" y="486" font-family="Inter, sans-serif" font-size="13" fill="#475569">• Only ONE member is valid at a time.</text>
+    <text x="546" y="510" font-family="Inter, sans-serif" font-size="13" fill="#475569">• Writing a new field overwrites older data.</text>
+    <text x="546" y="534" font-family="Inter, sans-serif" font-size="13" fill="#475569">• Ideal for memory-constrained hardware tags.</text>
+  </g>
+</svg>

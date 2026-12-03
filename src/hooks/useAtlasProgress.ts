@@ -44,7 +44,11 @@ export function useAtlasProgress(subject: AtlasSubject) {
     () =>
       buildCbtTopicMasteryMap(
         history,
-        subject === "physics" ? "Physics" : "Chemistry",
+        subject === "physics"
+          ? "Physics"
+          : subject === "chemistry"
+            ? "Chemistry"
+            : "Computer Science",
       ),
     [history, subject],
   );

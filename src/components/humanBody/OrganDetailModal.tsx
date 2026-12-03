@@ -16,8 +16,7 @@ import {
   GitBranch,
   Stethoscope,
   HelpCircle,
-  Maximize2,
-  Minimize2,
+  ZoomIn,
   ClipboardCheck,
   Gauge,
   Dna,
@@ -31,6 +30,7 @@ import {
 } from "./AnatomyDiagram";
 import { AnatomyQuickQuizModal } from "./AnatomyQuickQuizModal";
 import { LazyImage } from "../common/LazyImage";
+import { AtlasLightbox, LightboxViewTab } from "../common/AtlasLightbox";
 
 type NoteSectionTab =
   | "all"
@@ -73,7 +73,7 @@ export const OrganDetailModal: React.FC<OrganDetailModalProps> = ({
   const [visualView, setVisualView] = useState<"primary" | "gross" | "secondary">(
     "primary",
   );
-  const [isImageExpanded, setIsImageExpanded] = useState(false);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [isQuickQuizOpen, setIsQuickQuizOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -81,7 +81,7 @@ export const OrganDetailModal: React.FC<OrganDetailModalProps> = ({
     setImgError(false);
     setActiveTab("all");
     setVisualView("primary");
-    setIsImageExpanded(false);
+    setIsLightboxOpen(false);
     setIsQuickQuizOpen(false);
     if (scrollRef.current) {
       scrollRef.current.scrollTop = 0;
@@ -118,7 +118,7 @@ export const OrganDetailModal: React.FC<OrganDetailModalProps> = ({
   }, [organ]);
 
   useEffect(() => {
-    if (!organ || isQuickQuizOpen) return;
+    if (!organ || isQuickQuizOpen || isLightboxOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -130,7 +130,7 @@ export const OrganDetailModal: React.FC<OrganDetailModalProps> = ({
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [organ, isQuickQuizOpen, onClose, onPrev, onNext, hasPrev, hasNext]);
+  }, [organ, isQuickQuizOpen, isLightboxOpen, onClose, onPrev, onNext, hasPrev, hasNext]);
 
   if (!organ) return null;
 
@@ -229,7 +229,7 @@ export const OrganDetailModal: React.FC<OrganDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setVisualView("primary")}
-                      className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+                      className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                         visualView === "primary"
                           ? "bg-indigo-600 text-white dark:bg-indigo-500"
                           : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
@@ -241,7 +241,7 @@ export const OrganDetailModal: React.FC<OrganDetailModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setVisualView("gross")}
-                        className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+                        className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                           visualView === "gross"
                             ? "bg-indigo-600 text-white dark:bg-indigo-500"
                             : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
@@ -253,7 +253,7 @@ export const OrganDetailModal: React.FC<OrganDetailModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setVisualView("secondary")}
-                      className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+                      className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                         visualView === "secondary"
                           ? "bg-indigo-600 text-white dark:bg-indigo-500"
                           : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
@@ -263,66 +263,53 @@ export const OrganDetailModal: React.FC<OrganDetailModalProps> = ({
                     </button>
                     <button
                       type="button"
-                      onClick={() => setIsImageExpanded((v) => !v)}
-                      className="p-1.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
-                      aria-label={
-                        isImageExpanded ? "Collapse diagram" : "Expand diagram"
-                      }
-                      title={
-                        isImageExpanded ? "Collapse diagram" : "Expand diagram"
-                      }
+                      onClick={() => setIsLightboxOpen(true)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 transition-colors cursor-pointer"
+                      aria-label="Open high-resolution zoom viewer"
+                      title="Open high-resolution zoom viewer"
                     >
-                      {isImageExpanded ? (
-                        <Minimize2 className="w-3.5 h-3.5" />
-                      ) : (
-                        <Maximize2 className="w-3.5 h-3.5" />
-                      )}
+                      <ZoomIn className="w-3.5 h-3.5" />
+                      <span>Zoom</span>
                     </button>
                   </div>
                 </div>
 
-                {visualView === "primary" ? (
-                  hasRaster ? (
-                    <LazyImage
-                      src={organ.image}
-                      alt={`${organ.name} 3D anatomical atlas`}
-                      eager
-                      referrerPolicy="no-referrer"
-                      onClick={() => setIsImageExpanded((v) => !v)}
-                      onError={() => setImgError(true)}
-                      containerClassName={`w-full bg-slate-950 flex items-center justify-center ${
-                        isImageExpanded ? "min-h-80 max-h-[75vh]" : "min-h-64 max-h-96"
-                      }`}
-                      className={`w-full object-contain mx-auto bg-slate-950 cursor-zoom-in transition-all ${
-                        isImageExpanded ? "max-h-[75vh]" : "max-h-96"
-                      }`}
-                    />
-                  ) : (
-                    <div
-                      className={`${
-                        isImageExpanded ? "max-h-[75vh]" : "max-h-80"
-                      } aspect-[16/10] mx-auto`}
-                    >
+                <div
+                  className="relative group cursor-zoom-in"
+                  onClick={() => setIsLightboxOpen(true)}
+                  title="Click to inspect in full-screen high-resolution zoom"
+                >
+                  {visualView === "primary" ? (
+                    hasRaster ? (
+                      <LazyImage
+                        src={organ.image}
+                        alt={`${organ.name} 3D anatomical atlas`}
+                        eager
+                        referrerPolicy="no-referrer"
+                        onError={() => setImgError(true)}
+                        containerClassName="w-full bg-white dark:bg-slate-950 flex items-center justify-center min-h-64 max-h-[430px]"
+                        className="w-full object-contain mx-auto max-h-[430px]"
+                      />
+                    ) : (
+                      <div className="max-h-[420px] aspect-[16/10] mx-auto">
+                        <AnatomyDiagram organId={organ.id} variant="primary" />
+                      </div>
+                    )
+                  ) : visualView === "gross" ? (
+                    <div className="max-h-[420px] aspect-[16/10] mx-auto">
                       <AnatomyDiagram organId={organ.id} variant="primary" />
                     </div>
-                  )
-                ) : visualView === "gross" ? (
-                  <div
-                    className={`${
-                      isImageExpanded ? "max-h-[75vh]" : "max-h-80"
-                    } aspect-[16/10] mx-auto`}
-                  >
-                    <AnatomyDiagram organId={organ.id} variant="primary" />
-                  </div>
-                ) : (
-                  <div
-                    className={`${
-                      isImageExpanded ? "max-h-[75vh]" : "max-h-80"
-                    } aspect-[16/10] mx-auto`}
-                  >
-                    <AnatomyDiagram organId={organ.id} variant="secondary" />
-                  </div>
-                )}
+                  ) : (
+                    <div className="max-h-[420px] aspect-[16/10] mx-auto">
+                      <AnatomyDiagram organId={organ.id} variant="secondary" />
+                    </div>
+                  )}
+
+                  <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-900/75 text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
+                    <ZoomIn className="w-3 h-3" />
+                    <span>Click to zoom &amp; inspect</span>
+                  </span>
+                </div>
               </div>
             );
           })()}
@@ -654,6 +641,68 @@ export const OrganDetailModal: React.FC<OrganDetailModalProps> = ({
         }`}
         preferredSection={activeTab}
       />
+
+      {(() => {
+        const hasRaster = Boolean(organ.image && !imgError);
+        const showGrossTab = hasRaster && hasGrossSvgDiagram(organ.id);
+        const { primaryLabel, grossLabel, secondaryLabel } =
+          getOrganVisualLabels(organ.id, hasRaster);
+        const lightboxViews: LightboxViewTab[] = [
+          hasRaster && organ.image
+            ? {
+                id: "primary",
+                label: primaryLabel,
+                type: "raster",
+                imageSrc: organ.image,
+                imageAlt: `${organ.name} 3D anatomical atlas`,
+              }
+            : {
+                id: "primary",
+                label: primaryLabel,
+                type: "svg",
+                aspectRatio: 16 / 10,
+                renderSvg: () => (
+                  <AnatomyDiagram organId={organ.id} variant="primary" />
+                ),
+              },
+          ...(showGrossTab
+            ? [
+                {
+                  id: "gross",
+                  label: grossLabel,
+                  type: "svg" as const,
+                  aspectRatio: 16 / 10,
+                  renderSvg: () => (
+                    <AnatomyDiagram organId={organ.id} variant="primary" />
+                  ),
+                },
+              ]
+            : []),
+          {
+            id: "secondary",
+            label: secondaryLabel,
+            type: "svg",
+            aspectRatio: 16 / 10,
+            renderSvg: () => (
+              <AnatomyDiagram organId={organ.id} variant="secondary" />
+            ),
+          },
+        ];
+
+        return (
+          <AtlasLightbox
+            isOpen={isLightboxOpen}
+            onClose={() => setIsLightboxOpen(false)}
+            title={organ.name}
+            subtitle={`${organ.system} System · High-Resolution Anatomical Atlas`}
+            views={lightboxViews}
+            activeViewId={visualView}
+            onChangeView={(id) =>
+              setVisualView(id as "primary" | "gross" | "secondary")
+            }
+          />
+        );
+      })()}
     </div>
   );
 

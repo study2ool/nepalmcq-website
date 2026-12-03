@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="WEB TECHNOLOGY I: HTML5 SEMANTIC &amp; CSS3">
+  <defs>
+    <filter id="drop3d" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#ffffff"/>
+  <rect x="14" y="48" width="772" height="402" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="400" y="31" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="900" letter-spacing="0.4" fill="#0f172a">HTML5 SEMANTIC &amp; CSS3: <tspan font-weight="400" fill="#334155">3D BOX MODEL &amp; DOM</tspan></text>
+  <line x1="18" y1="40" x2="782" y2="40" stroke="#0f172a" stroke-width="1.6"/>
+
+  <!-- Left: 3D HTML5 DOM Tree -->
+  <g filter="url(#drop3d)">
+    <rect x="34" y="72" width="290" height="330" rx="12" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <rect x="35" y="73" width="288" height="26" rx="10" fill="#e2e8f0"/>
+    <text x="179" y="90" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#0f172a">SEMANTIC HTML5 DOM TREE</text>
+    <rect x="129" y="114" width="100" height="28" rx="6" fill="#0f172a"/>
+    <text x="179" y="132" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#ffffff">&lt;html&gt;</text>
+    <line x1="179" y1="142" x2="179" y2="164" stroke="#64748b" stroke-width="2"/>
+    <line x1="114" y1="164" x2="244" y2="164" stroke="#64748b" stroke-width="2"/>
+    <rect x="64" y="164" width="96" height="26" rx="6" fill="#4f46e5"/>
+    <text x="112" y="181" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">&lt;head&gt;</text>
+    <rect x="196" y="164" width="96" height="26" rx="6" fill="#0284c7"/>
+    <text x="244" y="181" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#ffffff">&lt;body&gt;</text>
+    <line x1="244" y1="190" x2="244" y2="216" stroke="#64748b" stroke-width="2"/>
+    <rect x="174" y="216" width="132" height="26" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="240" y="233" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0369a1">&lt;header&gt; &lt;nav&gt;</text>
+    <rect x="174" y="254" width="132" height="26" rx="6" fill="#dcfce7" stroke="#059669"/>
+    <text x="240" y="271" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#047857">&lt;main&gt; &lt;article&gt;</text>
+    <rect x="174" y="292" width="132" height="26" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="240" y="309" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#b45309">&lt;form method="POST"&gt;</text>
+    <rect x="174" y="330" width="132" height="26" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="240" y="347" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#334155">&lt;footer&gt;</text>
+    <text x="179" y="384" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#475569">Specificity: Inline &gt; #id &gt; .class &gt; tag</text>
+  </g>
+
+  <!-- Right: 3D Layered CSS Box Model -->
+  <g filter="url(#drop3d)">
+    <rect x="356" y="72" width="412" height="330" rx="12" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    <rect x="357" y="73" width="410" height="26" rx="10" fill="#e2e8f0"/>
+    <text x="562" y="90" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#0f172a">3D CSS BOX MODEL LAYERS</text>
+    <!-- Margin -->
+    <rect x="394" y="120" width="336" height="232" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3"/>
+    <text x="562" y="140" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="800" fill="#b45309">MARGIN (Outer Spacing)</text>
+    <!-- Border -->
+    <rect x="424" y="154" width="276" height="172" rx="10" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+    <text x="562" y="172" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#f8fafc">BORDER (1px–4px solid)</text>
+    <!-- Padding -->
+    <rect x="450" y="186" width="224" height="118" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+    <text x="562" y="206" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#065f46">PADDING (Inner Cushion)</text>
+    <!-- Content -->
+    <rect x="484" y="220" width="156" height="62" rx="6" fill="#2563eb" stroke="#1e40af" stroke-width="1.5"/>
+    <text x="562" y="248" text-anchor="middle" font-family="monospace" font-size="13" font-weight="900" fill="#ffffff">CONTENT</text>
+    <text x="562" y="266" text-anchor="middle" font-family="monospace" font-size="10" fill="#dbeafe">width x height</text>
+    <text x="562" y="382" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#4f46e5">box-sizing: border-box; display: flex | grid;</text>
+  </g>
+
+  <rect x="18" y="458" width="764" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="18" y="458" width="6" height="32" rx="3" fill="#0284c7"/>
+  <text x="36" y="479" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700" fill="#0f172a">Flexbox: 1D Main/Cross Axis  |  CSS Grid: 2D Tracks  |  Media Queries: @media (max-width)</text>
+</svg>

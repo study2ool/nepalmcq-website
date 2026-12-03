@@ -20,7 +20,7 @@ export interface MasteryCounts {
 }
 
 interface AtlasProgressSummaryBarProps {
-  subjectLabel: "Physics" | "Chemistry";
+  subjectLabel: "Physics" | "Chemistry" | "Computer Science";
   overallCounts: MasteryCounts;
   filterCounts: MasteryCounts;
   selectedStatus: MasteryFilterOption;

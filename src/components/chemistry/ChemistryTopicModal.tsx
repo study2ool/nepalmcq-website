@@ -16,8 +16,7 @@ import {
   GitBranch,
   AlertTriangle,
   HelpCircle,
-  Maximize2,
-  Minimize2,
+  ZoomIn,
   ClipboardCheck,
   Gauge,
   FlaskConical,
@@ -35,6 +34,7 @@ import { ChemistryQuickQuizModal } from "./ChemistryQuickQuizModal";
 import { LazyImage } from "../common/LazyImage";
 import { TopicMasteryBadge } from "../common/TopicMasteryBadge";
 import { useAtlasProgress } from "../../hooks/useAtlasProgress";
+import { AtlasLightbox, LightboxViewTab } from "../common/AtlasLightbox";
 
 type NoteSectionTab =
   | "all"
@@ -77,7 +77,7 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
   const [visualView, setVisualView] = useState<"primary" | "concept" | "graph">(
     "primary",
   );
-  const [isImageExpanded, setIsImageExpanded] = useState(false);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [isQuickQuizOpen, setIsQuickQuizOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const { progressMap, getMastery, markStudied, toggleStudied } =
@@ -87,7 +87,7 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
     setImgError(false);
     setActiveTab("all");
     setVisualView("primary");
-    setIsImageExpanded(false);
+    setIsLightboxOpen(false);
     setIsQuickQuizOpen(false);
     if (scrollRef.current) {
       scrollRef.current.scrollTop = 0;
@@ -128,7 +128,7 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
   }, [topic]);
 
   useEffect(() => {
-    if (!topic || isQuickQuizOpen) return;
+    if (!topic || isQuickQuizOpen || isLightboxOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -140,7 +140,7 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [topic, isQuickQuizOpen, onClose, onPrev, onNext, hasPrev, hasNext]);
+  }, [topic, isQuickQuizOpen, isLightboxOpen, onClose, onPrev, onNext, hasPrev, hasNext]);
 
   if (!topic) return null;
 
@@ -273,7 +273,7 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setVisualView("primary")}
-                      className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+                      className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                         visualView === "primary"
                           ? "bg-indigo-600 text-white dark:bg-indigo-500"
                           : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
@@ -285,7 +285,7 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setVisualView("concept")}
-                    className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+                    className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                       visualView === "concept" ||
                       (!hasRaster && visualView === "primary")
                         ? "bg-indigo-600 text-white dark:bg-indigo-500"
@@ -297,7 +297,7 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setVisualView("graph")}
-                    className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+                    className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                       visualView === "graph"
                         ? "bg-indigo-600 text-white dark:bg-indigo-500"
                         : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
@@ -307,56 +307,47 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setIsImageExpanded((v) => !v)}
-                    className="p-1.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
-                    aria-label={
-                      isImageExpanded ? "Collapse diagram" : "Expand diagram"
-                    }
-                    title={
-                      isImageExpanded ? "Collapse diagram" : "Expand diagram"
-                    }
+                    onClick={() => setIsLightboxOpen(true)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 transition-colors cursor-pointer"
+                    aria-label="Open high-resolution zoom viewer"
+                    title="Open high-resolution zoom viewer"
                   >
-                    {isImageExpanded ? (
-                      <Minimize2 className="w-3.5 h-3.5" />
-                    ) : (
-                      <Maximize2 className="w-3.5 h-3.5" />
-                    )}
+                    <ZoomIn className="w-3.5 h-3.5" />
+                    <span>Zoom</span>
                   </button>
                 </div>
               </div>
 
-              {visualView === "primary" && hasRaster && topic.image ? (
-                <LazyImage
-                  src={topic.image}
-                  alt={`${topic.name} – ${topic.domain} 3D visual atlas`}
-                  eager
-                  referrerPolicy="no-referrer"
-                  onClick={() => setIsImageExpanded((v) => !v)}
-                  onError={() => setImgError(true)}
-                  containerClassName={`w-full bg-white dark:bg-slate-950 flex items-center justify-center ${
-                    isImageExpanded ? "min-h-80 max-h-[75vh]" : "min-h-64 max-h-96"
-                  }`}
-                  className={`w-full object-contain mx-auto bg-white dark:bg-slate-950 cursor-zoom-in transition-all ${
-                    isImageExpanded ? "max-h-[75vh]" : "max-h-96"
-                  }`}
-                />
-              ) : visualView === "graph" ? (
-                <div
-                  className={`${
-                    isImageExpanded ? "max-h-[75vh]" : "max-h-80"
-                  } aspect-[16/9] mx-auto`}
-                >
-                  <ChemistryDiagram topicId={topic.id} variant="graph" />
-                </div>
-              ) : (
-                <div
-                  className={`${
-                    isImageExpanded ? "max-h-[75vh]" : "max-h-80"
-                  } aspect-[16/9] mx-auto`}
-                >
-                  <ChemistryDiagram topicId={topic.id} variant="concept" />
-                </div>
-              )}
+              <div
+                className="relative group cursor-zoom-in"
+                onClick={() => setIsLightboxOpen(true)}
+                title="Click to inspect in full-screen high-resolution zoom"
+              >
+                {visualView === "primary" && hasRaster && topic.image ? (
+                  <LazyImage
+                    src={topic.image}
+                    alt={`${topic.name} – ${topic.domain} 3D visual atlas`}
+                    eager
+                    referrerPolicy="no-referrer"
+                    onError={() => setImgError(true)}
+                    containerClassName="w-full bg-white dark:bg-slate-950 flex items-center justify-center min-h-64 max-h-[430px]"
+                    className="w-full object-contain mx-auto bg-white dark:bg-slate-950 max-h-[430px]"
+                  />
+                ) : visualView === "graph" ? (
+                  <div className="max-h-[420px] aspect-[16/9] mx-auto">
+                    <ChemistryDiagram topicId={topic.id} variant="graph" />
+                  </div>
+                ) : (
+                  <div className="max-h-[420px] aspect-[16/9] mx-auto">
+                    <ChemistryDiagram topicId={topic.id} variant="concept" />
+                  </div>
+                )}
+
+                <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-900/75 text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 transition-opacity backdrop-blur-xs">
+                  <ZoomIn className="w-3 h-3" />
+                  <span>Click to zoom &amp; inspect</span>
+                </span>
+              </div>
             </div>
           )}
 
@@ -698,6 +689,57 @@ export const ChemistryTopicModal: React.FC<ChemistryTopicModalProps> = ({
         }`}
         preferredSection={activeTab}
       />
+
+      {(() => {
+        const lightboxViews: LightboxViewTab[] = [
+          ...(hasRaster && topic.image
+            ? [
+                {
+                  id: "primary",
+                  label: primaryLabel,
+                  type: "raster" as const,
+                  imageSrc: topic.image,
+                  imageAlt: `${topic.name} – ${topic.domain} 3D visual atlas`,
+                },
+              ]
+            : []),
+          {
+            id: "concept",
+            label: conceptLabel,
+            type: "svg",
+            aspectRatio: 16 / 9,
+            renderSvg: () => (
+              <ChemistryDiagram topicId={topic.id} variant="concept" />
+            ),
+          },
+          {
+            id: "graph",
+            label: graphLabel,
+            type: "svg",
+            aspectRatio: 16 / 9,
+            renderSvg: () => (
+              <ChemistryDiagram topicId={topic.id} variant="graph" />
+            ),
+          },
+        ];
+
+        const activeLightboxId =
+          !hasRaster && visualView === "primary" ? "concept" : visualView;
+
+        return (
+          <AtlasLightbox
+            isOpen={isLightboxOpen}
+            onClose={() => setIsLightboxOpen(false)}
+            title={topic.name}
+            subtitle={`${topic.domain} · ${topic.gradeLevel}`}
+            views={lightboxViews}
+            activeViewId={activeLightboxId}
+            onChangeView={(id) =>
+              setVisualView(id as "primary" | "concept" | "graph")
+            }
+          />
+        );
+      })()}
     </div>
   );
 

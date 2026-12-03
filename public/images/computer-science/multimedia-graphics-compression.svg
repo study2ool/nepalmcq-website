@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="MULTIMEDIA SYSTEMS, COLOR MODELS &amp; COMPRESSION">
+  <defs>
+    <filter id="drop3d" x="-15%" y="-15%" width="135%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rgbR" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fecaca"/><stop offset="50%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></radialGradient>
+    <radialGradient id="rgbG" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#bbf7d0"/><stop offset="50%" stop-color="#22c55e"/><stop offset="100%" stop-color="#166534"/></radialGradient>
+    <radialGradient id="rgbB" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#bfdbfe"/><stop offset="50%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1e40af"/></radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="#ffffff"/>
+  <rect x="14" y="48" width="772" height="402" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="400" y="31" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="18" font-weight="900" letter-spacing="0.4" fill="#0f172a">MULTIMEDIA &amp; COMPRESSION: <tspan font-weight="400" fill="#334155">3D MEDIA ATLAS</tspan></text>
+  <line x1="18" y1="40" x2="782" y2="40" stroke="#0f172a" stroke-width="1.6"/>
+
+  <!-- Left Inset: Raster vs Vector -->
+  <g filter="url(#drop3d)">
+    <rect x="28" y="66" width="212" height="162" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+    <rect x="29" y="67" width="210" height="24" rx="8" fill="#e2e8f0"/>
+    <text x="134" y="83" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">RASTER VS VECTOR ZOOM</text>
+    <rect x="44" y="106" width="76" height="76" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+    <rect x="56" y="122" width="16" height="16" fill="#3b82f6"/><rect x="72" y="138" width="16" height="16" fill="#2563eb"/><rect x="88" y="154" width="16" height="16" fill="#1d4ed8"/>
+    <text x="82" y="202" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#1d4ed8">Pixels (JPEG/PNG)</text>
+    <rect x="136" y="106" width="86" height="76" rx="6" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <path d="M148,166 Q178,112 208,162" fill="none" stroke="#7c3aed" stroke-width="3.2"/>
+    <circle cx="148" cy="166" r="4" fill="#7c3aed"/><circle cx="208" cy="162" r="4" fill="#7c3aed"/>
+    <text x="179" y="202" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#6d28d9">Math Bezier (SVG)</text>
+  </g>
+
+  <!-- Right Inset: Audio Sampling -->
+  <g filter="url(#drop3d)">
+    <rect x="560" y="66" width="212" height="162" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+    <rect x="561" y="67" width="210" height="24" rx="8" fill="#e2e8f0"/>
+    <text x="666" y="83" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">NYQUIST AUDIO SAMPLING</text>
+    <path d="M582,150 Q624,102 666,150 T750,150" fill="none" stroke="#0284c7" stroke-width="2.4"/>
+    <line x1="600" y1="150" x2="600" y2="124" stroke="#e11d48" stroke-width="2.2"/><circle cx="600" cy="124" r="3.5" fill="#e11d48"/>
+    <line x1="624" y1="150" x2="624" y2="126" stroke="#e11d48" stroke-width="2.2"/><circle cx="624" cy="126" r="3.5" fill="#e11d48"/>
+    <line x1="690" y1="150" x2="690" y2="174" stroke="#e11d48" stroke-width="2.2"/><circle cx="690" cy="174" r="3.5" fill="#e11d48"/>
+    <line x1="714" y1="150" x2="714" y2="176" stroke="#e11d48" stroke-width="2.2"/><circle cx="714" cy="176" r="3.5" fill="#e11d48"/>
+    <text x="666" y="204" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#0f172a">f_s = 44.1 kHz &gt;= 2*20 kHz</text>
+  </g>
+
+  <!-- Central 3D RGB Spheres & Compression Funnel -->
+  <ellipse cx="400" cy="404" rx="180" ry="15" fill="url(#groundShadow)"/>
+  <g filter="url(#drop3d)">
+    <circle cx="348" cy="242" r="46" fill="url(#rgbR)" fill-opacity="0.88"/>
+    <circle cx="428" cy="242" r="46" fill="url(#rgbB)" fill-opacity="0.85"/>
+    <circle cx="388" cy="308" r="46" fill="url(#rgbG)" fill-opacity="0.88"/>
+    <circle cx="388" cy="266" r="24" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1"/>
+    <text x="388" y="270" text-anchor="middle" font-family="monospace" font-size="11" font-weight="900" fill="#0f172a">24-bit</text>
+  </g>
+  <text x="290" y="232" text-anchor="end" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">Red (0–255)</text>
+  <text x="488" y="232" text-anchor="start" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#2563eb">Blue (0–255)</text>
+  <text x="388" y="382" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#16a34a">Green (0–255) · Additive Screen RGB vs Print CMYK</text>
+
+  <rect x="18" y="458" width="764" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="18" y="458" width="6" height="32" rx="3" fill="#7c3aed"/>
+  <text x="36" y="479" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12.5" font-weight="700" fill="#0f172a">Lossless: PNG, GIF, FLAC, SVG  |  Lossy: JPEG, MP3, MP4  |  Size = W*H*(bpp/8)</text>
+</svg>

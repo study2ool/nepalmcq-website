@@ -1,6 +1,6 @@
 import type { QuizResult } from "../types/results";
 
-export type AtlasSubject = "physics" | "chemistry";
+export type AtlasSubject = "physics" | "chemistry" | "computerScience";
 
 export type TopicMasteryStatus =
   | "mastered"
@@ -30,6 +30,7 @@ export interface ComputedTopicMastery {
 interface AtlasProgressStore {
   physics: Record<string, TopicProgressEntry>;
   chemistry: Record<string, TopicProgressEntry>;
+  computerScience: Record<string, TopicProgressEntry>;
 }
 
 const STORAGE_KEY = "nepal_mcq_atlas_progress_v1";
@@ -40,6 +41,7 @@ function emptyStore(): AtlasProgressStore {
   return {
     physics: {},
     chemistry: {},
+    computerScience: {},
   };
 }
 
@@ -57,6 +59,10 @@ function readStore(): AtlasProgressStore {
       chemistry:
         parsed.chemistry && typeof parsed.chemistry === "object"
           ? parsed.chemistry
+          : {},
+      computerScience:
+        parsed.computerScience && typeof parsed.computerScience === "object"
+          ? parsed.computerScience
           : {},
     };
   } catch {
@@ -180,7 +186,7 @@ function normalizeTopicKey(value: string): string {
 
 export function buildCbtTopicMasteryMap(
   history: QuizResult[],
-  subjectName: "Physics" | "Chemistry",
+  subjectName: "Physics" | "Chemistry" | "Computer Science",
 ): Map<string, { attempted: number; correct: number }> {
   const map = new Map<string, { attempted: number; correct: number }>();
 

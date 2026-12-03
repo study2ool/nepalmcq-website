@@ -3,6 +3,10 @@ import React, { useEffect, useRef, useState } from "react";
 // In-memory cache of downloaded blob URLs so navigating or opening modals is instant after first load
 const loadedBlobCache = new Map<string, string>();
 
+export function getCachedImageSrc(src: string): string {
+  return loadedBlobCache.get(src) ?? src;
+}
+
 interface LazyImageProps
   extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, "onError" | "loading"> {
   src: string;

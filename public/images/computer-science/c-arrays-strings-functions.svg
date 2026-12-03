@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">
+  <defs>
+    <radialGradient id="arrBg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </radialGradient>
+    <filter id="arrShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+    <linearGradient id="cellGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="stackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="640" fill="url(#arrBg)"/>
+
+  <!-- Header -->
+  <text x="52" y="54" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#4338ca">NEB COMPUTER SCIENCE • 3D MEMORY ATLAS</text>
+  <text x="52" y="88" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#0f172a">C Arrays, Null-Terminated Strings &amp; Call Stack</text>
+
+  <!-- Panel 1: Contiguous Array + String Terminator -->
+  <g filter="url(#arrShadow)">
+    <rect x="52" y="122" width="856" height="205" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="80" y="156" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#0f172a">Contiguous 3D Memory Blocks: int a[5] &amp; char str[] = "NEB"</text>
+
+    <!-- int array 5 cells -->
+    <g transform="translate(80,178)">
+      <rect x="0" y="0" width="90" height="64" rx="10" fill="url(#cellGrad)"/>
+      <text x="45" y="34" text-anchor="middle" font-family="monospace" font-size="20" font-weight="800" fill="#ffffff">12</text>
+      <text x="45" y="54" text-anchor="middle" font-family="monospace" font-size="10" fill="#e0f2fe">a[0] • 1000</text>
+
+      <rect x="98" y="0" width="90" height="64" rx="10" fill="url(#cellGrad)"/>
+      <text x="143" y="34" text-anchor="middle" font-family="monospace" font-size="20" font-weight="800" fill="#ffffff">24</text>
+      <text x="143" y="54" text-anchor="middle" font-family="monospace" font-size="10" fill="#e0f2fe">a[1] • 1004</text>
+
+      <rect x="196" y="0" width="90" height="64" rx="10" fill="url(#cellGrad)"/>
+      <text x="241" y="34" text-anchor="middle" font-family="monospace" font-size="20" font-weight="800" fill="#ffffff">36</text>
+      <text x="241" y="54" text-anchor="middle" font-family="monospace" font-size="10" fill="#e0f2fe">a[2] • 1008</text>
+
+      <rect x="294" y="0" width="90" height="64" rx="10" fill="url(#cellGrad)"/>
+      <text x="339" y="34" text-anchor="middle" font-family="monospace" font-size="20" font-weight="800" fill="#ffffff">48</text>
+      <text x="339" y="54" text-anchor="middle" font-family="monospace" font-size="10" fill="#e0f2fe">a[3] • 1012</text>
+
+      <rect x="392" y="0" width="90" height="64" rx="10" fill="url(#cellGrad)"/>
+      <text x="437" y="34" text-anchor="middle" font-family="monospace" font-size="20" font-weight="800" fill="#ffffff">60</text>
+      <text x="437" y="54" text-anchor="middle" font-family="monospace" font-size="10" fill="#e0f2fe">a[4] • 1016</text>
+    </g>
+
+    <!-- String char array -->
+    <g transform="translate(600,178)">
+      <rect x="0" y="0" width="66" height="64" rx="10" fill="#10b981"/>
+      <text x="33" y="34" text-anchor="middle" font-family="monospace" font-size="20" font-weight="800" fill="#ffffff">'N'</text>
+      <text x="33" y="54" text-anchor="middle" font-family="monospace" font-size="10" fill="#d1fae5">s[0]</text>
+
+      <rect x="72" y="0" width="66" height="64" rx="10" fill="#10b981"/>
+      <text x="105" y="34" text-anchor="middle" font-family="monospace" font-size="20" font-weight="800" fill="#ffffff">'E'</text>
+      <text x="105" y="54" text-anchor="middle" font-family="monospace" font-size="10" fill="#d1fae5">s[1]</text>
+
+      <rect x="144" y="0" width="66" height="64" rx="10" fill="#10b981"/>
+      <text x="177" y="34" text-anchor="middle" font-family="monospace" font-size="20" font-weight="800" fill="#ffffff">'B'</text>
+      <text x="177" y="54" text-anchor="middle" font-family="monospace" font-size="10" fill="#d1fae5">s[2]</text>
+
+      <rect x="216" y="0" width="68" height="64" rx="10" fill="#f43f5e"/>
+      <text x="250" y="34" text-anchor="middle" font-family="monospace" font-size="18" font-weight="800" fill="#ffffff">'\0'</text>
+      <text x="250" y="54" text-anchor="middle" font-family="monospace" font-size="10" fill="#ffe4e6">NULL</text>
+    </g>
+
+    <text x="80" y="294" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#475569">Address Formula: &amp;a[i] = Base + i × sizeof(type)   •   string.h: strlen(), strcpy(), strcmp(), strcat()</text>
+  </g>
+
+  <!-- Panel 2: Recursion Call Stack vs Function Call -->
+  <g filter="url(#arrShadow)">
+    <rect x="52" y="352" width="435" height="236" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="80" y="388" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#0f172a">Recursion LIFO Stack Frames (fact(3))</text>
+
+    <rect x="105" y="408" width="330" height="44" rx="10" fill="url(#stackGrad)"/>
+    <text x="270" y="435" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#ffffff">fact(1) → returns 1 (Base Case)</text>
+
+    <rect x="92" y="460" width="356" height="44" rx="10" fill="#6366f1" opacity="0.85"/>
+    <text x="270" y="487" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#ffffff">fact(2) → waits 2 * fact(1) = 2</text>
+
+    <rect x="80" y="512" width="380" height="48" rx="10" fill="#4f46e5"/>
+    <text x="270" y="541" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#ffffff">fact(3) → waits 3 * fact(2) = 6</text>
+  </g>
+
+  <!-- Panel 3: Call by Value vs Call by Reference -->
+  <g filter="url(#arrShadow)">
+    <rect x="515" y="352" width="393" height="236" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="543" y="388" font-family="Inter, sans-serif" font-size="15" font-weight="800" fill="#0f172a">Parameter Passing Modes</text>
+
+    <rect x="543" y="408" width="337" height="72" rx="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="563" y="434" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#b45309">Call by Value: swap(x, y)</text>
+    <text x="563" y="458" font-family="Inter, sans-serif" font-size="12" fill="#78350f">Copies value to formal parameters; caller unchanged.</text>
+
+    <rect x="543" y="492" width="337" height="72" rx="14" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+    <text x="563" y="518" font-family="Inter, sans-serif" font-size="13" font-weight="800" fill="#047857">Call by Reference: swap(&amp;x, &amp;y)</text>
+    <text x="563" y="542" font-family="Inter, sans-serif" font-size="12" fill="#065f46">Passes memory address via *ptr; mutates original variable.</text>
+  </g>
+</svg>
